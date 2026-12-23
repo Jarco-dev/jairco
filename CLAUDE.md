@@ -50,6 +50,7 @@ src/
 │       ├── commands/       # slash command definitions + handlers
 │       ├── events/         # feature's own event classes, physically local
 │       ├── components/     # feature-specific interaction handlers
+│       ├── states/         # defineState definitions, one per flow
 │       └── messages/       # feature reply builders
 └── shared/                 # cross-cutting building blocks
     ├── SharedDiTypes.ts    # shared tokens (Logger, DateProvider, IdGenerator, DatabaseTransactionManager)
@@ -70,6 +71,7 @@ src/
         ├── commands/           # no-domain-logic commands (ping, pong, fetch-user…)
         ├── events/             # framework-level events (ClientReadyEvent, InteractionRouterEvent)
         ├── components/         # generic reusable interaction handlers
+        ├── states/             # defineState definitions that belong to no feature
         └── messages/           # generic reply builders (SuccessMessage, ErrorMessage, AppErrorMessage)
 ```
 
@@ -89,7 +91,7 @@ When adding a feature:
 3. Create `src/modules/<feature>/<Feature>Module.ts` as a `new ContainerModule(({ bind }) => { … })`.
 4. Load it in `container.load(...)` in `src/di/container.ts`, and add its tokens to the aggregator in `src/di/DiTypes.ts`.
 5. If persisted: add model `*.prisma` files under `src/modules/<feature>/infrastructure/schemas/` and run `npm run prisma generate`.
-6. Add bot presenter: create `src/modules/<feature>/presenter/discord/{commands,events,components,messages}/`. Bind commands/events/components to the shared multi-inject tokens (see below) — `CommandRegistry` / `EventDispatcher` in `src/shared/presenter/discord/bootstrap/` pick them up automatically via DI.
+6. Add bot presenter: create `src/modules/<feature>/presenter/discord/{commands,events,components,states,messages}/`. Bind commands/events/components to the shared multi-inject tokens (see below) — `CommandRegistry` / `EventDispatcher` in `src/shared/presenter/discord/bootstrap/` pick them up automatically via DI.
 
 ## Presenter conventions
 
@@ -99,13 +101,14 @@ When adding a feature:
   - `commands/` — slash command definitions + handlers, implementing `CommandHandler`
   - `events/` — event handler classes scoped to this feature (physically local to the module; dispatch is centralized, see below)
   - `components/` — feature-specific interaction handlers
+  - `states/` — state definitions shared by the feature's handlers (see "State between handlers")
   - `messages/` — feature reply builders (there are **no** embeds — use `messages/`)
   - `services/` — optional, only if the feature needs its own presenter-layer service
 - Shared, reusable bot infra lives in `src/shared/presenter/discord/`:
   - `bootstrap/` — the composition root. `createDiscordClient.ts` builds the client; `CommandRegistry.ts` / `EventDispatcher.ts` wire up commands and events across all modules; `commandsConfig.ts` holds the registration config. This is the only place allowed to know the full picture (all registries, the client, login sequencing).
   - `interfaces/` — `CommandHandler`, `EventHandler`, `ContextMenuHandler`, `Handler`, and the message interfaces (`BaseMessage`, `MessageResponse`, `ReplyResponse`, …). Modules implement these; interfaces don't know about bootstrap.
   - `services/` — generic presenter services (`PermissionChecker`).
-  - `commands/`, `events/`, `components/`, `messages/` — generic, no-domain-logic equivalents (ping/pong/fetch-user commands, ClientReady/InteractionRouter events, generic components, SuccessMessage/ErrorMessage/AppErrorMessage).
+  - `commands/`, `events/`, `components/`, `states/`, `messages/` — generic, no-domain-logic equivalents (ping/pong/fetch-user commands, ClientReady/InteractionRouter events, generic components, states that belong to no feature, SuccessMessage/ErrorMessage/AppErrorMessage).
 - **Events**: there's exactly one real `client.on(...)` per Discord event name, driven by `EventDispatcher.ts`. Every feature's event class is bound to the shared `DiscordDiTypes.Event` multi-inject token; the dispatcher loops over the injected instances, filters by the event name each class declares, and calls `.execute()` on the matches. Event code stays physically owned by its module even though dispatch is centralized.
 - **Components / interactions**: routed through the `InteractionRouterEvent`, which branches by interaction type (command/context-menu/button/select-menu/modal/autocomplete) and dispatches to the matching handler by `customId`. Handlers are bound to shared multi-inject tokens.
 - **Autocomplete** is tightly coupled to its command, so it's an optional `autocomplete()` hook on the command class (or a sibling file next to it) — not its own component category.
@@ -115,7 +118,7 @@ When adding a feature:
 
 `StateService` (`src/shared/application/services/StateService.ts`) keeps short-lived data between separate handler runs (command → button → modal, or any other event). It isn't tied to Discord.
 
-- Each feature declares its own state with `defineState({ name, schema, ttlSeconds })` (`src/shared/application/interfaces/State.ts`) next to the code using it. `name` must be unique, data must be JSON-safe. `schema` is a Zod schema owned by the feature; the application layer only knows the `StateSchema` interface, so don't import Zod there.
+- Each feature declares its own state with `defineState({ name, schema, ttlSeconds })` (`src/shared/application/interfaces/State.ts`) in `src/modules/<feature>/presenter/discord/states/<Flow>State.ts`: one file per flow, named after the flow, not a component (e.g. `DeleteGroupState.ts`). States that belong to no feature go in `src/shared/presenter/discord/states/`. `name` must be unique, data must be JSON-safe. `schema` is a Zod schema owned by the feature; the application layer only knows the `StateSchema` interface, so don't import Zod there.
 - Use cases never receive a `State`: handlers map `state.data` to the use case's input DTO.
 - `set` returns an `id`; pass it to `getBuilder(t, stateId)` for components, or give `set` a known ID (e.g. a channel ID, overwrites existing state) for events without a `customId`.
 - `get` / `update` / `consume` return an `Expired` error once the state is gone. Use `consume` for one-shot actions such as confirmations.
