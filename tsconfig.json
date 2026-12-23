@@ -1,5 +1,7 @@
 {
   "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
     "target": "ES2024",
     "lib": ["ES2024"],
     "types": ["node"],
@@ -9,6 +11,7 @@
     /* Bundler mode */
     "moduleResolution": "nodenext",
     "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
 
@@ -19,7 +22,7 @@
 
     // Code paths
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*.ts": ["./src/*.ts"]
     }
   },
   "include": ["src/**/*"]

@@ -23,9 +23,7 @@ export type AnyComponentHandler = ComponentHandler<
 export type ComponentKind = "button" | "selectMenu" | "modal";
 
 export type ComponentInteraction =
-  | ButtonInteraction
-  | AnySelectMenuInteraction
-  | ModalSubmitInteraction;
+  ButtonInteraction | AnySelectMenuInteraction | ModalSubmitInteraction;
 
 export abstract class ComponentHandler<
   TInteraction extends ComponentInteraction,

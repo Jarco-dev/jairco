@@ -23,8 +23,6 @@ export type CommandWithGroupsAndSubCommands = CommandWithSubCommands &
   CommandWithGroups;
 
 export type CommandTreeNode =
-  | CommandWithSubCommands
-  | CommandWithGroups
-  | CommandWithGroupsAndSubCommands;
+  CommandWithSubCommands | CommandWithGroups | CommandWithGroupsAndSubCommands;
 
 export type CommandsConfig = CommandTreeNode[];

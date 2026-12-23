@@ -41,4 +41,4 @@ USER node
 
 # exec form + `exec` so node replaces the shell and actually receives SIGTERM,
 # which src/index.ts uses to shut down the client and Prisma cleanly
-CMD ["sh", "-c", "npm run prisma --- migrate deploy && exec node ./dist/index.js"]
+CMD ["sh", "-c", "npm run prisma --- migrate deploy && exec node ./dist/shared/presenter/discord/index.js"]
