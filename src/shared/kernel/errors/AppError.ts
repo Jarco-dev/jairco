@@ -3,6 +3,7 @@ export enum AppErrorCodes {
   NotFound = "NotFound",
   Unauthorized = "Unauthorized",
   Conflict = "Conflict",
+  Expired = "Expired",
   InternalError = "InternalError",
 }
 
@@ -32,6 +33,10 @@ export class AppError {
     details?: Record<string, unknown>,
   ): AppError {
     return new AppError("Conflict", message, details);
+  }
+
+  static expired(message: string, details?: Record<string, unknown>): AppError {
+    return new AppError("Expired", message, details);
   }
 
   static unauthorized(message: string = "Unauthorized"): AppError {

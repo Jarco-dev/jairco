@@ -8,6 +8,7 @@ export const nl: TranslationCatalog = {
       Unauthorized:
         "Je hebt niet de rechten die nodig zijn om dit te kunnen doen",
       Conflict: "Dat conflicteert met iets dat al bestaat",
+      Expired: "Dit is verlopen, voer het commando opnieuw uit",
       InternalError: "Er ging iets mis, probeer het alstublieft nog een keer",
     },
   },

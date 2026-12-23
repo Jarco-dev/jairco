@@ -7,7 +7,7 @@ Active branch: `v2-refactor` — full overhaul: new modular architecture. PR bas
 ## Tech stack
 
 - Node `>=22.13.0` (the `engines` field), TypeScript `^7.0.2` (strict by default — see note below)
-- Backend: Inversify 8 (DI), Prisma 7 + Postgres (`@prisma/adapter-pg`), Zod 4; `reflect-metadata` + `dotenv` at the entrypoint
+- Backend: Inversify 8 (DI), Prisma 7 + Postgres (`@prisma/adapter-pg`), Redis (`ioredis`, short-lived state), Zod 4; `reflect-metadata` + `dotenv` at the entrypoint
 - Discord: discord.js ^14
 - Tooling: Biome 2.5 (lint + format), CUID2 for IDs
 
@@ -110,6 +110,17 @@ When adding a feature:
 - **Components / interactions**: routed through the `InteractionRouterEvent`, which branches by interaction type (command/context-menu/button/select-menu/modal/autocomplete) and dispatches to the matching handler by `customId`. Handlers are bound to shared multi-inject tokens.
 - **Autocomplete** is tightly coupled to its command, so it's an optional `autocomplete()` hook on the command class (or a sibling file next to it) — not its own component category.
 - **Messages** (`SuccessMessage`, `ErrorMessage`, `AppErrorMessage`) are the reply builders — there are no `BaseEmbed`/embed classes. Keep them pure — no side effects.
+
+## State between handlers
+
+`StateService` (`src/shared/application/services/StateService.ts`) keeps short-lived data between separate handler runs (command → button → modal, or any other event). It isn't tied to Discord.
+
+- Each feature declares its own state with `defineState({ name, schema, ttlSeconds })` (`src/shared/application/interfaces/State.ts`) next to the code using it. `name` must be unique, data must be JSON-safe. `schema` is a Zod schema owned by the feature; the application layer only knows the `StateSchema` interface, so don't import Zod there.
+- Use cases never receive a `State`: handlers map `state.data` to the use case's input DTO.
+- `set` returns an `id`; pass it to `getBuilder(t, stateId)` for components, or give `set` a known ID (e.g. a channel ID, overwrites existing state) for events without a `customId`.
+- `get` / `update` / `consume` return an `Expired` error once the state is gone. Use `consume` for one-shot actions such as confirmations.
+- State never checks access. Store an `ownerId` in the data and compare it with `i.user.id` in the handlers that need it, before `consume`.
+- Component handlers can just return the error: `ComponentRegistry` replies with it if the handler hasn't replied yet.
 
 ## Code conventions
 

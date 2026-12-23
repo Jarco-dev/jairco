@@ -19,6 +19,12 @@ const envSchema = z.object({
   POSTGRES_SHADOW_PASSWORD: z.string().min(1).optional(),
   POSTGRES_SHADOW_DATABASE: z.string().min(1).optional(),
 
+  // Redis
+  REDIS_HOST: z.string().min(1),
+  REDIS_PORT: z.coerce.number().int().positive(),
+  REDIS_PASSWORD: z.string().optional(),
+  REDIS_DATABASE: z.coerce.number().int().nonnegative().default(0),
+
   // Miscellaneous
   NODE_ENV: z
     .enum(["development", "production", "test"])

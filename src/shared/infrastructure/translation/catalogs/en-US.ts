@@ -7,6 +7,7 @@ export const enUS: TranslationCatalog = {
       NotFound: "I couldn't find what you were looking for",
       Unauthorized: "You don't have the permissions required to do this",
       Conflict: "That conflicts with something that already exists",
+      Expired: "This has expired, please run the command again",
       InternalError: "Something went wrong, please try again",
     },
   },

@@ -28,7 +28,7 @@ export class BasicContainerMessage implements BaseMessage {
     }
 
     if (this.keys.description) {
-      if (this.keys.title) container.addSectionComponents();
+      if (this.keys.title) container.addSeparatorComponents();
       container.addTextDisplayComponents((c) =>
         c.setContent(this.t.get(this.keys.description, this.params)),
       );

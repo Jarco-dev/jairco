@@ -6,6 +6,7 @@ import { DiTypes } from "@/di/DiTypes.ts";
 import type { Logger } from "@/shared/application/interfaces/Logger.ts";
 import type { env } from "@/shared/infrastructure/config/env.ts";
 import { PrismaService } from "@/shared/infrastructure/persistence/prisma/PrismaService.ts";
+import { RedisService } from "@/shared/infrastructure/persistence/redis/RedisService.ts";
 import { EventDispatcher } from "@/shared/presenter/discord/bootstrap/EventDispatcher.ts";
 
 async function bootstrap(): Promise<void> {
@@ -27,6 +28,13 @@ async function bootstrap(): Promise<void> {
     .$connect()
     .catch((error) =>
       logger.error("[Bootstrap] Error while connecting to database", { error }),
+    );
+
+  container
+    .get(RedisService)
+    .connect()
+    .catch((error) =>
+      logger.error("[Bootstrap] Error while connecting to redis", { error }),
     );
 
   const client = container.get<Client>(DiTypes.discord.Client);

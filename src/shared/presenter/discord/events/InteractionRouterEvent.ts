@@ -5,6 +5,7 @@ import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { MaybePromise } from "@/shared/kernel/types/MaybePromise.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 import { CommandRegistry } from "@/shared/presenter/discord/bootstrap/CommandRegistry.ts";
+import { ComponentRegistry } from "@/shared/presenter/discord/bootstrap/ComponentRegistry.ts";
 import { ContextMenuRegistry } from "@/shared/presenter/discord/bootstrap/ContextMenuRegistry.ts";
 import { EventHandler } from "@/shared/presenter/discord/interfaces/EventHandler.ts";
 
@@ -16,6 +17,7 @@ export class InteractionRouterEvent extends EventHandler<"interactionCreate"> {
     @inject(CommandRegistry) private commandRegistry: CommandRegistry,
     @inject(ContextMenuRegistry)
     private contextMenuRegistry: ContextMenuRegistry,
+    @inject(ComponentRegistry) private componentRegistry: ComponentRegistry,
   ) {
     super();
   }
@@ -27,6 +29,10 @@ export class InteractionRouterEvent extends EventHandler<"interactionCreate"> {
 
     if (i.isUserContextMenuCommand() || i.isMessageContextMenuCommand()) {
       return this.contextMenuRegistry.dispatchInteractionEvent(i);
+    }
+
+    if (i.isButton() || i.isAnySelectMenu() || i.isModalSubmit()) {
+      return this.componentRegistry.dispatchInteractionEvent(i);
     }
 
     return okRes(undefined);
