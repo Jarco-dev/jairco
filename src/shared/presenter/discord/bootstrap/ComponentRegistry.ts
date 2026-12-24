@@ -17,9 +17,9 @@ import type {
   ComponentKind,
 } from "@/shared/presenter/discord/interfaces/ComponentHandler.ts";
 import { AppErrorMessage } from "@/shared/presenter/discord/messages/shared/AppErrorMessage.ts";
-import { CustomId } from "@/shared/presenter/discord/services/CustomId.ts";
+import { CustomId } from "@/shared/presenter/discord/lib/CustomId.ts";
 import { PermissionChecker } from "@/shared/presenter/discord/services/PermissionChecker.ts";
-import { resolveLocale } from "@/shared/presenter/discord/services/resolveLocale.ts";
+import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 
 @injectable()
 export class ComponentRegistry {

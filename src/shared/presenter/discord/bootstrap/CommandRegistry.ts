@@ -19,7 +19,7 @@ import {
   StatusMessageType,
 } from "@/shared/presenter/discord/messages/shared/StatusMessage.ts";
 import { PermissionChecker } from "@/shared/presenter/discord/services/PermissionChecker.ts";
-import { resolveLocale } from "@/shared/presenter/discord/services/resolveLocale.ts";
+import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 
 @injectable()
 export class CommandRegistry {

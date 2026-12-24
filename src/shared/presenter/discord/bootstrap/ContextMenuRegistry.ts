@@ -14,7 +14,7 @@ import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 import type { ContextMenuHandler } from "@/shared/presenter/discord/interfaces/ContextMenuHandler.ts";
 import { AppErrorMessage } from "@/shared/presenter/discord/messages/shared/AppErrorMessage.ts";
 import { PermissionChecker } from "@/shared/presenter/discord/services/PermissionChecker.ts";
-import { resolveLocale } from "@/shared/presenter/discord/services/resolveLocale.ts";
+import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 
 @injectable()
 export class ContextMenuRegistry {

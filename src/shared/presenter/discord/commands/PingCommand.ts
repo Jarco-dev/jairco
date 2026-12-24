@@ -10,8 +10,9 @@ import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 import { CommandHandler } from "@/shared/presenter/discord/interfaces/CommandHandler.ts";
 import type { MessageResponse } from "@/shared/presenter/discord/interfaces/MessageResponse.ts";
+import { getBuilderTranslator } from "@/shared/presenter/discord/lib/getBuilderTranslator.ts";
+import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 import { BasicContainerMessage } from "@/shared/presenter/discord/messages/shared/BasicContainerMessage.ts";
-import { resolveLocale } from "@/shared/presenter/discord/services/resolveLocale.ts";
 
 @injectable()
 export class PingCommand extends CommandHandler {

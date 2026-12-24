@@ -68,6 +68,7 @@ src/
         │   └── commandsConfig.ts         # command registration config
         ├── interfaces/         # CommandHandler, EventHandler, ContextMenuHandler, Handler, message interfaces
         ├── services/           # generic presenter services (PermissionChecker)
+        ├── lib/                # plain helpers without DI (getBuilderTranslator, resolveLocale, CustomId)
         ├── commands/           # no-domain-logic commands (ping, pong, fetch-user…)
         ├── events/             # framework-level events (ClientReadyEvent, InteractionRouterEvent)
         ├── components/         # generic reusable interaction handlers
@@ -108,6 +109,7 @@ When adding a feature:
   - `bootstrap/` — the composition root. `createDiscordClient.ts` builds the client; `CommandRegistry.ts` / `EventDispatcher.ts` wire up commands and events across all modules; `commandsConfig.ts` holds the registration config. This is the only place allowed to know the full picture (all registries, the client, login sequencing).
   - `interfaces/` — `CommandHandler`, `EventHandler`, `ContextMenuHandler`, `Handler`, and the message interfaces (`BaseMessage`, `MessageResponse`, `ReplyResponse`, …). Modules implement these; interfaces don't know about bootstrap.
   - `services/` — generic presenter services (`PermissionChecker`).
+  - `lib/` — plain helpers without DI (`getBuilderTranslator`, `resolveLocale`, `CustomId`).
   - `commands/`, `events/`, `components/`, `states/`, `messages/` — generic, no-domain-logic equivalents (ping/pong/fetch-user commands, ClientReady/InteractionRouter events, generic components, states that belong to no feature, SuccessMessage/ErrorMessage/AppErrorMessage).
 - **Events**: there's exactly one real `client.on(...)` per Discord event name, driven by `EventDispatcher.ts`. Every feature's event class is bound to the shared `DiscordDiTypes.Event` multi-inject token; the dispatcher loops over the injected instances, filters by the event name each class declares, and calls `.execute()` on the matches. Event code stays physically owned by its module even though dispatch is centralized.
 - **Components / interactions**: routed through the `InteractionRouterEvent`, which branches by interaction type (command/context-menu/button/select-menu/modal/autocomplete) and dispatches to the matching handler by `customId`. Handlers are bound to shared multi-inject tokens.
