@@ -5,8 +5,16 @@ export interface TranslationCatalog {
   shared: {
     guildOnlyError: string;
   };
+  commandsConfig: {
+    utils: { name: string; description: string };
+  };
   commands: {
     ping: {
+      builder: {
+        name: string;
+        description: string;
+        explain: { name: string; description: string };
+      };
       result: { title: string; description: string };
       explanation: { title: string; description: string };
     };

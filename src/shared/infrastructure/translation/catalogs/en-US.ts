@@ -14,8 +14,22 @@ export const enUS: TranslationCatalog = {
   shared: {
     guildOnlyError: "This is unavailable outside of servers",
   },
+  commandsConfig: {
+    utils: {
+      name: "utils",
+      description: "Generic utilities",
+    },
+  },
   commands: {
     ping: {
+      builder: {
+        name: "ping",
+        description: "Check the bots response time",
+        explain: {
+          name: "explain",
+          description: "Explain what the response times mean",
+        },
+      },
       result: {
         title: "Ping result",
         description: "💟 Heartbeat: {{heartbeat}}ms",

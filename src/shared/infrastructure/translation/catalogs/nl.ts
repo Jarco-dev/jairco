@@ -15,8 +15,22 @@ export const nl: TranslationCatalog = {
   shared: {
     guildOnlyError: "Dit is niet beschikbaar buiten servers",
   },
+  commandsConfig: {
+    utils: {
+      name: "utils",
+      description: "Algemene behulpzame commands",
+    },
+  },
   commands: {
     ping: {
+      builder: {
+        name: "ping",
+        description: "Bekijk de bots reactie tijd",
+        explain: {
+          name: "uitleg",
+          description: "Leg uit wat de reactie tijden betekenen",
+        },
+      },
       result: {
         title: "Ping resultaat",
         description: "💟 Hartslag: {{heartbeat}}",

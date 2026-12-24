@@ -17,13 +17,22 @@ import { BasicContainerMessage } from "@/shared/presenter/discord/messages/share
 @injectable()
 export class PingCommand extends CommandHandler {
   getBuilder(): SlashCommandSubcommandBuilder {
+    const { t, tAll } = getBuilderTranslator(
+      this.translator,
+      "commands.ping.builder",
+    );
+
     return new SlashCommandSubcommandBuilder()
-      .setName("ping")
-      .setDescription("Check the latency")
+      .setName(t("name"))
+      .setNameLocalizations(tAll("name"))
+      .setDescription(t("description"))
+      .setDescriptionLocalizations(tAll("description"))
       .addBooleanOption((option) =>
         option
-          .setName("explain")
-          .setDescription("Explains the values when enabled"),
+          .setName(t("explain.name"))
+          .setNameLocalizations(tAll("explain.name"))
+          .setDescription(t("explain.description"))
+          .setDescriptionLocalizations(tAll("explain.description")),
       );
   }
 

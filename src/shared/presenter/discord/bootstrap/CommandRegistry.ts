@@ -10,7 +10,7 @@ import type { Translator } from "@/shared/application/interfaces/Translator.ts";
 import { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
-import { commandsConfig } from "@/shared/presenter/discord/bootstrap/commandsConfig.ts";
+import { getCommandsConfig } from "@/shared/presenter/discord/bootstrap/commandsConfig.ts";
 import type { CommandHandler } from "@/shared/presenter/discord/interfaces/CommandHandler.ts";
 import type { SubCommand } from "@/shared/presenter/discord/interfaces/CommandsConfig.ts";
 import { AppErrorMessage } from "@/shared/presenter/discord/messages/shared/AppErrorMessage.ts";
@@ -131,7 +131,7 @@ export class CommandRegistry {
       this.logger.verbose(`[CommandRegistry] Registered command: /${path}`);
     };
 
-    for (const command of commandsConfig) {
+    for (const command of getCommandsConfig(this.translator)) {
       if ("subcommands" in command) {
         for (const subCommand of command.subcommands) {
           register([command.builder.name], subCommand);
@@ -153,7 +153,7 @@ export class CommandRegistry {
   getDeployPayload(): ApplicationCommandDataResolvable[] {
     const payload: ApplicationCommandDataResolvable[] = [];
 
-    for (const command of commandsConfig) {
+    for (const command of getCommandsConfig(this.translator)) {
       const builder = command.builder;
 
       if ("subcommands" in command) {
