@@ -3,6 +3,7 @@ import {
   ButtonStyle,
   ContainerBuilder,
   MessageFlags,
+  TextDisplayBuilder,
   userMention,
 } from "discord.js";
 import type { LocaleTranslator } from "@/shared/application/interfaces/Translator.ts";
@@ -20,8 +21,10 @@ export class CringeAddedMessage implements BaseMessage {
     private readonly message?: { url: string; content: string },
   ) {}
 
-  build(): MessageResponse {
-    const params = { user: userMention(this.userId), count: this.count };
+  /** Only the receiver can be pinged, whatever the quoted message contains. */
+  build(): MessageResponse & { allowedMentions: { users: string[] } } {
+    const user = userMention(this.userId);
+    const params = { user, count: this.count };
     const container = new ContainerBuilder()
       .setAccentColor(COLORS.default)
       .addTextDisplayComponents((c) =>
@@ -47,7 +50,11 @@ export class CringeAddedMessage implements BaseMessage {
         c.setContent(`-# ${this.t.get("messages.cringe.tip")}`),
       );
     }
-    return { components: [container], flags: [MessageFlags.IsComponentsV2] };
+    return {
+      components: [new TextDisplayBuilder().setContent(user), container],
+      flags: [MessageFlags.IsComponentsV2],
+      allowedMentions: { users: [this.userId] },
+    };
   }
 
   private getQuote(content: string): string {
