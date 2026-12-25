@@ -1,8 +1,18 @@
+// use prisma-8
+
 model User {
   id        Int      @id @default(autoincrement())
   discordId String   @unique
   createdAt DateTime
   updatedAt DateTime
 
-  Groups Group[]
+  Groups     Group[]
+  GroupUsers GroupUser[]
+
+  CountingStats          CountingStats[]
+  CountingBlacklist      CountingBlacklistEntry[] @relation("CountingBlacklistUser")
+  CountingBlacklistGiven CountingBlacklistEntry[] @relation("CountingBlacklistGivenBy")
+  WordSnakeStats         WordSnakeStats[]
+  CringesGiven           Cringe[]                 @relation("CringeGivenBy")
+  CringesReceived        Cringe[]                 @relation("CringeReceivedBy")
 }

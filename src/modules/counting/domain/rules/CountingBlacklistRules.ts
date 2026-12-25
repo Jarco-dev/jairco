@@ -1,0 +1,3 @@
+export const COUNTING_BLACKLIST_RULES = {
+  MAX_REASON_LENGTH: 255,
+};

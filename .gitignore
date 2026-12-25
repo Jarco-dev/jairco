@@ -214,3 +214,7 @@ modules.xml
 .idea/sonarlint
 
 # End of https://www.toptal.com/developers/gitignore/api/node,webstorm+all
+
+### Claude Code ###
+# Installed by `prisma skills sync`
+.claude/skills/

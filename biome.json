@@ -12,7 +12,8 @@
       "**/.vscode/**/*",
       "**/index.html",
       "**/vite.config.ts",
-      "!**/src/shared/infrastructure/persistence/prisma/.generated/**/*"
+      "!**/src/shared/infrastructure/persistence/prisma/generated/**/*",
+      "!**/src/shared/infrastructure/persistence/prisma/migrations/**/*"
     ]
   },
   "formatter": {

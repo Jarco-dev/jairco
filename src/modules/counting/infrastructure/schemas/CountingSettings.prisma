@@ -1,0 +1,9 @@
+// use prisma-8
+
+model CountingSettings {
+  guildId   Int     @id
+  enabled   Boolean @default(false)
+  channelId String?
+
+  Guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+}

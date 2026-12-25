@@ -1,6 +1,7 @@
 import {
   type ChatInputCommandInteraction,
-  SlashCommandSubcommandBuilder,
+  SlashCommandBuilder,
+  type SlashCommandOptionsOnlyBuilder,
 } from "discord.js";
 import { inject, injectable } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
@@ -15,14 +16,14 @@ import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 import { BasicContainerMessage } from "@/shared/presenter/discord/messages/shared/BasicContainerMessage.ts";
 
 @injectable()
-export class PingCommand extends CommandHandler {
-  getBuilder(): SlashCommandSubcommandBuilder {
+export class PingCommand extends CommandHandler<SlashCommandOptionsOnlyBuilder> {
+  getBuilder(): SlashCommandOptionsOnlyBuilder {
     const { t, tAll } = getBuilderTranslator(
       this.translator,
       "commands.ping.builder",
     );
 
-    return new SlashCommandSubcommandBuilder()
+    return new SlashCommandBuilder()
       .setName(t("name"))
       .setNameLocalizations(tAll("name"))
       .setDescription(t("description"))

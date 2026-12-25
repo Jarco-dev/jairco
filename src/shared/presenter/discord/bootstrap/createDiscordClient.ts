@@ -1,7 +1,17 @@
-import { Client, GatewayIntentBits } from "discord.js";
+import { Client, GatewayIntentBits, Partials } from "discord.js";
 
 export function createDiscordClient() {
   return new Client({
-    intents: [GatewayIntentBits.Guilds],
+    // Messages contain user input, so only ping when a message explicitly allows it
+    allowedMentions: { parse: [] },
+    intents: [
+      GatewayIntentBits.Guilds,
+      GatewayIntentBits.GuildMembers,
+      GatewayIntentBits.GuildMessages,
+      GatewayIntentBits.GuildMessageReactions,
+      GatewayIntentBits.MessageContent,
+    ],
+    // Without this, members who aren't cached don't trigger guildMemberRemove
+    partials: [Partials.GuildMember],
   });
 }

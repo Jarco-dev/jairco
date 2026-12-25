@@ -1,7 +1,8 @@
-import type {
-  ApplicationCommandDataResolvable,
-  AutocompleteInteraction,
-  ChatInputCommandInteraction,
+import {
+  type ApplicationCommandDataResolvable,
+  type AutocompleteInteraction,
+  type ChatInputCommandInteraction,
+  MessageFlags,
 } from "discord.js";
 import { inject, injectable, multiInject } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
@@ -11,29 +12,32 @@ import { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 import { getCommandsConfig } from "@/shared/presenter/discord/bootstrap/commandsConfig.ts";
-import type { CommandHandler } from "@/shared/presenter/discord/interfaces/CommandHandler.ts";
-import type { SubCommand } from "@/shared/presenter/discord/interfaces/CommandsConfig.ts";
+import type { AnyCommandHandler } from "@/shared/presenter/discord/interfaces/CommandHandler.ts";
+import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 import { AppErrorMessage } from "@/shared/presenter/discord/messages/shared/AppErrorMessage.ts";
 import {
   StatusMessage,
   StatusMessageType,
 } from "@/shared/presenter/discord/messages/shared/StatusMessage.ts";
 import { PermissionChecker } from "@/shared/presenter/discord/services/PermissionChecker.ts";
-import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
+
+type CommandClass<T extends AnyCommandHandler = AnyCommandHandler> = new (
+  ...args: never[]
+) => T;
 
 @injectable()
 export class CommandRegistry {
-  private readonly instanceByCons: Map<SubCommand, CommandHandler>;
-  private readonly byPath: Map<string, CommandHandler>;
+  private readonly instanceByCons: Map<CommandClass, AnyCommandHandler>;
+  private readonly byPath: Map<string, AnyCommandHandler>;
 
   constructor(
     @inject(DiTypes.shared.Logger) private logger: Logger,
     @inject(DiTypes.shared.Translator) private translator: Translator,
     @inject(PermissionChecker) private permissions: PermissionChecker,
-    @multiInject(DiTypes.discord.Command) commands: CommandHandler[],
+    @multiInject(DiTypes.discord.Command) commands: AnyCommandHandler[],
   ) {
     this.instanceByCons = new Map(
-      commands.map((command) => [command.constructor as SubCommand, command]),
+      commands.map((command) => [command.constructor as CommandClass, command]),
     );
     this.byPath = this.buildRouteMap();
 
@@ -64,21 +68,14 @@ export class CommandRegistry {
         i,
         command.getPermissions(),
       );
-
       if (hasPerms.isErr()) {
-        if (i.isChatInputCommand()) {
-          const t = this.translator.forLocale(resolveLocale(i));
-          i.reply(new AppErrorMessage(t, hasPerms.error).build());
-        }
+        if (i.isChatInputCommand()) await this.replyError(i, hasPerms.error);
         return errRes(hasPerms.error);
       }
 
       if (!hasPerms.value) {
         const error = AppError.unauthorized("User is missing permissions");
-        if (i.isChatInputCommand()) {
-          const t = this.translator.forLocale(resolveLocale(i));
-          i.reply(new AppErrorMessage(t, error).build());
-        }
+        if (i.isChatInputCommand()) await this.replyError(i, error);
         return errRes(error);
       }
     } else if (command.getGuildOnly()) {
@@ -104,25 +101,40 @@ export class CommandRegistry {
       `[CommandRegistry] Running "/${path}" command using "${command.getBuilder().name}" handler`,
     );
     if (i.isChatInputCommand()) {
-      return command.handle(i);
+      const result = await command.handle(i);
+      if (result.isErr() && !i.replied && !i.deferred) {
+        await this.replyError(i, result.error);
+      }
+      return result;
     }
     return command.handleAutoComplete(i);
   }
 
-  private resolve(subCommand: SubCommand): CommandHandler {
-    const instance = this.instanceByCons.get(subCommand);
-    if (!instance) {
-      throw new Error(
-        `[CommandRegistry] No handler bound for ${subCommand.name}. Bind it to DiscordDiTypes.Command`,
-      );
-    }
-    return instance;
+  private async replyError(
+    i: ChatInputCommandInteraction,
+    error: AppError,
+  ): Promise<void> {
+    const t = this.translator.forLocale(resolveLocale(i));
+    await i.reply({
+      ...new AppErrorMessage(t, error).build(),
+      flags: [MessageFlags.IsComponentsV2, MessageFlags.Ephemeral],
+    });
   }
 
-  private buildRouteMap(): Map<string, CommandHandler> {
-    const map = new Map<string, CommandHandler>();
+  private resolve<T extends AnyCommandHandler>(command: CommandClass<T>): T {
+    const instance = this.instanceByCons.get(command);
+    if (!instance) {
+      throw new Error(
+        `[CommandRegistry] No handler bound for ${command.name}. Bind it to DiscordDiTypes.Command`,
+      );
+    }
+    return instance as T;
+  }
 
-    const register = (prefix: string[], subCommand: SubCommand): void => {
+  private buildRouteMap(): Map<string, AnyCommandHandler> {
+    const map = new Map<string, AnyCommandHandler>();
+
+    const register = (prefix: string[], subCommand: CommandClass): void => {
       const instance = this.resolve(subCommand);
       if (!instance.getEnabled()) return;
 
@@ -132,6 +144,11 @@ export class CommandRegistry {
     };
 
     for (const command of getCommandsConfig(this.translator)) {
+      if ("command" in command) {
+        register([], command.command);
+        continue;
+      }
+
       if ("subcommands" in command) {
         for (const subCommand of command.subcommands) {
           register([command.builder.name], subCommand);
@@ -154,6 +171,12 @@ export class CommandRegistry {
     const payload: ApplicationCommandDataResolvable[] = [];
 
     for (const command of getCommandsConfig(this.translator)) {
+      if ("command" in command) {
+        const instance = this.resolve(command.command);
+        if (instance.getEnabled()) payload.push(instance.getBuilder());
+        continue;
+      }
+
       const builder = command.builder;
 
       if ("subcommands" in command) {

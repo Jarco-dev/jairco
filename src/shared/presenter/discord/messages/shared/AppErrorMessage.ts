@@ -20,7 +20,7 @@ export class AppErrorMessage implements BaseMessage {
     return new StatusMessage(
       this.t,
       StatusMessageType.Error,
-      `errors.title.${this.error.code as AppErrorCodes}`,
+      `shared.errors.title.${this.error.code as AppErrorCodes}`,
     ).build();
   }
 }

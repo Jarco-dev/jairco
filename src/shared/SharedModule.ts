@@ -1,4 +1,5 @@
 import { ContainerModule } from "inversify";
+import type { CronSchedule } from "@/shared/application/interfaces/CronSchedule.ts";
 import type { DatabaseTransactionManager } from "@/shared/application/interfaces/DatabaseTransactionManager.ts";
 import type { DateProvider } from "@/shared/application/interfaces/DateProvider.ts";
 import type { IdGenerator } from "@/shared/application/interfaces/IdGenerator.ts";
@@ -7,6 +8,7 @@ import type { Logger } from "@/shared/application/interfaces/Logger.ts";
 import type { Translator } from "@/shared/application/interfaces/Translator.ts";
 import { StateService } from "@/shared/application/services/StateService.ts";
 import { env } from "@/shared/infrastructure/config/env.ts";
+import { NodeCronSchedule } from "@/shared/infrastructure/cron/NodeCronSchedule.ts";
 import { NodeDateProvider } from "@/shared/infrastructure/date/NodeDateProvider.ts";
 import { Cuid2IdGenerator } from "@/shared/infrastructure/ids/Cuid2IdGenerator.ts";
 import { ConsoleLogger } from "@/shared/infrastructure/logging/ConsoleLogger.ts";
@@ -29,6 +31,7 @@ export const SharedModule = new ContainerModule(({ bind }) => {
   bind<KeyValueStore>(SharedDiTypes.KeyValueStore).to(RedisKeyValueStore);
 
   // Utils
+  bind<CronSchedule>(SharedDiTypes.CronSchedule).to(NodeCronSchedule);
   bind<DateProvider>(SharedDiTypes.DateProvider).to(NodeDateProvider);
   bind<IdGenerator>(SharedDiTypes.IdGenerator).to(Cuid2IdGenerator);
   bind<Logger>(SharedDiTypes.Logger).to(ConsoleLogger);

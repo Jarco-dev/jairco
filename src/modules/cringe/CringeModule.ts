@@ -1,0 +1,98 @@
+import { ContainerModule } from "inversify";
+import type { CringeRepository } from "@/modules/cringe/application/interfaces/CringeRepository.ts";
+import type { CringeSettingsRepository } from "@/modules/cringe/application/interfaces/CringeSettingsRepository.ts";
+import { AddCringeUseCase } from "@/modules/cringe/application/usecases/AddCringeUseCase.ts";
+import { DeleteCringeUseCase } from "@/modules/cringe/application/usecases/DeleteCringeUseCase.ts";
+import { GetCringeLeaderboardUseCase } from "@/modules/cringe/application/usecases/GetCringeLeaderboardUseCase.ts";
+import { GetCringeSettingsUseCase } from "@/modules/cringe/application/usecases/GetCringeSettingsUseCase.ts";
+import { GetCringeStatisticsUseCase } from "@/modules/cringe/application/usecases/GetCringeStatisticsUseCase.ts";
+import { GetCringeUseCase } from "@/modules/cringe/application/usecases/GetCringeUseCase.ts";
+import { GetUserCringesUseCase } from "@/modules/cringe/application/usecases/GetUserCringesUseCase.ts";
+import { ResetUserCringesUseCase } from "@/modules/cringe/application/usecases/ResetUserCringesUseCase.ts";
+import { UpdateCringeSettingsUseCase } from "@/modules/cringe/application/usecases/UpdateCringeSettingsUseCase.ts";
+import { CringeDiTypes } from "@/modules/cringe/CringeDiTypes.ts";
+import { PrismaCringeRepository } from "@/modules/cringe/infrastructure/repositories/PrismaCringeRepository.ts";
+import { PrismaCringeSettingsRepository } from "@/modules/cringe/infrastructure/repositories/PrismaCringeSettingsRepository.ts";
+import { AddCringeCommand } from "@/modules/cringe/presenter/discord/commands/AddCringeCommand.ts";
+import { AddCringeContextMenu } from "@/modules/cringe/presenter/discord/commands/AddCringeContextMenu.ts";
+import { OpenCringeCommand } from "@/modules/cringe/presenter/discord/commands/OpenCringeCommand.ts";
+import { CringeAllTimePeriodButton } from "@/modules/cringe/presenter/discord/components/CringeAllTimePeriodButton.ts";
+import { CringeCancelButton } from "@/modules/cringe/presenter/discord/components/CringeCancelButton.ts";
+import { CringeConfirmButton } from "@/modules/cringe/presenter/discord/components/CringeConfirmButton.ts";
+import { CringeDeleteButton } from "@/modules/cringe/presenter/discord/components/CringeDeleteButton.ts";
+import { CringeDirectionButton } from "@/modules/cringe/presenter/discord/components/CringeDirectionButton.ts";
+import { CringeEntrySelect } from "@/modules/cringe/presenter/discord/components/CringeEntrySelect.ts";
+import { CringeMonthPeriodButton } from "@/modules/cringe/presenter/discord/components/CringeMonthPeriodButton.ts";
+import { CringeNextPageButton } from "@/modules/cringe/presenter/discord/components/CringeNextPageButton.ts";
+import { CringePreviousPageButton } from "@/modules/cringe/presenter/discord/components/CringePreviousPageButton.ts";
+import { CringeResetButton } from "@/modules/cringe/presenter/discord/components/CringeResetButton.ts";
+import { CringeUserSelect } from "@/modules/cringe/presenter/discord/components/CringeUserSelect.ts";
+import { CringeViewSelect } from "@/modules/cringe/presenter/discord/components/CringeViewSelect.ts";
+import { CringeYearPeriodButton } from "@/modules/cringe/presenter/discord/components/CringeYearPeriodButton.ts";
+import { CringeAdder } from "@/modules/cringe/presenter/discord/services/CringeAdder.ts";
+import { CringePanelService } from "@/modules/cringe/presenter/discord/services/CringePanelService.ts";
+import type { CringePanelData } from "@/modules/cringe/presenter/discord/states/CringePanelState.ts";
+import { DiscordDiTypes } from "@/shared/presenter/discord/DiscordDiTypes.ts";
+import type { Panel } from "@/shared/presenter/discord/interfaces/Panel.ts";
+
+export const CringeModule = new ContainerModule(({ bind }) => {
+  // Repositories
+  bind<CringeSettingsRepository>(CringeDiTypes.CringeSettingsRepository).to(
+    PrismaCringeSettingsRepository,
+  );
+  bind<CringeRepository>(CringeDiTypes.CringeRepository).to(
+    PrismaCringeRepository,
+  );
+
+  // Services
+  bind(CringeAdder).toSelf();
+  bind<Panel<CringePanelData>>(CringeDiTypes.CringePanel).to(
+    CringePanelService,
+  );
+
+  // Use cases
+  bind(GetCringeSettingsUseCase).toSelf();
+  bind(UpdateCringeSettingsUseCase).toSelf();
+  bind(GetCringeUseCase).toSelf();
+  bind(DeleteCringeUseCase).toSelf();
+  bind(GetUserCringesUseCase).toSelf();
+  bind(ResetUserCringesUseCase).toSelf();
+  bind(GetCringeStatisticsUseCase).toSelf();
+  bind(GetCringeLeaderboardUseCase).toSelf();
+  bind(AddCringeUseCase).toSelf();
+
+  // Commands
+  bind(DiscordDiTypes.Command).to(AddCringeCommand);
+  bind(DiscordDiTypes.Command).to(OpenCringeCommand);
+
+  // Context menus
+  bind(DiscordDiTypes.ContextMenu).to(AddCringeContextMenu);
+
+  // Components
+  bind(CringeMonthPeriodButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(CringeMonthPeriodButton);
+  bind(CringeYearPeriodButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(CringeYearPeriodButton);
+  bind(CringeAllTimePeriodButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(CringeAllTimePeriodButton);
+  bind(CringeCancelButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(CringeCancelButton);
+  bind(CringeConfirmButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(CringeConfirmButton);
+  bind(CringeDeleteButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(CringeDeleteButton);
+  bind(CringeDirectionButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(CringeDirectionButton);
+  bind(CringeEntrySelect).toSelf();
+  bind(DiscordDiTypes.Component).toService(CringeEntrySelect);
+  bind(CringeNextPageButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(CringeNextPageButton);
+  bind(CringePreviousPageButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(CringePreviousPageButton);
+  bind(CringeResetButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(CringeResetButton);
+  bind(CringeUserSelect).toSelf();
+  bind(DiscordDiTypes.Component).toService(CringeUserSelect);
+  bind(CringeViewSelect).toSelf();
+  bind(DiscordDiTypes.Component).toService(CringeViewSelect);
+});

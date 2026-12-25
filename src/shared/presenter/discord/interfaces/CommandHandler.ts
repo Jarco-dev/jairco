@@ -1,6 +1,7 @@
 import type {
   AutocompleteInteraction,
   ChatInputCommandInteraction,
+  SlashCommandOptionsOnlyBuilder,
   SlashCommandSubcommandBuilder,
 } from "discord.js";
 import type { AppError } from "@/shared/kernel/errors/AppError.ts";
@@ -13,8 +14,14 @@ import {
 } from "@/shared/kernel/values/AppPermissionBitField.ts";
 import { Handler } from "@/shared/presenter/discord/interfaces/Handler.ts";
 
-export abstract class CommandHandler extends Handler {
-  abstract getBuilder(): SlashCommandSubcommandBuilder;
+export type AnyCommandHandler = CommandHandler<
+  SlashCommandSubcommandBuilder | SlashCommandOptionsOnlyBuilder
+>;
+
+export abstract class CommandHandler<
+  TBuilder = SlashCommandSubcommandBuilder,
+> extends Handler {
+  abstract getBuilder(): TBuilder;
 
   getGuildOnly(): boolean {
     return false;

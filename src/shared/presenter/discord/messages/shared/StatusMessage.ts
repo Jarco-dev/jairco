@@ -11,6 +11,8 @@ import { COLORS } from "@/shared/presenter/discord/messages/shared/MessageColors
 export enum StatusMessageType {
   Success = "success",
   Error = "error",
+  Warning = "warning",
+  Record = "record",
 }
 
 interface StatusOptions {
@@ -18,10 +20,21 @@ interface StatusOptions {
   color: (typeof COLORS)[keyof typeof COLORS];
 }
 
+interface StatusLayout {
+  title: TranslationKey;
+  /** Small text at the bottom. */
+  hint?: TranslationKey;
+  /** Replaces the emoji of the status type. */
+  emoji?: string;
+}
+
+/** One line, or a title with details and a hint when a layout is given. */
 export class StatusMessage implements BaseMessage {
   private readonly statusOptions: Record<StatusMessageType, StatusOptions> = {
     success: { emoji: "✅", color: COLORS.success },
     error: { emoji: "❌", color: COLORS.error },
+    warning: { emoji: "⚠️", color: COLORS.warning },
+    record: { emoji: "🏆", color: COLORS.record },
   };
   private options: StatusOptions;
 
@@ -30,21 +43,30 @@ export class StatusMessage implements BaseMessage {
     type: StatusMessageType,
     private readonly key: TranslationKey,
     private readonly params?: TranslationParams,
+    private readonly layout?: StatusLayout,
   ) {
     this.options = this.statusOptions[type];
   }
 
   build(): MessageResponse {
-    const content = this.t.get(this.key, this.params);
     const container = new ContainerBuilder()
       .setAccentColor(this.options.color)
-      .addTextDisplayComponents((c) =>
-        c.setContent(`${this.options.emoji}  ${content}`),
-      );
+      .addTextDisplayComponents((c) => c.setContent(this.getContent()));
 
     return {
       components: [container],
       flags: [MessageFlags.IsComponentsV2],
     };
+  }
+
+  private getContent(): string {
+    const { t, params, layout } = this;
+    const content = t.get(this.key, params);
+    const emoji = layout?.emoji ?? this.options.emoji;
+    if (!layout) return `${emoji}  ${content}`;
+
+    const lines = [`### ${emoji} ${t.get(layout.title, params)}`, content];
+    if (layout.hint) lines.push(`-# ${t.get(layout.hint, params)}`);
+    return lines.join("\n");
   }
 }

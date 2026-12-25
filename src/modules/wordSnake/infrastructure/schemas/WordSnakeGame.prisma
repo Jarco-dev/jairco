@@ -1,0 +1,11 @@
+// use prisma-8
+
+model WordSnakeGame {
+  guildId              Int     @id
+  currentWord          String?
+  currentUserDiscordId String?
+  length               Int     @default(0)
+  highestLength        Int     @default(0)
+
+  Guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+}

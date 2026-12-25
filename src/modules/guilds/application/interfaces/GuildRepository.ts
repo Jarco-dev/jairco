@@ -5,6 +5,8 @@ import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 
 export interface GuildRepository {
   save(guild: Guild): Promise<ResultType<Guild, AppError>>;
+  /** Returns the id of the guild, creates it when it isn't stored yet. */
+  ensure(discordId: string, now: Date): Promise<ResultType<GuildId, AppError>>;
   findById(id: GuildId): Promise<ResultType<Guild | null, AppError>>;
   findByDiscordId(
     discordId: string,

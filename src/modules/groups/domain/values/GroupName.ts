@@ -8,7 +8,7 @@ export class GroupName {
   constructor(public readonly value: string) {}
 
   static create(value: string): ResultType<GroupName, AppError> {
-    const normalized = value.trim();
+    const normalized = value.trim().replace(/\s+/g, " ");
 
     if (
       normalized.length < GROUP_NAME_RULES.MIN_LENGTH ||
@@ -23,7 +23,7 @@ export class GroupName {
     if (!GROUP_NAME_RULES.ALLOWED_CHAR_REGEX.test(normalized)) {
       return errRes(
         AppError.validation(
-          "Group names can only contain letters, numbers, and underscores",
+          "Group names can only contain letters, numbers, spaces and underscores",
         ),
       );
     }
