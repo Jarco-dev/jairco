@@ -10,6 +10,7 @@ export function createDiscordClient() {
       GatewayIntentBits.GuildMessages,
       GatewayIntentBits.GuildMessageReactions,
       GatewayIntentBits.MessageContent,
+      GatewayIntentBits.GuildVoiceStates,
     ],
     // Without this, members who aren't cached don't trigger guildMemberRemove
     partials: [Partials.GuildMember],

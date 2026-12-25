@@ -15,4 +15,6 @@ model User {
   WordSnakeStats         WordSnakeStats[]
   CringesGiven           Cringe[]                 @relation("CringeGivenBy")
   CringesReceived        Cringe[]                 @relation("CringeReceivedBy")
+  OwnedVoiceChannels     VoiceChannel[]
+  VoiceChannelMembers    VoiceChannelMember[]
 }

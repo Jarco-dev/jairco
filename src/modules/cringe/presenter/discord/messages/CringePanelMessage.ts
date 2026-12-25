@@ -16,6 +16,7 @@ import type { CringeDirection } from "@/modules/cringe/domain/values/CringeDirec
 import { CringeDirectionButton } from "@/modules/cringe/presenter/discord/components/CringeDirectionButton.ts";
 import { CringeEntrySelect } from "@/modules/cringe/presenter/discord/components/CringeEntrySelect.ts";
 import { CringeNextPageButton } from "@/modules/cringe/presenter/discord/components/CringeNextPageButton.ts";
+import { CringePageSelectButton } from "@/modules/cringe/presenter/discord/components/CringePageSelectButton.ts";
 import { CringePreviousPageButton } from "@/modules/cringe/presenter/discord/components/CringePreviousPageButton.ts";
 import { CringeUserSelect } from "@/modules/cringe/presenter/discord/components/CringeUserSelect.ts";
 import { CringeViewSelect } from "@/modules/cringe/presenter/discord/components/CringeViewSelect.ts";
@@ -141,6 +142,7 @@ export class CringePanelMessage implements BaseMessage {
     const { id, data } = this.state;
     const pageNames = {
       previous: CringePreviousPageButton.NAME,
+      select: CringePageSelectButton.NAME,
       next: CringeNextPageButton.NAME,
     };
 

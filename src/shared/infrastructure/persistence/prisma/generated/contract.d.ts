@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'7214f72b6f4a950f29778327c7ee166903638e02fe0918718e7dffbc46001e6e'>;
+  StorageHashBase<'1d915635170cd64484d07817c6b0fdaa6bd0c596f7d70ff98b59ed16a2d7907c'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
@@ -455,6 +455,8 @@ export namespace Models {
     RemindersSettings: public_RemindersSettings | null;
     Roles: public_Role[];
     StickerFilterSettings: public_StickerFilterSettings | null;
+    VoiceChannelSettings: public_VoiceChannelSettings | null;
+    VoiceChannels: public_VoiceChannel[];
     WelcomeSettings: public_WelcomeSettings | null;
     WordSnakeGame: public_WordSnakeGame | null;
     WordSnakeSettings: public_WordSnakeSettings | null;
@@ -475,6 +477,8 @@ export namespace Models {
       | 'RemindersSettings'
       | 'Roles'
       | 'StickerFilterSettings'
+      | 'VoiceChannelSettings'
+      | 'VoiceChannels'
       | 'WelcomeSettings'
       | 'WordSnakeGame'
       | 'WordSnakeSettings'
@@ -529,6 +533,8 @@ export namespace Models {
     CringesReceived: public_Cringe[];
     GroupUsers: public_GroupUser[];
     Groups: public_Group[];
+    OwnedVoiceChannels: public_VoiceChannel[];
+    VoiceChannelMembers: public_VoiceChannelMember[];
     WordSnakeStats: public_WordSnakeStats[];
     readonly [RelationKeys]?:
       | 'CountingBlacklist'
@@ -538,7 +544,47 @@ export namespace Models {
       | 'CringesReceived'
       | 'GroupUsers'
       | 'Groups'
+      | 'OwnedVoiceChannels'
+      | 'VoiceChannelMembers'
       | 'WordSnakeStats';
+  };
+  export type public_VoiceChannel = {
+    createdAt: FieldOutputTypes['public']['VoiceChannel']['createdAt'];
+    dashboardMessageId: FieldOutputTypes['public']['VoiceChannel']['dashboardMessageId'];
+    discordId: FieldOutputTypes['public']['VoiceChannel']['discordId'];
+    guildId: FieldOutputTypes['public']['VoiceChannel']['guildId'];
+    hidden: FieldOutputTypes['public']['VoiceChannel']['hidden'];
+    id: FieldOutputTypes['public']['VoiceChannel']['id'];
+    locked: FieldOutputTypes['public']['VoiceChannel']['locked'];
+    ownerId: FieldOutputTypes['public']['VoiceChannel']['ownerId'];
+    ownerLeftAt: FieldOutputTypes['public']['VoiceChannel']['ownerLeftAt'];
+    Guild: public_Guild;
+    Members: public_VoiceChannelMember[];
+    Owner: public_User;
+    readonly [RelationKeys]?: 'Guild' | 'Members' | 'Owner';
+  };
+  export type public_VoiceChannelMember = {
+    access: FieldOutputTypes['public']['VoiceChannelMember']['access'];
+    userId: FieldOutputTypes['public']['VoiceChannelMember']['userId'];
+    voiceChannelId: FieldOutputTypes['public']['VoiceChannelMember']['voiceChannelId'];
+    User: public_User;
+    VoiceChannel: public_VoiceChannel;
+    readonly [RelationKeys]?: 'User' | 'VoiceChannel';
+  };
+  export type public_VoiceChannelSettings = {
+    categoryId: FieldOutputTypes['public']['VoiceChannelSettings']['categoryId'];
+    claimDelayMinutes: FieldOutputTypes['public']['VoiceChannelSettings']['claimDelayMinutes'];
+    enabled: FieldOutputTypes['public']['VoiceChannelSettings']['enabled'];
+    guildId: FieldOutputTypes['public']['VoiceChannelSettings']['guildId'];
+    hidden: FieldOutputTypes['public']['VoiceChannelSettings']['hidden'];
+    locked: FieldOutputTypes['public']['VoiceChannelSettings']['locked'];
+    logActions: FieldOutputTypes['public']['VoiceChannelSettings']['logActions'];
+    logPresence: FieldOutputTypes['public']['VoiceChannelSettings']['logPresence'];
+    nameTemplate: FieldOutputTypes['public']['VoiceChannelSettings']['nameTemplate'];
+    triggerChannelId: FieldOutputTypes['public']['VoiceChannelSettings']['triggerChannelId'];
+    userLimit: FieldOutputTypes['public']['VoiceChannelSettings']['userLimit'];
+    Guild: public_Guild;
+    readonly [RelationKeys]?: 'Guild';
   };
   export type public_WelcomeSettings = {
     channelId: FieldOutputTypes['public']['WelcomeSettings']['channelId'];
@@ -601,6 +647,9 @@ export declare const models: {
     Role: Models.public_Role;
     StickerFilterSettings: Models.public_StickerFilterSettings;
     User: Models.public_User;
+    VoiceChannel: Models.public_VoiceChannel;
+    VoiceChannelMember: Models.public_VoiceChannelMember;
+    VoiceChannelSettings: Models.public_VoiceChannelSettings;
     WelcomeSettings: Models.public_WelcomeSettings;
     WordSnakeGame: Models.public_WordSnakeGame;
     WordSnakeSettings: Models.public_WordSnakeSettings;
@@ -1792,6 +1841,302 @@ type ContractBase = Omit<
               indexes: readonly [];
               foreignKeys: readonly [];
             };
+            readonly VoiceChannel: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly dashboardMessageId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly discordId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly guildId: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly hidden: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly locked: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly ownerId: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly ownerLeftAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [
+                { readonly columns: readonly ['discordId'] },
+                { readonly columns: readonly ['guildId', 'ownerId'] },
+              ];
+              indexes: readonly [
+                {
+                  readonly name: 'VoiceChannel_guildId_idx_b8c02cbb';
+                  readonly prefix: 'VoiceChannel_guildId_idx';
+                  readonly columns: readonly ['guildId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'VoiceChannel_ownerId_idx_e2d0c1ef';
+                  readonly prefix: 'VoiceChannel_ownerId_idx';
+                  readonly columns: readonly ['ownerId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'VoiceChannel';
+                    readonly columns: readonly ['guildId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Guild';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'VoiceChannel';
+                    readonly columns: readonly ['ownerId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'User';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly VoiceChannelMember: {
+              columns: {
+                readonly access: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly userId: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly voiceChannelId: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['voiceChannelId', 'userId'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'VoiceChannelMember_userId_idx_a489d58a';
+                  readonly prefix: 'VoiceChannelMember_userId_idx';
+                  readonly columns: readonly ['userId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'VoiceChannelMember_voiceChannelId_idx_2f4c3073';
+                  readonly prefix: 'VoiceChannelMember_voiceChannelId_idx';
+                  readonly columns: readonly ['voiceChannelId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'VoiceChannelMember';
+                    readonly columns: readonly ['userId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'User';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'VoiceChannelMember';
+                    readonly columns: readonly ['voiceChannelId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'VoiceChannel';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly VoiceChannelSettings: {
+              columns: {
+                readonly categoryId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly claimDelayMinutes: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/int4@1', 5>;
+                  };
+                  readonly many: false;
+                };
+                readonly enabled: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly guildId: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly hidden: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly locked: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly logActions: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', true>;
+                  };
+                  readonly many: false;
+                };
+                readonly logPresence: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', true>;
+                  };
+                  readonly many: false;
+                };
+                readonly nameTemplate: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly triggerChannelId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly userLimit: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/int4@1', 0>;
+                  };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['guildId'] };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'VoiceChannelSettings';
+                    readonly columns: readonly ['guildId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Guild';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
             readonly WelcomeSettings: {
               columns: {
                 readonly channelId: {
@@ -2117,6 +2462,18 @@ type ContractBase = Omit<
       readonly model: 'StickerFilterSettings';
     };
     readonly User: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+    readonly VoiceChannel: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'VoiceChannel';
+    };
+    readonly VoiceChannelMember: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'VoiceChannelMember';
+    };
+    readonly VoiceChannelSettings: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'VoiceChannelSettings';
+    };
     readonly WelcomeSettings: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'WelcomeSettings';
@@ -3028,6 +3385,29 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['guildId'];
                 };
               };
+              readonly VoiceChannelSettings: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'VoiceChannelSettings';
+                };
+                readonly cardinality: '1:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['guildId'];
+                };
+              };
+              readonly VoiceChannels: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'VoiceChannel';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['guildId'];
+                };
+              };
               readonly WelcomeSettings: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -3445,6 +3825,28 @@ type ContractBase = Omit<
                   readonly targetColumns: readonly ['id'];
                 };
               };
+              readonly OwnedVoiceChannels: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'VoiceChannel';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['ownerId'];
+                };
+              };
+              readonly VoiceChannelMembers: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'VoiceChannelMember';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
               readonly WordSnakeStats: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -3465,6 +3867,230 @@ type ContractBase = Omit<
                 readonly discordId: { readonly column: 'discordId' };
                 readonly id: { readonly column: 'id' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
+          readonly VoiceChannel: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly dashboardMessageId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly discordId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly guildId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly hidden: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly locked: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly ownerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly ownerLeftAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly Guild: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Guild';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['guildId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly Members: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'VoiceChannelMember';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['voiceChannelId'];
+                };
+              };
+              readonly Owner: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['ownerId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'VoiceChannel';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly dashboardMessageId: { readonly column: 'dashboardMessageId' };
+                readonly discordId: { readonly column: 'discordId' };
+                readonly guildId: { readonly column: 'guildId' };
+                readonly hidden: { readonly column: 'hidden' };
+                readonly id: { readonly column: 'id' };
+                readonly locked: { readonly column: 'locked' };
+                readonly ownerId: { readonly column: 'ownerId' };
+                readonly ownerLeftAt: { readonly column: 'ownerLeftAt' };
+              };
+            };
+          };
+          readonly VoiceChannelMember: {
+            readonly fields: {
+              readonly access: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly voiceChannelId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+            };
+            readonly relations: {
+              readonly User: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly VoiceChannel: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'VoiceChannel';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['voiceChannelId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'VoiceChannelMember';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly access: { readonly column: 'access' };
+                readonly userId: { readonly column: 'userId' };
+                readonly voiceChannelId: { readonly column: 'voiceChannelId' };
+              };
+            };
+          };
+          readonly VoiceChannelSettings: {
+            readonly fields: {
+              readonly categoryId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly claimDelayMinutes: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly enabled: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly guildId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly hidden: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly locked: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly logActions: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly logPresence: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly nameTemplate: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly triggerChannelId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly userLimit: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+            };
+            readonly relations: {
+              readonly Guild: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Guild';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['guildId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'VoiceChannelSettings';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly categoryId: { readonly column: 'categoryId' };
+                readonly claimDelayMinutes: { readonly column: 'claimDelayMinutes' };
+                readonly enabled: { readonly column: 'enabled' };
+                readonly guildId: { readonly column: 'guildId' };
+                readonly hidden: { readonly column: 'hidden' };
+                readonly locked: { readonly column: 'locked' };
+                readonly logActions: { readonly column: 'logActions' };
+                readonly logPresence: { readonly column: 'logPresence' };
+                readonly nameTemplate: { readonly column: 'nameTemplate' };
+                readonly triggerChannelId: { readonly column: 'triggerChannelId' };
+                readonly userLimit: { readonly column: 'userLimit' };
               };
             };
           };

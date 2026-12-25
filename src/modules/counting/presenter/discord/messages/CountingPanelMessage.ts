@@ -7,6 +7,7 @@ import type {
 } from "@/modules/counting/application/dtos/CountingStatsDto.ts";
 import type { CountingLeaderboardType } from "@/modules/counting/domain/values/CountingLeaderboardType.ts";
 import { CountingNextPageButton } from "@/modules/counting/presenter/discord/components/CountingNextPageButton.ts";
+import { CountingPageSelectButton } from "@/modules/counting/presenter/discord/components/CountingPageSelectButton.ts";
 import { CountingPreviousPageButton } from "@/modules/counting/presenter/discord/components/CountingPreviousPageButton.ts";
 import { CountingUserSelect } from "@/modules/counting/presenter/discord/components/CountingUserSelect.ts";
 import { CountingViewSelect } from "@/modules/counting/presenter/discord/components/CountingViewSelect.ts";
@@ -54,6 +55,7 @@ export class CountingPanelMessage implements BaseMessage {
         PageButton.buildRow(
           {
             previous: CountingPreviousPageButton.NAME,
+            select: CountingPageSelectButton.NAME,
             next: CountingNextPageButton.NAME,
           },
           id,

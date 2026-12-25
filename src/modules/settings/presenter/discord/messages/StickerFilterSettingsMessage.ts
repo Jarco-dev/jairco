@@ -2,6 +2,7 @@ import type { MessageActionRowComponentBuilder } from "discord.js";
 import type { StickerFilterSettings } from "@/modules/channels/domain/entities/StickerFilterSettings.ts";
 import { StickerFilterChannelSelect } from "@/modules/settings/presenter/discord/components/stickerFilter/StickerFilterChannelSelect.ts";
 import { StickerFilterNextPageButton } from "@/modules/settings/presenter/discord/components/stickerFilter/StickerFilterNextPageButton.ts";
+import { StickerFilterPageSelectButton } from "@/modules/settings/presenter/discord/components/stickerFilter/StickerFilterPageSelectButton.ts";
 import { StickerFilterPreviousPageButton } from "@/modules/settings/presenter/discord/components/stickerFilter/StickerFilterPreviousPageButton.ts";
 import { ToggleStickerFilterButton } from "@/modules/settings/presenter/discord/components/stickerFilter/ToggleStickerFilterButton.ts";
 import { SettingsPageMessage } from "@/modules/settings/presenter/discord/messages/SettingsPageMessage.ts";
@@ -30,6 +31,7 @@ export class StickerFilterSettingsMessage implements BaseMessage {
         PageButton.buildRow(
           {
             previous: StickerFilterPreviousPageButton.NAME,
+            select: StickerFilterPageSelectButton.NAME,
             next: StickerFilterNextPageButton.NAME,
           },
           stateId,

@@ -21,6 +21,12 @@ export const enUS: TranslationCatalog = {
     selectView: "Select what to view…",
     selectUser: "View a user…",
     noLeaderboard: "Nobody is on this leaderboard yet",
+    pageSelect: {
+      title: "Go to page",
+      page: "Page",
+      description: "1 to {{max}}",
+      invalid: "The page has to be a whole number from 1 to {{max}}",
+    },
   },
   permissions: {
     Administrator: "Administrator",
@@ -40,6 +46,9 @@ export const enUS: TranslationCatalog = {
     ViewBanCount: "View ban count",
     ManageWelcome: "Manage welcome",
     ManageReminders: "Manage reminders",
+    ConfigureVoiceChannels: "Configure voice channels",
+    ManageVoiceChannels: "Manage voice channels",
+    BypassVoiceModeration: "Can't be kicked or banned from voice",
   },
   commandsConfig: {
     settings: {
@@ -61,6 +70,10 @@ export const enUS: TranslationCatalog = {
     calendar: {
       name: "calendar",
       description: "Everything to do with the calendar",
+    },
+    voice: {
+      name: "voice",
+      description: "Everything to do with your own voice channel",
     },
   },
   commands: {
@@ -160,10 +173,34 @@ export const enUS: TranslationCatalog = {
         description: "View and manage planned events",
       },
     },
+    voiceDashboard: {
+      builder: {
+        name: "dashboard",
+        description: "Manage the voice channel you're in",
+      },
+    },
+    voiceLogs: {
+      builder: {
+        name: "logs",
+        description: "See the latest logs of the voice channel you're in",
+      },
+    },
+    voiceRequest: {
+      builder: {
+        name: "request",
+        description: "Ask to join a locked or full voice channel",
+      },
+    },
   },
   contextMenus: {
     addCringe: {
       name: "Add cringe",
+    },
+    kickVoice: {
+      name: "Kick from voice",
+    },
+    banVoice: {
+      name: "Ban from voice",
     },
   },
   messages: {
@@ -450,6 +487,148 @@ export const enUS: TranslationCatalog = {
           "Format: 21/02/2027. After this the event counts as old",
       },
       invalidEndDate: "Invalid end date, use a format like 21/02/2027",
+    },
+    voiceChannelsSettings: {
+      title: "Voice channels",
+      description:
+        "Members get their own voice channel by joining the channel you choose below. New channels copy the permissions of the category.",
+      selectTrigger: "Select the channel to join…",
+      selectCategory: "Select the category for new channels…",
+      personalChannel:
+        "This is someone's own voice channel, select another one",
+      locked: "Lock new channels",
+      hidden: "Hide new channels",
+      logPresence: "Log who joins and leaves",
+      logActions: "Log changes and kicks",
+      defaults:
+        "**Name:** {{name}}\n**User limit:** {{limit}}\n**Everyone can claim after:** {{delay}} minute(s)",
+      edit: "Edit defaults",
+      modal: {
+        name: "Name of new channels",
+        nameDescription: "Use {{user}} for the name of the owner",
+        limit: "User limit",
+        limitDescription: "0 to {{max}}, 0 means unlimited",
+        delay: "Minutes before everyone can claim",
+        delayDescription:
+          "0 to {{max}}, after the owner leaves. Channel admins can claim immediately",
+      },
+      invalid: "Fill in a name, and whole numbers within the limits",
+    },
+    voice: {
+      logsUntil: "Logs until {{time}}, use the command again for newer ones",
+      noLogs: "Nothing has been logged yet",
+      unlimited: "Unlimited",
+      locked: "🔒 Locked",
+      unlocked: "🔓 Unlocked",
+      hidden: "🙈 Hidden",
+      visible: "👁️ Visible",
+      limitValue: "👥 User limit: {{limit}}",
+      limitHint: "People can still ask to join when it's full",
+      lockedHint: "Others have to ask to join",
+      unlockedHint: "Everyone who sees the channel can join",
+      hiddenHint: "Only people you give access can find it",
+      visibleHint: "Others can see the channel and who's in it",
+      peopleValue: "🛡️ People",
+      adminList: "Admins: {{users}}",
+      whitelistList: "Whitelist: {{users}}",
+      banList: "Banned: {{users}}",
+      noPeople: "Choose admins, give people access, kick or ban",
+      ownerValue: "👑 **Owner:** {{owner}}",
+      ownerLeft:
+        "The owner left. Channel admins can claim the channel now, everyone else in the call can from {{time}}, or when there's no admin in the call.",
+      rename: "Rename",
+      limit: "User limit",
+      lock: "Lock",
+      unlock: "Unlock",
+      hide: "Hide",
+      show: "Show",
+      people: "People",
+      transfer: "Transfer",
+      claim: "Claim",
+      name: "Name",
+      limitDescription: "0 to {{max}}, 0 means unlimited",
+      invalidLimit: "The user limit has to be a whole number from 0 to {{max}}",
+      renameLimit:
+        "Discord only allows {{max}} renames per 10 minutes, try again {{time}}",
+      notInChannel: "You have to be in the voice channel to do this",
+      syncFailed:
+        "I couldn't change this in Discord, I might be missing permissions",
+      createFailed:
+        "I couldn't create your voice channel. Ask a server admin to check my permissions and the category",
+      peopleTitle: "People",
+      admins:
+        "**Admins**\n-# Can do everything except choose admins and transfer the channel",
+      whitelist:
+        "**Whitelist**\n-# Can always join, also when the channel is locked or hidden",
+      bans: "**Banned**\n-# Can't join, remove someone from the list to unban them",
+      kick: "**Kick**\n-# Disconnects someone, they can join again if they have access",
+      selectUsers: "Select users…",
+      selectUser: "Select a user…",
+      transferTitle: "Transfer the channel",
+      transferDescription:
+        "Choose someone in the call as the new owner. You become a normal user.",
+      transferred: "{{user}} is now the owner",
+      nobodyElse: "There's nobody else in the call",
+      targetNotInCall: "{{user}} isn't in the call",
+      isBot: "Bots can't be the owner",
+      targetOwnsAnother: "{{user}} already owns another voice channel",
+      ownsAnother: "You already own another voice channel",
+      alreadyOwner: "You're already the owner of this channel",
+      ownerPresent: "The owner is still in the call",
+      claimTooEarly:
+        "There's still a channel admin in the call, you can claim the channel {{time}}",
+      isOwner: "The owner can't be added to a list",
+      limitReached: "A list can have up to {{max}} users",
+      cantModerate: "You can't kick or ban {{users}}",
+      kicked: "{{user}} was kicked from the call",
+      banned: "{{user}} was banned from this voice channel",
+      adminGranted: "You're now an admin of {{channel}}",
+      adminRevoked: "You're no longer an admin of {{channel}}",
+      request: {
+        deniedAndBanned:
+          "Your request to join {{channel}} was denied, and you were banned from it",
+        ban: "Ban",
+        bannedBy: "{{actor}} banned {{user}} from this channel",
+        title: "Request to join",
+        description:
+          "Choose a locked or full voice channel. You are moved when someone accepts your request.",
+        select: "Select a voice channel…",
+        empty:
+          "There are no locked or full voice channels you can request to join",
+        notFound: "There's no voice channel here you can request to join",
+        ownChannel:
+          "This is your own channel. Join {{channel}} and I'll move you to it",
+        inside: "You're already in this voice channel",
+        canJoin: "You don't need to ask, you can join {{channel}}",
+        banned: "You're banned from {{channel}}",
+        alreadyRequested: "You already asked to join {{channel}} recently",
+        sent: "Your request to join {{channel}} was sent",
+        moved: "Your request was accepted, you were moved to {{channel}}",
+        accepted:
+          "Your request was accepted. Join any voice channel within {{minutes}} minutes and I'll move you to {{channel}}",
+        denied: "Your request to join {{channel}} was denied",
+        incoming: "🚪 {{user}} wants to join",
+        accept: "Accept",
+        deny: "Deny",
+        acceptedBy: "{{actor}} let {{user}} in",
+        deniedBy: "{{actor}} denied the request of {{user}}",
+      },
+    },
+    voiceLog: {
+      joined: "➡️ {{user}} joined",
+      left: "⬅️ {{user}} left",
+      renamed: "✏️ {{actor}} renamed the channel to {{name}}",
+      limited: "👥 {{actor}} set the user limit to {{limit}}",
+      locked: "🔒 {{actor}} locked the channel",
+      unlocked: "🔓 {{actor}} unlocked the channel",
+      hidden: "🙈 {{actor}} hid the channel",
+      shown: "👁️ {{actor}} made the channel visible",
+      adminChanged: "🛡️ {{actor}} changed the admins: {{changes}}",
+      whitelistedChanged: "📋 {{actor}} changed the whitelist: {{changes}}",
+      bansChanged: "🔨 {{actor}} changed the bans: {{changes}}",
+      kicked: "👢 {{actor}} kicked {{user}}",
+      transferred: "👑 {{actor}} made {{user}} the owner",
+      claimed: "👑 {{user}} claimed the channel",
     },
   },
 };

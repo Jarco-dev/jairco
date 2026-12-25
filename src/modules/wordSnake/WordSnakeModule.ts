@@ -16,6 +16,8 @@ import { PrismaWordSnakeStatsRepository } from "@/modules/wordSnake/infrastructu
 import { WoordenlijstWordChecker } from "@/modules/wordSnake/infrastructure/services/WoordenlijstWordChecker.ts";
 import { OpenWordSnakeCommand } from "@/modules/wordSnake/presenter/discord/commands/OpenWordSnakeCommand.ts";
 import { WordSnakeNextPageButton } from "@/modules/wordSnake/presenter/discord/components/WordSnakeNextPageButton.ts";
+import { WordSnakePageSelectButton } from "@/modules/wordSnake/presenter/discord/components/WordSnakePageSelectButton.ts";
+import { WordSnakePageSelectModal } from "@/modules/wordSnake/presenter/discord/components/WordSnakePageSelectModal.ts";
 import { WordSnakePreviousPageButton } from "@/modules/wordSnake/presenter/discord/components/WordSnakePreviousPageButton.ts";
 import { WordSnakeUserSelect } from "@/modules/wordSnake/presenter/discord/components/WordSnakeUserSelect.ts";
 import { WordSnakeViewSelect } from "@/modules/wordSnake/presenter/discord/components/WordSnakeViewSelect.ts";
@@ -70,6 +72,10 @@ export const WordSnakeModule = new ContainerModule(({ bind }) => {
   // Components
   bind(WordSnakeNextPageButton).toSelf();
   bind(DiscordDiTypes.Component).toService(WordSnakeNextPageButton);
+  bind(WordSnakePageSelectButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(WordSnakePageSelectButton);
+  bind(WordSnakePageSelectModal).toSelf();
+  bind(DiscordDiTypes.Component).toService(WordSnakePageSelectModal);
   bind(WordSnakePreviousPageButton).toSelf();
   bind(DiscordDiTypes.Component).toService(WordSnakePreviousPageButton);
   bind(WordSnakeUserSelect).toSelf();

@@ -93,6 +93,7 @@ src/
 | `guilds`, `users`, `groups` | Stored servers and users, permission groups |
 | `channels` | Sticker filter: on/off per server, and per channel |
 | `counting`, `wordSnake`, `cringe`, `welcome`, `calendar`, `reminders` | One feature each, including its own settings data and use cases |
+| `voiceChannels` | Personal voice channels: join to create, dashboard, moderation and join requests |
 | `settings` | Only the Discord UI of `/settings overview`, for every feature (one page per feature) |
 
 Direction: `domain` knows nothing of `application` or `infrastructure`; `application` depends on `domain` and owns the repository/service interfaces; `infrastructure` implements those interfaces. Never import infrastructure from domain.
@@ -142,6 +143,7 @@ A panel is one message that is re-rendered from its state after every interactio
 - Component handlers inject `Panel<TData>` through the token, never the class: the panel imports its messages and those import the components, so importing the class back creates a cycle that breaks `@inject`. They change data with a use case and end with `return this.panel.update(i, stateId, changes)`.
 - Messages build components with the static `build(t, stateId, …)` of the handler. `getBuilder` uses the same method.
 - Every component handler overrides `getPermissions()`. Lists use a select menu, because custom IDs have to be unique within a message.
+- Paged panels use `PageButton.buildRow` with three handlers of their own: the previous and next `PageButton`, and a `PageSelectButton` in the middle that opens the panel's `PageSelectModal`.
 
 Adding a settings page:
 1. Add the settings entity, repository and `Get…`/`Update…SettingsUseCase` to the feature's own module. Rules such as "needs a channel before it can be enabled" belong in the entity.
@@ -150,6 +152,13 @@ Adding a settings page:
 Groups have a hierarchy, enforced by `GroupActor` in the use cases: people only change groups with less access than they have, never their own highest group, and only give access that stays below their own. Administrators (the server owner, Discord administrators and people with the `Administrator` permission from a group) are above every group, and only they can give `ADMIN_PERMISSIONS` or change groups that have them.
 
 The client never pings anyone by default. Set `allowedMentions` on messages that should.
+
+## Voice channels
+
+- `VoiceContextResolver` is the only way to get a channel to change: people can only change the personal channel they are in, including people with `ManageVoiceChannels`.
+- Bans aren't stored. A banned user is a member overwrite in Discord that denies `Connect` (`getBannedIds`). Admins, the whitelist, locked and hidden are stored.
+- After changing a stored channel, call `VoiceDashboard.update` (from its components) or `VoiceChannelSync.sync`. They rebuild all permissions from the category (`buildVoiceOverwrites`) and update the dashboard in the side chat, so never change overwrites directly. Pass the channel from before the change as `previous`: when Discord refuses, the change is undone and the dashboard stays as it was.
+- The dashboard in the side chat is shared and doesn't expire, so it isn't a `BasePanel`. Other voice panels expire after 15 minutes (`VoiceContextResolver`). Its components use the Discord ID of the channel as `stateId`.
 
 ## State between handlers
 

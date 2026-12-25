@@ -5,6 +5,7 @@ import { ADMIN_PERMISSIONS } from "@/modules/groups/domain/rules/GroupPermission
 import { ConfirmDeleteGroupButton } from "@/modules/settings/presenter/discord/components/groups/ConfirmDeleteGroupButton.ts";
 import { DeleteGroupButton } from "@/modules/settings/presenter/discord/components/groups/DeleteGroupButton.ts";
 import { GroupNextPageButton } from "@/modules/settings/presenter/discord/components/groups/GroupNextPageButton.ts";
+import { GroupPageSelectButton } from "@/modules/settings/presenter/discord/components/groups/GroupPageSelectButton.ts";
 import { GroupPermissionsSelect } from "@/modules/settings/presenter/discord/components/groups/GroupPermissionsSelect.ts";
 import { GroupPermissionsTabButton } from "@/modules/settings/presenter/discord/components/groups/GroupPermissionsTabButton.ts";
 import { GroupPreviousPageButton } from "@/modules/settings/presenter/discord/components/groups/GroupPreviousPageButton.ts";
@@ -82,6 +83,7 @@ export class GroupSettingsMessage implements BaseMessage {
         PageButton.buildRow(
           {
             previous: GroupPreviousPageButton.NAME,
+            select: GroupPageSelectButton.NAME,
             next: GroupNextPageButton.NAME,
           },
           id,

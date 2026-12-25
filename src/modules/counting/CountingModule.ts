@@ -21,6 +21,8 @@ import { PrismaCountingSettingsRepository } from "@/modules/counting/infrastruct
 import { PrismaCountingStatsRepository } from "@/modules/counting/infrastructure/repositories/PrismaCountingStatsRepository.ts";
 import { OpenCountingCommand } from "@/modules/counting/presenter/discord/commands/OpenCountingCommand.ts";
 import { CountingNextPageButton } from "@/modules/counting/presenter/discord/components/CountingNextPageButton.ts";
+import { CountingPageSelectButton } from "@/modules/counting/presenter/discord/components/CountingPageSelectButton.ts";
+import { CountingPageSelectModal } from "@/modules/counting/presenter/discord/components/CountingPageSelectModal.ts";
 import { CountingPreviousPageButton } from "@/modules/counting/presenter/discord/components/CountingPreviousPageButton.ts";
 import { CountingUserSelect } from "@/modules/counting/presenter/discord/components/CountingUserSelect.ts";
 import { CountingViewSelect } from "@/modules/counting/presenter/discord/components/CountingViewSelect.ts";
@@ -80,6 +82,10 @@ export const CountingModule = new ContainerModule(({ bind }) => {
   // Components
   bind(CountingNextPageButton).toSelf();
   bind(DiscordDiTypes.Component).toService(CountingNextPageButton);
+  bind(CountingPageSelectButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(CountingPageSelectButton);
+  bind(CountingPageSelectModal).toSelf();
+  bind(DiscordDiTypes.Component).toService(CountingPageSelectModal);
   bind(CountingPreviousPageButton).toSelf();
   bind(DiscordDiTypes.Component).toService(CountingPreviousPageButton);
   bind(CountingUserSelect).toSelf();

@@ -7,6 +7,7 @@ import { GuildDiTypes } from "@/modules/guilds/GuildDiTypes.ts";
 import { ReminderDiTypes } from "@/modules/reminders/ReminderDiTypes.ts";
 import { SettingsDiTypes } from "@/modules/settings/SettingsDiTypes.ts";
 import { UserDiTypes } from "@/modules/users/UserDiTypes.ts";
+import { VoiceChannelDiTypes } from "@/modules/voiceChannels/VoiceChannelDiTypes.ts";
 import { WelcomeDiTypes } from "@/modules/welcome/WelcomeDiTypes.ts";
 import { WordSnakeDiTypes } from "@/modules/wordSnake/WordSnakeDiTypes.ts";
 import { DiscordDiTypes } from "@/shared/presenter/discord/DiscordDiTypes.ts";
@@ -24,6 +25,7 @@ export const DiTypes = {
   calendar: CalendarDiTypes,
   reminders: ReminderDiTypes,
   channels: ChannelDiTypes,
+  voiceChannels: VoiceChannelDiTypes,
   settings: SettingsDiTypes,
   discord: DiscordDiTypes,
 } as const;

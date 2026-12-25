@@ -19,6 +19,8 @@ import { OpenCringeCommand } from "@/modules/cringe/presenter/discord/commands/O
 import { CringeDirectionButton } from "@/modules/cringe/presenter/discord/components/CringeDirectionButton.ts";
 import { CringeEntrySelect } from "@/modules/cringe/presenter/discord/components/CringeEntrySelect.ts";
 import { CringeNextPageButton } from "@/modules/cringe/presenter/discord/components/CringeNextPageButton.ts";
+import { CringePageSelectButton } from "@/modules/cringe/presenter/discord/components/CringePageSelectButton.ts";
+import { CringePageSelectModal } from "@/modules/cringe/presenter/discord/components/CringePageSelectModal.ts";
 import { CringePreviousPageButton } from "@/modules/cringe/presenter/discord/components/CringePreviousPageButton.ts";
 import { CringeUserSelect } from "@/modules/cringe/presenter/discord/components/CringeUserSelect.ts";
 import { CringeViewSelect } from "@/modules/cringe/presenter/discord/components/CringeViewSelect.ts";
@@ -87,6 +89,10 @@ export const CringeModule = new ContainerModule(({ bind }) => {
   bind(DiscordDiTypes.Component).toService(CringeEntrySelect);
   bind(CringeNextPageButton).toSelf();
   bind(DiscordDiTypes.Component).toService(CringeNextPageButton);
+  bind(CringePageSelectButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(CringePageSelectButton);
+  bind(CringePageSelectModal).toSelf();
+  bind(DiscordDiTypes.Component).toService(CringePageSelectModal);
   bind(CringePreviousPageButton).toSelf();
   bind(DiscordDiTypes.Component).toService(CringePreviousPageButton);
   bind(CringeResetButton).toSelf();
