@@ -13,7 +13,7 @@ import {
   type AppBitFieldResolvable,
   AppPermissionBitField,
 } from "@/shared/kernel/values/AppPermissionBitField.ts";
-import { MessageContextMenuHandler } from "@/shared/presenter/discord/interfaces/ContextMenuHandler.ts";
+import { MessageContextMenuHandler } from "@/shared/presenter/discord/interfaces/handlers/ContextMenuHandler.ts";
 import { getBuilderTranslator } from "@/shared/presenter/discord/lib/getBuilderTranslator.ts";
 
 @injectable()

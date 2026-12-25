@@ -4,7 +4,7 @@ import { ChangedWordAnnouncer } from "@/modules/wordSnake/presenter/discord/serv
 import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
-import { EventHandler } from "@/shared/presenter/discord/interfaces/EventHandler.ts";
+import { EventHandler } from "@/shared/presenter/discord/interfaces/handlers/EventHandler.ts";
 import { isValidated } from "@/shared/presenter/discord/lib/validationEmojis.ts";
 
 @injectable()

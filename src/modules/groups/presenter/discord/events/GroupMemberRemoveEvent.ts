@@ -3,7 +3,7 @@ import { inject, injectable } from "inversify";
 import { RemoveMemberFromGroupsUseCase } from "@/modules/groups/application/usecases/RemoveMemberFromGroupsUseCase.ts";
 import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
-import { EventHandler } from "@/shared/presenter/discord/interfaces/EventHandler.ts";
+import { EventHandler } from "@/shared/presenter/discord/interfaces/handlers/EventHandler.ts";
 
 @injectable()
 export class GroupMemberRemoveEvent extends EventHandler<"guildMemberRemove"> {

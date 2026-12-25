@@ -8,7 +8,7 @@ import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 import { CommandRegistry } from "@/shared/presenter/discord/bootstrap/CommandRegistry.ts";
 import { ContextMenuRegistry } from "@/shared/presenter/discord/bootstrap/ContextMenuRegistry.ts";
 import { TaskScheduler } from "@/shared/presenter/discord/bootstrap/TaskScheduler.ts";
-import { EventHandler } from "@/shared/presenter/discord/interfaces/EventHandler.ts";
+import { EventHandler } from "@/shared/presenter/discord/interfaces/handlers/EventHandler.ts";
 
 @injectable()
 export class BotReadyEvent extends EventHandler<"clientReady"> {

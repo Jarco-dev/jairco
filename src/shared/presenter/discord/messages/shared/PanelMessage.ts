@@ -5,8 +5,8 @@ import {
   MessageFlags,
   SeparatorBuilder,
 } from "discord.js";
-import type { BaseMessage } from "@/shared/presenter/discord/interfaces/BaseMessage.ts";
-import type { MessageResponse } from "@/shared/presenter/discord/interfaces/MessageResponse.ts";
+import type { BaseMessage } from "@/shared/presenter/discord/interfaces/messages/BaseMessage.ts";
+import type { MessageResponse } from "@/shared/presenter/discord/interfaces/messages/MessageResponse.ts";
 import { COLORS } from "@/shared/presenter/discord/messages/shared/MessageColors.ts";
 
 interface PanelMessageOptions {

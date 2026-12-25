@@ -22,7 +22,7 @@ import {
   type AppBitFieldResolvable,
   AppPermissionBitField,
 } from "@/shared/kernel/values/AppPermissionBitField.ts";
-import { ModalHandler } from "@/shared/presenter/discord/interfaces/ComponentHandler.ts";
+import { ModalHandler } from "@/shared/presenter/discord/interfaces/handlers/ComponentHandler.ts";
 import type { Panel } from "@/shared/presenter/discord/interfaces/Panel.ts";
 import { CustomId } from "@/shared/presenter/discord/lib/CustomId.ts";
 import { replyStatus } from "@/shared/presenter/discord/lib/replyStatus.ts";

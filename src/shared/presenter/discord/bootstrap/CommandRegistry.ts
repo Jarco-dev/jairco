@@ -12,7 +12,7 @@ import { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 import { getCommandsConfig } from "@/shared/presenter/discord/bootstrap/commandsConfig.ts";
-import type { AnyCommandHandler } from "@/shared/presenter/discord/interfaces/CommandHandler.ts";
+import type { AnyCommandHandler } from "@/shared/presenter/discord/interfaces/handlers/CommandHandler.ts";
 import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 import { AppErrorMessage } from "@/shared/presenter/discord/messages/shared/AppErrorMessage.ts";
 import {

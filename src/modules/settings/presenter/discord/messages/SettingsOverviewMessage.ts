@@ -4,19 +4,19 @@ import {
   MessageFlags,
   SeparatorBuilder,
 } from "discord.js";
-import { OpenCalendarSettingsButton } from "@/modules/settings/presenter/discord/components/OpenCalendarSettingsButton.ts";
-import { OpenCountingSettingsButton } from "@/modules/settings/presenter/discord/components/OpenCountingSettingsButton.ts";
-import { OpenCringeSettingsButton } from "@/modules/settings/presenter/discord/components/OpenCringeSettingsButton.ts";
-import { OpenGroupsSettingsButton } from "@/modules/settings/presenter/discord/components/OpenGroupsSettingsButton.ts";
-import { OpenRemindersSettingsButton } from "@/modules/settings/presenter/discord/components/OpenRemindersSettingsButton.ts";
-import { OpenStickerFilterSettingsButton } from "@/modules/settings/presenter/discord/components/OpenStickerFilterSettingsButton.ts";
-import { OpenWelcomeSettingsButton } from "@/modules/settings/presenter/discord/components/OpenWelcomeSettingsButton.ts";
-import { OpenWordSnakeSettingsButton } from "@/modules/settings/presenter/discord/components/OpenWordSnakeSettingsButton.ts";
+import { OpenCalendarSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenCalendarSettingsButton.ts";
+import { OpenCountingSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenCountingSettingsButton.ts";
+import { OpenCringeSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenCringeSettingsButton.ts";
+import { OpenGroupsSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenGroupsSettingsButton.ts";
+import { OpenRemindersSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenRemindersSettingsButton.ts";
+import { OpenStickerFilterSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenStickerFilterSettingsButton.ts";
+import { OpenWelcomeSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenWelcomeSettingsButton.ts";
+import { OpenWordSnakeSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenWordSnakeSettingsButton.ts";
 import type { SettingsSummary } from "@/modules/settings/presenter/discord/services/SettingsSummaryService.ts";
 import type { SettingsPage } from "@/modules/settings/presenter/discord/states/SettingsPanelState.ts";
 import type { LocaleTranslator } from "@/shared/application/interfaces/Translator.ts";
-import type { BaseMessage } from "@/shared/presenter/discord/interfaces/BaseMessage.ts";
-import type { MessageResponse } from "@/shared/presenter/discord/interfaces/MessageResponse.ts";
+import type { BaseMessage } from "@/shared/presenter/discord/interfaces/messages/BaseMessage.ts";
+import type { MessageResponse } from "@/shared/presenter/discord/interfaces/messages/MessageResponse.ts";
 import { COLORS } from "@/shared/presenter/discord/messages/shared/MessageColors.ts";
 
 export class SettingsOverviewMessage implements BaseMessage {

@@ -3,7 +3,7 @@ import { schedule } from "node-cron";
 import { DiTypes } from "@/di/DiTypes.ts";
 import { SCHEDULE_TIMEZONE } from "@/shared/application/interfaces/CronSchedule.ts";
 import type { Logger } from "@/shared/application/interfaces/Logger.ts";
-import type { TaskHandler } from "@/shared/presenter/discord/interfaces/TaskHandler.ts";
+import type { TaskHandler } from "@/shared/presenter/discord/interfaces/handlers/TaskHandler.ts";
 
 @injectable()
 export class TaskScheduler {

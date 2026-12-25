@@ -75,7 +75,7 @@ src/
         │   ├── EventDispatcher.ts        # single per-event listener, fans out to module event classes
         │   ├── TaskScheduler.ts          # runs all scheduled tasks (node-cron, Europe/Amsterdam)
         │   └── commandsConfig.ts         # command registration config
-        ├── interfaces/         # CommandHandler, EventHandler, ContextMenuHandler, TaskHandler, Panel, message interfaces
+        ├── interfaces/         # handlers/ (CommandHandler, EventHandler, …), messages/ (BaseMessage, ReplyResponse, …), Panel, CommandsConfig
         ├── services/           # generic presenter services (PermissionChecker, BasePanel)
         ├── lib/                # plain helpers without DI (getBuilderTranslator, resolveLocale, CustomId)
         ├── commands/           # no-domain-logic commands (about, ban-count, invite, ping)
@@ -118,14 +118,14 @@ When adding a feature:
 - Per-module presenter code lives at `src/modules/<feature>/presenter/discord/`:
   - `commands/` — slash command definitions + handlers, implementing `CommandHandler`
   - `events/` — event handler classes scoped to this feature (physically local to the module; dispatch is centralized, see below)
-  - `components/` — feature-specific interaction handlers
+  - `components/` — feature-specific interaction handlers. Split a folder that gets too big into subfolders by what the components belong to (`settings` has one per settings page plus `overview/`, `cringe` has `period/` and `delete/`)
   - `states/` — state definitions shared by the feature's handlers (see "State between handlers")
   - `messages/` — feature reply builders (there are **no** embeds — use `messages/`)
   - `services/` — optional, only if the feature needs its own presenter-layer service, such as a panel
   - `tasks/` — scheduled tasks extending `TaskHandler`, bound to `DiscordDiTypes.Task`
 - Shared, reusable bot infra lives in `src/shared/presenter/discord/`:
   - `bootstrap/` — the composition root. `createDiscordClient.ts` builds the client; `CommandRegistry.ts` / `EventDispatcher.ts` wire up commands and events across all modules; `commandsConfig.ts` holds the registration config. This is the only place allowed to know the full picture (all registries, the client, login sequencing).
-  - `interfaces/` — `CommandHandler`, `EventHandler`, `ContextMenuHandler`, `Handler`, and the message interfaces (`BaseMessage`, `MessageResponse`, `ReplyResponse`, …). Modules implement these; interfaces don't know about bootstrap.
+  - `interfaces/` — `handlers/` (`Handler`, `CommandHandler`, `ComponentHandler`, `ContextMenuHandler`, `EventHandler`, `TaskHandler`), `messages/` (`BaseMessage`, `MessageResponse`, `ReplyResponse`, …), and `Panel` and `CommandsConfig`. Modules implement these; interfaces don't know about bootstrap.
   - `services/` — generic presenter services (`PermissionChecker`).
   - `lib/` — plain helpers without DI (`getBuilderTranslator`, `resolveLocale`, `CustomId`).
   - `commands/`, `events/`, `components/`, `states/`, `messages/` — generic, no-domain-logic equivalents (ping/pong/fetch-user commands, ClientReady/InteractionRouter events, generic components, states that belong to no feature, SuccessMessage/ErrorMessage/AppErrorMessage).
@@ -145,7 +145,7 @@ A panel is one message that is re-rendered from its state after every interactio
 
 Adding a settings page:
 1. Add the settings entity, repository and `Get…`/`Update…SettingsUseCase` to the feature's own module. Rules such as "needs a channel before it can be enabled" belong in the entity.
-2. In `src/modules/settings/presenter/discord/`: add the page to `SETTINGS_PAGES`, its permission to `SettingsAccess`, a message built with `SettingsPageMessage`, an `Open…SettingsButton`, and a case in `SettingsOverviewMessage`, `SettingsSummaryService` and `SettingsPanelService`.
+2. In `src/modules/settings/presenter/discord/`: add the page to `SETTINGS_PAGES`, its permission to `SettingsAccess`, a message built with `SettingsPageMessage`, an `Open…SettingsButton` in `components/overview/`, the page's own components in `components/<page>/`, and a case in `SettingsOverviewMessage`, `SettingsSummaryService` and `SettingsPanelService`.
 
 Groups have a hierarchy, enforced by `GroupActor` in the use cases: people only change groups with less access than they have, never their own highest group, and only give access that stays below their own. Administrators (the server owner, Discord administrators and people with the `Administrator` permission from a group) are above every group, and only they can give `ADMIN_PERMISSIONS` or change groups that have them.
 

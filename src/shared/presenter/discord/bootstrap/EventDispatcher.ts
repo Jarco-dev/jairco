@@ -3,7 +3,7 @@ import { inject, injectable, multiInject } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
 import type { Logger } from "@/shared/application/interfaces/Logger.ts";
 import { AppErrorCodes } from "@/shared/kernel/errors/AppError.ts";
-import type { AnyEventHandler } from "@/shared/presenter/discord/interfaces/EventHandler.ts";
+import type { AnyEventHandler } from "@/shared/presenter/discord/interfaces/handlers/EventHandler.ts";
 
 @injectable()
 export class EventDispatcher {

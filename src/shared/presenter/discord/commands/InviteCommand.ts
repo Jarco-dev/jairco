@@ -11,7 +11,7 @@ import type { Translator } from "@/shared/application/interfaces/Translator.ts";
 import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
-import { CommandHandler } from "@/shared/presenter/discord/interfaces/CommandHandler.ts";
+import { CommandHandler } from "@/shared/presenter/discord/interfaces/handlers/CommandHandler.ts";
 import { getBuilderTranslator } from "@/shared/presenter/discord/lib/getBuilderTranslator.ts";
 import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 import { InviteMessage } from "@/shared/presenter/discord/messages/InviteMessage.ts";

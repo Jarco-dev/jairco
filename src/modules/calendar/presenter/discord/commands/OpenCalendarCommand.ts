@@ -15,7 +15,7 @@ import {
   type AppBitFieldResolvable,
   AppPermissionBitField,
 } from "@/shared/kernel/values/AppPermissionBitField.ts";
-import { CommandHandler } from "@/shared/presenter/discord/interfaces/CommandHandler.ts";
+import { CommandHandler } from "@/shared/presenter/discord/interfaces/handlers/CommandHandler.ts";
 import type { Panel } from "@/shared/presenter/discord/interfaces/Panel.ts";
 import { getBuilderTranslator } from "@/shared/presenter/discord/lib/getBuilderTranslator.ts";
 import { replyStatus } from "@/shared/presenter/discord/lib/replyStatus.ts";

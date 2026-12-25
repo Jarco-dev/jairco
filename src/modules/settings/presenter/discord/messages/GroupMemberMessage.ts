@@ -2,8 +2,8 @@ import { userMention } from "discord.js";
 import { SettingsPageMessage } from "@/modules/settings/presenter/discord/messages/SettingsPageMessage.ts";
 import type { LocaleTranslator } from "@/shared/application/interfaces/Translator.ts";
 import type { AppPermissionString } from "@/shared/kernel/values/AppPermissionBitField.ts";
-import type { BaseMessage } from "@/shared/presenter/discord/interfaces/BaseMessage.ts";
-import type { MessageResponse } from "@/shared/presenter/discord/interfaces/MessageResponse.ts";
+import type { BaseMessage } from "@/shared/presenter/discord/interfaces/messages/BaseMessage.ts";
+import type { MessageResponse } from "@/shared/presenter/discord/interfaces/messages/MessageResponse.ts";
 
 export class GroupMemberMessage implements BaseMessage {
   constructor(

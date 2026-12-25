@@ -2,7 +2,7 @@ import type { ChatInputCommandInteraction } from "discord.js";
 import type { State } from "@/shared/application/interfaces/State.ts";
 import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
-import type { ComponentInteraction } from "@/shared/presenter/discord/interfaces/ComponentHandler.ts";
+import type { ComponentInteraction } from "@/shared/presenter/discord/interfaces/handlers/ComponentHandler.ts";
 
 export interface PanelData {
   ownerId: string;

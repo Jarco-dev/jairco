@@ -12,7 +12,7 @@ import type { Translator } from "@/shared/application/interfaces/Translator.ts";
 import { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
-import type { ContextMenuHandler } from "@/shared/presenter/discord/interfaces/ContextMenuHandler.ts";
+import type { ContextMenuHandler } from "@/shared/presenter/discord/interfaces/handlers/ContextMenuHandler.ts";
 import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 import { AppErrorMessage } from "@/shared/presenter/discord/messages/shared/AppErrorMessage.ts";
 import { PermissionChecker } from "@/shared/presenter/discord/services/PermissionChecker.ts";

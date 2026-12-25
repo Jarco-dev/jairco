@@ -1,7 +1,7 @@
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from "discord.js";
 import type { LocaleTranslator } from "@/shared/application/interfaces/Translator.ts";
-import type { BaseMessage } from "@/shared/presenter/discord/interfaces/BaseMessage.ts";
-import type { MessageResponse } from "@/shared/presenter/discord/interfaces/MessageResponse.ts";
+import type { BaseMessage } from "@/shared/presenter/discord/interfaces/messages/BaseMessage.ts";
+import type { MessageResponse } from "@/shared/presenter/discord/interfaces/messages/MessageResponse.ts";
 import { formatDate } from "@/shared/presenter/discord/lib/formatDate.ts";
 import { PanelMessage } from "@/shared/presenter/discord/messages/shared/PanelMessage.ts";
 

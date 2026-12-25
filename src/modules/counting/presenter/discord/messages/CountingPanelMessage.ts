@@ -15,8 +15,8 @@ import type { State } from "@/shared/application/interfaces/State.ts";
 import type { LocaleTranslator } from "@/shared/application/interfaces/Translator.ts";
 import type { Page } from "@/shared/kernel/types/Page.ts";
 import { PageButton } from "@/shared/presenter/discord/components/PageButton.ts";
-import type { BaseMessage } from "@/shared/presenter/discord/interfaces/BaseMessage.ts";
-import type { MessageResponse } from "@/shared/presenter/discord/interfaces/MessageResponse.ts";
+import type { BaseMessage } from "@/shared/presenter/discord/interfaces/messages/BaseMessage.ts";
+import type { MessageResponse } from "@/shared/presenter/discord/interfaces/messages/MessageResponse.ts";
 import { buildLeaderboard } from "@/shared/presenter/discord/lib/buildLeaderboard.ts";
 import { PanelMessage } from "@/shared/presenter/discord/messages/shared/PanelMessage.ts";
 

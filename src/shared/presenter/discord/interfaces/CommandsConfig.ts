@@ -3,7 +3,7 @@ import type {
   SlashCommandOptionsOnlyBuilder,
   SlashCommandSubcommandGroupBuilder,
 } from "discord.js";
-import type { CommandHandler } from "@/shared/presenter/discord/interfaces/CommandHandler.ts";
+import type { CommandHandler } from "@/shared/presenter/discord/interfaces/handlers/CommandHandler.ts";
 
 export type SubCommand = new (...args: never[]) => CommandHandler;
 

@@ -1,18 +1,18 @@
 import type { MessageActionRowComponentBuilder } from "discord.js";
 import type { CountingBlacklistEntry } from "@/modules/counting/domain/entities/CountingBlacklistEntry.ts";
 import type { CountingSettings } from "@/modules/counting/domain/entities/CountingSettings.ts";
-import { AddToCountingBlacklistButton } from "@/modules/settings/presenter/discord/components/AddToCountingBlacklistButton.ts";
-import { CountingBlacklistNextPageButton } from "@/modules/settings/presenter/discord/components/CountingBlacklistNextPageButton.ts";
-import { CountingBlacklistPreviousPageButton } from "@/modules/settings/presenter/discord/components/CountingBlacklistPreviousPageButton.ts";
-import { CountingBlacklistSelect } from "@/modules/settings/presenter/discord/components/CountingBlacklistSelect.ts";
-import { CountingChannelSelect } from "@/modules/settings/presenter/discord/components/CountingChannelSelect.ts";
-import { ToggleCountingButton } from "@/modules/settings/presenter/discord/components/ToggleCountingButton.ts";
+import { AddToCountingBlacklistButton } from "@/modules/settings/presenter/discord/components/counting/AddToCountingBlacklistButton.ts";
+import { CountingBlacklistNextPageButton } from "@/modules/settings/presenter/discord/components/counting/CountingBlacklistNextPageButton.ts";
+import { CountingBlacklistPreviousPageButton } from "@/modules/settings/presenter/discord/components/counting/CountingBlacklistPreviousPageButton.ts";
+import { CountingBlacklistSelect } from "@/modules/settings/presenter/discord/components/counting/CountingBlacklistSelect.ts";
+import { CountingChannelSelect } from "@/modules/settings/presenter/discord/components/counting/CountingChannelSelect.ts";
+import { ToggleCountingButton } from "@/modules/settings/presenter/discord/components/counting/ToggleCountingButton.ts";
 import { SettingsPageMessage } from "@/modules/settings/presenter/discord/messages/SettingsPageMessage.ts";
 import type { LocaleTranslator } from "@/shared/application/interfaces/Translator.ts";
 import type { Page } from "@/shared/kernel/types/Page.ts";
 import { PageButton } from "@/shared/presenter/discord/components/PageButton.ts";
-import type { BaseMessage } from "@/shared/presenter/discord/interfaces/BaseMessage.ts";
-import type { MessageResponse } from "@/shared/presenter/discord/interfaces/MessageResponse.ts";
+import type { BaseMessage } from "@/shared/presenter/discord/interfaces/messages/BaseMessage.ts";
+import type { MessageResponse } from "@/shared/presenter/discord/interfaces/messages/MessageResponse.ts";
 
 type NamedEntry = { entry: CountingBlacklistEntry; name: string };
 

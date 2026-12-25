@@ -13,7 +13,7 @@ import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import { KeyedQueue } from "@/shared/kernel/lib/KeyedQueue.ts";
 import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
-import { EventHandler } from "@/shared/presenter/discord/interfaces/EventHandler.ts";
+import { EventHandler } from "@/shared/presenter/discord/interfaces/handlers/EventHandler.ts";
 import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 import { VALIDATION_EMOJIS } from "@/shared/presenter/discord/lib/validationEmojis.ts";
 import {

@@ -13,7 +13,7 @@ import {
 import type { Translator } from "@/shared/application/interfaces/Translator.ts";
 import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
-import { CommandHandler } from "@/shared/presenter/discord/interfaces/CommandHandler.ts";
+import { CommandHandler } from "@/shared/presenter/discord/interfaces/handlers/CommandHandler.ts";
 import type { Panel } from "@/shared/presenter/discord/interfaces/Panel.ts";
 import { getBuilderTranslator } from "@/shared/presenter/discord/lib/getBuilderTranslator.ts";
 

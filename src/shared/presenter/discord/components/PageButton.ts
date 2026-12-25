@@ -1,6 +1,6 @@
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from "discord.js";
 import type { LocaleTranslator } from "@/shared/application/interfaces/Translator.ts";
-import { ButtonHandler } from "@/shared/presenter/discord/interfaces/ComponentHandler.ts";
+import { ButtonHandler } from "@/shared/presenter/discord/interfaces/handlers/ComponentHandler.ts";
 import { CustomId } from "@/shared/presenter/discord/lib/CustomId.ts";
 
 export abstract class PageButton extends ButtonHandler {

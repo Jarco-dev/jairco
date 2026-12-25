@@ -1,15 +1,15 @@
 import type { MessageActionRowComponentBuilder } from "discord.js";
 import type { StickerFilterSettings } from "@/modules/channels/domain/entities/StickerFilterSettings.ts";
-import { StickerFilterChannelSelect } from "@/modules/settings/presenter/discord/components/StickerFilterChannelSelect.ts";
-import { StickerFilterNextPageButton } from "@/modules/settings/presenter/discord/components/StickerFilterNextPageButton.ts";
-import { StickerFilterPreviousPageButton } from "@/modules/settings/presenter/discord/components/StickerFilterPreviousPageButton.ts";
-import { ToggleStickerFilterButton } from "@/modules/settings/presenter/discord/components/ToggleStickerFilterButton.ts";
+import { StickerFilterChannelSelect } from "@/modules/settings/presenter/discord/components/stickerFilter/StickerFilterChannelSelect.ts";
+import { StickerFilterNextPageButton } from "@/modules/settings/presenter/discord/components/stickerFilter/StickerFilterNextPageButton.ts";
+import { StickerFilterPreviousPageButton } from "@/modules/settings/presenter/discord/components/stickerFilter/StickerFilterPreviousPageButton.ts";
+import { ToggleStickerFilterButton } from "@/modules/settings/presenter/discord/components/stickerFilter/ToggleStickerFilterButton.ts";
 import { SettingsPageMessage } from "@/modules/settings/presenter/discord/messages/SettingsPageMessage.ts";
 import type { LocaleTranslator } from "@/shared/application/interfaces/Translator.ts";
 import type { Page } from "@/shared/kernel/types/Page.ts";
 import { PageButton } from "@/shared/presenter/discord/components/PageButton.ts";
-import type { BaseMessage } from "@/shared/presenter/discord/interfaces/BaseMessage.ts";
-import type { MessageResponse } from "@/shared/presenter/discord/interfaces/MessageResponse.ts";
+import type { BaseMessage } from "@/shared/presenter/discord/interfaces/messages/BaseMessage.ts";
+import type { MessageResponse } from "@/shared/presenter/discord/interfaces/messages/MessageResponse.ts";
 
 export class StickerFilterSettingsMessage implements BaseMessage {
   constructor(

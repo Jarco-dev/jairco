@@ -1,12 +1,12 @@
-import { EditWelcomeMessageButton } from "@/modules/settings/presenter/discord/components/EditWelcomeMessageButton.ts";
-import { PreviewWelcomeMessageButton } from "@/modules/settings/presenter/discord/components/PreviewWelcomeMessageButton.ts";
-import { ToggleWelcomeButton } from "@/modules/settings/presenter/discord/components/ToggleWelcomeButton.ts";
-import { WelcomeChannelSelect } from "@/modules/settings/presenter/discord/components/WelcomeChannelSelect.ts";
+import { EditWelcomeMessageButton } from "@/modules/settings/presenter/discord/components/welcome/EditWelcomeMessageButton.ts";
+import { PreviewWelcomeMessageButton } from "@/modules/settings/presenter/discord/components/welcome/PreviewWelcomeMessageButton.ts";
+import { ToggleWelcomeButton } from "@/modules/settings/presenter/discord/components/welcome/ToggleWelcomeButton.ts";
+import { WelcomeChannelSelect } from "@/modules/settings/presenter/discord/components/welcome/WelcomeChannelSelect.ts";
 import { SettingsPageMessage } from "@/modules/settings/presenter/discord/messages/SettingsPageMessage.ts";
 import type { WelcomeSettings } from "@/modules/welcome/domain/entities/WelcomeSettings.ts";
 import type { LocaleTranslator } from "@/shared/application/interfaces/Translator.ts";
-import type { BaseMessage } from "@/shared/presenter/discord/interfaces/BaseMessage.ts";
-import type { MessageResponse } from "@/shared/presenter/discord/interfaces/MessageResponse.ts";
+import type { BaseMessage } from "@/shared/presenter/discord/interfaces/messages/BaseMessage.ts";
+import type { MessageResponse } from "@/shared/presenter/discord/interfaces/messages/MessageResponse.ts";
 
 export class WelcomeSettingsMessage implements BaseMessage {
   constructor(

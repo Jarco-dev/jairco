@@ -12,7 +12,7 @@ import { AppError, AppErrorCodes } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
-import type { ComponentInteraction } from "@/shared/presenter/discord/interfaces/ComponentHandler.ts";
+import type { ComponentInteraction } from "@/shared/presenter/discord/interfaces/handlers/ComponentHandler.ts";
 import type { Panel } from "@/shared/presenter/discord/interfaces/Panel.ts";
 import { replyStatus } from "@/shared/presenter/discord/lib/replyStatus.ts";
 import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";

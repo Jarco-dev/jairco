@@ -5,10 +5,10 @@ import {
   MessageFlags,
   SeparatorBuilder,
 } from "discord.js";
-import { SettingsBackButton } from "@/modules/settings/presenter/discord/components/SettingsBackButton.ts";
+import { SettingsBackButton } from "@/modules/settings/presenter/discord/components/overview/SettingsBackButton.ts";
 import type { LocaleTranslator } from "@/shared/application/interfaces/Translator.ts";
-import type { BaseMessage } from "@/shared/presenter/discord/interfaces/BaseMessage.ts";
-import type { MessageResponse } from "@/shared/presenter/discord/interfaces/MessageResponse.ts";
+import type { BaseMessage } from "@/shared/presenter/discord/interfaces/messages/BaseMessage.ts";
+import type { MessageResponse } from "@/shared/presenter/discord/interfaces/messages/MessageResponse.ts";
 import { COLORS } from "@/shared/presenter/discord/messages/shared/MessageColors.ts";
 
 interface SettingsPageOptions {

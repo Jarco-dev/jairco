@@ -3,8 +3,8 @@ import type {
   AppError,
   AppErrorCodes,
 } from "@/shared/kernel/errors/AppError.ts";
-import type { BaseMessage } from "@/shared/presenter/discord/interfaces/BaseMessage.ts";
-import type { MessageResponse } from "@/shared/presenter/discord/interfaces/MessageResponse.ts";
+import type { BaseMessage } from "@/shared/presenter/discord/interfaces/messages/BaseMessage.ts";
+import type { MessageResponse } from "@/shared/presenter/discord/interfaces/messages/MessageResponse.ts";
 import {
   StatusMessage,
   StatusMessageType,

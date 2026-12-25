@@ -6,7 +6,7 @@ import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
-import { TaskHandler } from "@/shared/presenter/discord/interfaces/TaskHandler.ts";
+import { TaskHandler } from "@/shared/presenter/discord/interfaces/handlers/TaskHandler.ts";
 
 @injectable()
 export class DeleteOldCalendarEventsTask extends TaskHandler {

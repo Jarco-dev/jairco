@@ -1,10 +1,10 @@
 import type { CalendarSettings } from "@/modules/calendar/domain/entities/CalendarSettings.ts";
-import { ToggleCalendarAutoDeleteButton } from "@/modules/settings/presenter/discord/components/ToggleCalendarAutoDeleteButton.ts";
-import { ToggleCalendarButton } from "@/modules/settings/presenter/discord/components/ToggleCalendarButton.ts";
+import { ToggleCalendarAutoDeleteButton } from "@/modules/settings/presenter/discord/components/calendar/ToggleCalendarAutoDeleteButton.ts";
+import { ToggleCalendarButton } from "@/modules/settings/presenter/discord/components/calendar/ToggleCalendarButton.ts";
 import { SettingsPageMessage } from "@/modules/settings/presenter/discord/messages/SettingsPageMessage.ts";
 import type { LocaleTranslator } from "@/shared/application/interfaces/Translator.ts";
-import type { BaseMessage } from "@/shared/presenter/discord/interfaces/BaseMessage.ts";
-import type { MessageResponse } from "@/shared/presenter/discord/interfaces/MessageResponse.ts";
+import type { BaseMessage } from "@/shared/presenter/discord/interfaces/messages/BaseMessage.ts";
+import type { MessageResponse } from "@/shared/presenter/discord/interfaces/messages/MessageResponse.ts";
 
 export class CalendarSettingsMessage implements BaseMessage {
   constructor(

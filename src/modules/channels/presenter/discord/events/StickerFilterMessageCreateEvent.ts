@@ -6,7 +6,7 @@ import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 import { AppPermissionBitField } from "@/shared/kernel/values/AppPermissionBitField.ts";
-import { EventHandler } from "@/shared/presenter/discord/interfaces/EventHandler.ts";
+import { EventHandler } from "@/shared/presenter/discord/interfaces/handlers/EventHandler.ts";
 import { PermissionChecker } from "@/shared/presenter/discord/services/PermissionChecker.ts";
 
 @injectable()

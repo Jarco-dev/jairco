@@ -24,8 +24,8 @@ import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 import { AppPermissionBitField } from "@/shared/kernel/values/AppPermissionBitField.ts";
-import type { ComponentInteraction } from "@/shared/presenter/discord/interfaces/ComponentHandler.ts";
-import type { MessageResponse } from "@/shared/presenter/discord/interfaces/MessageResponse.ts";
+import type { ComponentInteraction } from "@/shared/presenter/discord/interfaces/handlers/ComponentHandler.ts";
+import type { MessageResponse } from "@/shared/presenter/discord/interfaces/messages/MessageResponse.ts";
 import { BasePanel } from "@/shared/presenter/discord/services/BasePanel.ts";
 import { PermissionChecker } from "@/shared/presenter/discord/services/PermissionChecker.ts";
 

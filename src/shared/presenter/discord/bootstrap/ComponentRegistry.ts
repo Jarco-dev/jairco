@@ -15,7 +15,7 @@ import type {
   AnyComponentHandler,
   ComponentInteraction,
   ComponentKind,
-} from "@/shared/presenter/discord/interfaces/ComponentHandler.ts";
+} from "@/shared/presenter/discord/interfaces/handlers/ComponentHandler.ts";
 import { CustomId } from "@/shared/presenter/discord/lib/CustomId.ts";
 import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 import { AppErrorMessage } from "@/shared/presenter/discord/messages/shared/AppErrorMessage.ts";
