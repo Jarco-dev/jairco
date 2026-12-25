@@ -56,6 +56,13 @@ export class InviteCommand extends CommandHandler<SlashCommandOptionsOnlyBuilder
         PermissionFlagsBits.ManageChannels,
         PermissionFlagsBits.ManageRoles,
         PermissionFlagsBits.MoveMembers,
+        // Discord only copies permissions of a voice category that the bot has itself
+        PermissionFlagsBits.Speak,
+        PermissionFlagsBits.UseVAD,
+        PermissionFlagsBits.Stream,
+        PermissionFlagsBits.UseEmbeddedActivities,
+        PermissionFlagsBits.UseSoundboard,
+        PermissionFlagsBits.UseExternalSounds,
       ],
     });
     await i.reply(new InviteMessage(t, url).build());
