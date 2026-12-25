@@ -5,6 +5,8 @@ import { ToggleCalendarButton } from "@/modules/settings/presenter/discord/compo
 import { AddToCountingBlacklistButton } from "@/modules/settings/presenter/discord/components/counting/AddToCountingBlacklistButton.ts";
 import { AddToCountingBlacklistModal } from "@/modules/settings/presenter/discord/components/counting/AddToCountingBlacklistModal.ts";
 import { CountingBlacklistNextPageButton } from "@/modules/settings/presenter/discord/components/counting/CountingBlacklistNextPageButton.ts";
+import { CountingBlacklistPageSelectButton } from "@/modules/settings/presenter/discord/components/counting/CountingBlacklistPageSelectButton.ts";
+import { CountingBlacklistPageSelectModal } from "@/modules/settings/presenter/discord/components/counting/CountingBlacklistPageSelectModal.ts";
 import { CountingBlacklistPreviousPageButton } from "@/modules/settings/presenter/discord/components/counting/CountingBlacklistPreviousPageButton.ts";
 import { CountingBlacklistSelect } from "@/modules/settings/presenter/discord/components/counting/CountingBlacklistSelect.ts";
 import { CountingChannelSelect } from "@/modules/settings/presenter/discord/components/counting/CountingChannelSelect.ts";
@@ -17,6 +19,8 @@ import { CreateGroupModal } from "@/modules/settings/presenter/discord/component
 import { DeleteGroupButton } from "@/modules/settings/presenter/discord/components/groups/DeleteGroupButton.ts";
 import { GroupMemberSelect } from "@/modules/settings/presenter/discord/components/groups/GroupMemberSelect.ts";
 import { GroupNextPageButton } from "@/modules/settings/presenter/discord/components/groups/GroupNextPageButton.ts";
+import { GroupPageSelectButton } from "@/modules/settings/presenter/discord/components/groups/GroupPageSelectButton.ts";
+import { GroupPageSelectModal } from "@/modules/settings/presenter/discord/components/groups/GroupPageSelectModal.ts";
 import { GroupPermissionsSelect } from "@/modules/settings/presenter/discord/components/groups/GroupPermissionsSelect.ts";
 import { GroupPermissionsTabButton } from "@/modules/settings/presenter/discord/components/groups/GroupPermissionsTabButton.ts";
 import { GroupPreviousPageButton } from "@/modules/settings/presenter/discord/components/groups/GroupPreviousPageButton.ts";
@@ -43,6 +47,8 @@ import { SaveReminderModal } from "@/modules/settings/presenter/discord/componen
 import { ToggleRemindersButton } from "@/modules/settings/presenter/discord/components/reminders/ToggleRemindersButton.ts";
 import { StickerFilterChannelSelect } from "@/modules/settings/presenter/discord/components/stickerFilter/StickerFilterChannelSelect.ts";
 import { StickerFilterNextPageButton } from "@/modules/settings/presenter/discord/components/stickerFilter/StickerFilterNextPageButton.ts";
+import { StickerFilterPageSelectButton } from "@/modules/settings/presenter/discord/components/stickerFilter/StickerFilterPageSelectButton.ts";
+import { StickerFilterPageSelectModal } from "@/modules/settings/presenter/discord/components/stickerFilter/StickerFilterPageSelectModal.ts";
 import { StickerFilterPreviousPageButton } from "@/modules/settings/presenter/discord/components/stickerFilter/StickerFilterPreviousPageButton.ts";
 import { ToggleStickerFilterButton } from "@/modules/settings/presenter/discord/components/stickerFilter/ToggleStickerFilterButton.ts";
 import { EditVoiceDefaultsButton } from "@/modules/settings/presenter/discord/components/voiceChannels/EditVoiceDefaultsButton.ts";
@@ -93,6 +99,10 @@ export const SettingsModule = new ContainerModule(({ bind }) => {
   bind(DiscordDiTypes.Component).toService(ConfirmDeleteGroupButton);
   bind(CountingBlacklistNextPageButton).toSelf();
   bind(DiscordDiTypes.Component).toService(CountingBlacklistNextPageButton);
+  bind(CountingBlacklistPageSelectButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(CountingBlacklistPageSelectButton);
+  bind(CountingBlacklistPageSelectModal).toSelf();
+  bind(DiscordDiTypes.Component).toService(CountingBlacklistPageSelectModal);
   bind(CountingBlacklistPreviousPageButton).toSelf();
   bind(DiscordDiTypes.Component).toService(CountingBlacklistPreviousPageButton);
   bind(CountingBlacklistSelect).toSelf();
@@ -117,6 +127,10 @@ export const SettingsModule = new ContainerModule(({ bind }) => {
   bind(DiscordDiTypes.Component).toService(GroupMemberSelect);
   bind(GroupNextPageButton).toSelf();
   bind(DiscordDiTypes.Component).toService(GroupNextPageButton);
+  bind(GroupPageSelectButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(GroupPageSelectButton);
+  bind(GroupPageSelectModal).toSelf();
+  bind(DiscordDiTypes.Component).toService(GroupPageSelectModal);
   bind(GroupPermissionsSelect).toSelf();
   bind(DiscordDiTypes.Component).toService(GroupPermissionsSelect);
   bind(GroupPermissionsTabButton).toSelf();
@@ -163,6 +177,10 @@ export const SettingsModule = new ContainerModule(({ bind }) => {
   bind(DiscordDiTypes.Component).toService(StickerFilterChannelSelect);
   bind(StickerFilterNextPageButton).toSelf();
   bind(DiscordDiTypes.Component).toService(StickerFilterNextPageButton);
+  bind(StickerFilterPageSelectButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(StickerFilterPageSelectButton);
+  bind(StickerFilterPageSelectModal).toSelf();
+  bind(DiscordDiTypes.Component).toService(StickerFilterPageSelectModal);
   bind(StickerFilterPreviousPageButton).toSelf();
   bind(DiscordDiTypes.Component).toService(StickerFilterPreviousPageButton);
   bind(ToggleCalendarAutoDeleteButton).toSelf();

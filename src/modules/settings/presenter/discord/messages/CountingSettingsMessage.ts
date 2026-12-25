@@ -3,6 +3,7 @@ import type { CountingBlacklistEntry } from "@/modules/counting/domain/entities/
 import type { CountingSettings } from "@/modules/counting/domain/entities/CountingSettings.ts";
 import { AddToCountingBlacklistButton } from "@/modules/settings/presenter/discord/components/counting/AddToCountingBlacklistButton.ts";
 import { CountingBlacklistNextPageButton } from "@/modules/settings/presenter/discord/components/counting/CountingBlacklistNextPageButton.ts";
+import { CountingBlacklistPageSelectButton } from "@/modules/settings/presenter/discord/components/counting/CountingBlacklistPageSelectButton.ts";
 import { CountingBlacklistPreviousPageButton } from "@/modules/settings/presenter/discord/components/counting/CountingBlacklistPreviousPageButton.ts";
 import { CountingBlacklistSelect } from "@/modules/settings/presenter/discord/components/counting/CountingBlacklistSelect.ts";
 import { CountingChannelSelect } from "@/modules/settings/presenter/discord/components/counting/CountingChannelSelect.ts";
@@ -58,6 +59,7 @@ export class CountingSettingsMessage implements BaseMessage {
         PageButton.buildRow(
           {
             previous: CountingBlacklistPreviousPageButton.NAME,
+            select: CountingBlacklistPageSelectButton.NAME,
             next: CountingBlacklistNextPageButton.NAME,
           },
           stateId,

@@ -143,6 +143,7 @@ A panel is one message that is re-rendered from its state after every interactio
 - Component handlers inject `Panel<TData>` through the token, never the class: the panel imports its messages and those import the components, so importing the class back creates a cycle that breaks `@inject`. They change data with a use case and end with `return this.panel.update(i, stateId, changes)`.
 - Messages build components with the static `build(t, stateId, …)` of the handler. `getBuilder` uses the same method.
 - Every component handler overrides `getPermissions()`. Lists use a select menu, because custom IDs have to be unique within a message.
+- Paged panels use `PageButton.buildRow` with three handlers of their own: the previous and next `PageButton`, and a `PageSelectButton` in the middle that opens the panel's `PageSelectModal`.
 
 Adding a settings page:
 1. Add the settings entity, repository and `Get…`/`Update…SettingsUseCase` to the feature's own module. Rules such as "needs a channel before it can be enabled" belong in the entity.

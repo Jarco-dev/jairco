@@ -1,5 +1,6 @@
 import { ContainerBuilder, MessageFlags } from "discord.js";
 import { VoiceLogNextPageButton } from "@/modules/voiceChannels/presenter/discord/components/logs/VoiceLogNextPageButton.ts";
+import { VoiceLogPageSelectButton } from "@/modules/voiceChannels/presenter/discord/components/logs/VoiceLogPageSelectButton.ts";
 import { VoiceLogPreviousPageButton } from "@/modules/voiceChannels/presenter/discord/components/logs/VoiceLogPreviousPageButton.ts";
 import type { VoiceLogPanelData } from "@/modules/voiceChannels/presenter/discord/states/VoiceLogPanelState.ts";
 import type { State } from "@/shared/application/interfaces/State.ts";
@@ -42,6 +43,7 @@ export class VoiceLogMessage implements BaseMessage {
         PageButton.buildRow(
           {
             previous: VoiceLogPreviousPageButton.NAME,
+            select: VoiceLogPageSelectButton.NAME,
             next: VoiceLogNextPageButton.NAME,
           },
           id,

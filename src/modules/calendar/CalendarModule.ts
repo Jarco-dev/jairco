@@ -14,6 +14,8 @@ import { OpenCalendarCommand } from "@/modules/calendar/presenter/discord/comman
 import { AddCalendarEventButton } from "@/modules/calendar/presenter/discord/components/AddCalendarEventButton.ts";
 import { AddCalendarEventModal } from "@/modules/calendar/presenter/discord/components/AddCalendarEventModal.ts";
 import { CalendarNextPageButton } from "@/modules/calendar/presenter/discord/components/CalendarNextPageButton.ts";
+import { CalendarPageSelectButton } from "@/modules/calendar/presenter/discord/components/CalendarPageSelectButton.ts";
+import { CalendarPageSelectModal } from "@/modules/calendar/presenter/discord/components/CalendarPageSelectModal.ts";
 import { CalendarPreviousPageButton } from "@/modules/calendar/presenter/discord/components/CalendarPreviousPageButton.ts";
 import { RemoveCalendarEventSelect } from "@/modules/calendar/presenter/discord/components/RemoveCalendarEventSelect.ts";
 import { ToggleOldCalendarEventsButton } from "@/modules/calendar/presenter/discord/components/ToggleOldCalendarEventsButton.ts";
@@ -58,6 +60,10 @@ export const CalendarModule = new ContainerModule(({ bind }) => {
   bind(DiscordDiTypes.Component).toService(AddCalendarEventModal);
   bind(CalendarNextPageButton).toSelf();
   bind(DiscordDiTypes.Component).toService(CalendarNextPageButton);
+  bind(CalendarPageSelectButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(CalendarPageSelectButton);
+  bind(CalendarPageSelectModal).toSelf();
+  bind(DiscordDiTypes.Component).toService(CalendarPageSelectModal);
   bind(CalendarPreviousPageButton).toSelf();
   bind(DiscordDiTypes.Component).toService(CalendarPreviousPageButton);
   bind(RemoveCalendarEventSelect).toSelf();

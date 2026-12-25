@@ -22,6 +22,12 @@ export const nl: TranslationCatalog = {
     selectView: "Kies wat je wilt bekijken…",
     selectUser: "Bekijk een gebruiker…",
     noLeaderboard: "Er staat nog niemand op dit scorebord",
+    pageSelect: {
+      title: "Ga naar pagina",
+      page: "Pagina",
+      description: "1 tot en met {{max}}",
+      invalid: "De pagina moet een heel getal van 1 tot en met {{max}} zijn",
+    },
   },
   permissions: {
     Administrator: "Beheerder",

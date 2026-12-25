@@ -21,6 +21,12 @@ export const enUS: TranslationCatalog = {
     selectView: "Select what to view…",
     selectUser: "View a user…",
     noLeaderboard: "Nobody is on this leaderboard yet",
+    pageSelect: {
+      title: "Go to page",
+      page: "Page",
+      description: "1 to {{max}}",
+      invalid: "The page has to be a whole number from 1 to {{max}}",
+    },
   },
   permissions: {
     Administrator: "Administrator",

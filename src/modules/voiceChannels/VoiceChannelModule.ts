@@ -34,6 +34,8 @@ import { RenameVoiceModal } from "@/modules/voiceChannels/presenter/discord/comp
 import { ToggleVoiceHideButton } from "@/modules/voiceChannels/presenter/discord/components/dashboard/ToggleVoiceHideButton.ts";
 import { ToggleVoiceLockButton } from "@/modules/voiceChannels/presenter/discord/components/dashboard/ToggleVoiceLockButton.ts";
 import { VoiceLogNextPageButton } from "@/modules/voiceChannels/presenter/discord/components/logs/VoiceLogNextPageButton.ts";
+import { VoiceLogPageSelectButton } from "@/modules/voiceChannels/presenter/discord/components/logs/VoiceLogPageSelectButton.ts";
+import { VoiceLogPageSelectModal } from "@/modules/voiceChannels/presenter/discord/components/logs/VoiceLogPageSelectModal.ts";
 import { VoiceLogPreviousPageButton } from "@/modules/voiceChannels/presenter/discord/components/logs/VoiceLogPreviousPageButton.ts";
 import { KickVoiceSelect } from "@/modules/voiceChannels/presenter/discord/components/people/KickVoiceSelect.ts";
 import { TransferVoiceSelect } from "@/modules/voiceChannels/presenter/discord/components/people/TransferVoiceSelect.ts";
@@ -162,6 +164,10 @@ export const VoiceChannelModule = new ContainerModule(({ bind }) => {
   bind(DiscordDiTypes.Component).toService(VoiceLogPreviousPageButton);
   bind(VoiceLogNextPageButton).toSelf();
   bind(DiscordDiTypes.Component).toService(VoiceLogNextPageButton);
+  bind(VoiceLogPageSelectButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(VoiceLogPageSelectButton);
+  bind(VoiceLogPageSelectModal).toSelf();
+  bind(DiscordDiTypes.Component).toService(VoiceLogPageSelectModal);
   bind(AcceptVoiceRequestButton).toSelf();
   bind(DiscordDiTypes.Component).toService(AcceptVoiceRequestButton);
   bind(DenyVoiceRequestButton).toSelf();

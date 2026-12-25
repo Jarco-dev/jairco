@@ -14,6 +14,12 @@ export interface TranslationCatalog {
     selectView: string;
     selectUser: string;
     noLeaderboard: string;
+    pageSelect: {
+      title: string;
+      page: string;
+      description: string;
+      invalid: string;
+    };
   };
   permissions: Record<AppPermissionString, string>;
   commandsConfig: {

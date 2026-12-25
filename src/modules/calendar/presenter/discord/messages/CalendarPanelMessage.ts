@@ -3,6 +3,7 @@ import { ActionRowBuilder } from "discord.js";
 import type { CalendarEvent } from "@/modules/calendar/domain/entities/CalendarEvent.ts";
 import { AddCalendarEventButton } from "@/modules/calendar/presenter/discord/components/AddCalendarEventButton.ts";
 import { CalendarNextPageButton } from "@/modules/calendar/presenter/discord/components/CalendarNextPageButton.ts";
+import { CalendarPageSelectButton } from "@/modules/calendar/presenter/discord/components/CalendarPageSelectButton.ts";
 import { CalendarPreviousPageButton } from "@/modules/calendar/presenter/discord/components/CalendarPreviousPageButton.ts";
 import { RemoveCalendarEventSelect } from "@/modules/calendar/presenter/discord/components/RemoveCalendarEventSelect.ts";
 import { ToggleOldCalendarEventsButton } from "@/modules/calendar/presenter/discord/components/ToggleOldCalendarEventsButton.ts";
@@ -33,6 +34,7 @@ export class CalendarPanelMessage implements BaseMessage {
         PageButton.buildRow(
           {
             previous: CalendarPreviousPageButton.NAME,
+            select: CalendarPageSelectButton.NAME,
             next: CalendarNextPageButton.NAME,
           },
           id,

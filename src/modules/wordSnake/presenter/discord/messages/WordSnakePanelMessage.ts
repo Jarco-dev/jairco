@@ -7,6 +7,7 @@ import type {
 } from "@/modules/wordSnake/application/dtos/WordSnakeStatsDto.ts";
 import type { WordSnakeLeaderboardType } from "@/modules/wordSnake/domain/values/WordSnakeLeaderboardType.ts";
 import { WordSnakeNextPageButton } from "@/modules/wordSnake/presenter/discord/components/WordSnakeNextPageButton.ts";
+import { WordSnakePageSelectButton } from "@/modules/wordSnake/presenter/discord/components/WordSnakePageSelectButton.ts";
 import { WordSnakePreviousPageButton } from "@/modules/wordSnake/presenter/discord/components/WordSnakePreviousPageButton.ts";
 import { WordSnakeUserSelect } from "@/modules/wordSnake/presenter/discord/components/WordSnakeUserSelect.ts";
 import { WordSnakeViewSelect } from "@/modules/wordSnake/presenter/discord/components/WordSnakeViewSelect.ts";
@@ -54,6 +55,7 @@ export class WordSnakePanelMessage implements BaseMessage {
         PageButton.buildRow(
           {
             previous: WordSnakePreviousPageButton.NAME,
+            select: WordSnakePageSelectButton.NAME,
             next: WordSnakeNextPageButton.NAME,
           },
           id,
