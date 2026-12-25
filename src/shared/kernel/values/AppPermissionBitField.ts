@@ -33,6 +33,9 @@ export class AppPermissionBitField {
     ViewBanCount: 1n << 13n,
     ManageWelcome: 1n << 14n,
     ManageReminders: 1n << 15n,
+    ConfigureVoiceChannels: 1n << 17n,
+    ManageVoiceChannels: 1n << 18n,
+    BypassVoiceModeration: 1n << 19n,
   } as const;
   static readonly All = Object.values(this.Flags).reduce(
     (all, p) => all | p,

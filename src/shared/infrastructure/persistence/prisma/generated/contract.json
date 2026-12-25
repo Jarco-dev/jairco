@@ -76,6 +76,18 @@
       "model": "User",
       "namespace": "public"
     },
+    "VoiceChannel": {
+      "model": "VoiceChannel",
+      "namespace": "public"
+    },
+    "VoiceChannelMember": {
+      "model": "VoiceChannelMember",
+      "namespace": "public"
+    },
+    "VoiceChannelSettings": {
+      "model": "VoiceChannelSettings",
+      "namespace": "public"
+    },
     "WelcomeSettings": {
       "model": "WelcomeSettings",
       "namespace": "public"
@@ -1450,6 +1462,37 @@
                   "namespace": "public"
                 }
               },
+              "VoiceChannelSettings": {
+                "cardinality": "1:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "guildId"
+                  ]
+                },
+                "to": {
+                  "model": "VoiceChannelSettings",
+                  "namespace": "public"
+                }
+              },
+              "VoiceChannels": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "guildId"
+                  ]
+                },
+                "to": {
+                  "model": "VoiceChannel",
+                  "namespace": "public"
+                }
+              },
               "WelcomeSettings": {
                 "cardinality": "1:1",
                 "nullable": true,
@@ -2054,6 +2097,36 @@
                   "namespace": "public"
                 }
               },
+              "OwnedVoiceChannels": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "ownerId"
+                  ]
+                },
+                "to": {
+                  "model": "VoiceChannel",
+                  "namespace": "public"
+                }
+              },
+              "VoiceChannelMembers": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "VoiceChannelMember",
+                  "namespace": "public"
+                }
+              },
               "WordSnakeStats": {
                 "cardinality": "1:N",
                 "on": {
@@ -2087,6 +2160,373 @@
               },
               "namespaceId": "public",
               "table": "User"
+            }
+          },
+          "VoiceChannel": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "dashboardMessageId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "discordId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "guildId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "hidden": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "locked": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "ownerId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "ownerLeftAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              }
+            },
+            "relations": {
+              "Guild": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "guildId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Guild",
+                  "namespace": "public"
+                }
+              },
+              "Members": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "voiceChannelId"
+                  ]
+                },
+                "to": {
+                  "model": "VoiceChannelMember",
+                  "namespace": "public"
+                }
+              },
+              "Owner": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "ownerId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "dashboardMessageId": {
+                  "column": "dashboardMessageId"
+                },
+                "discordId": {
+                  "column": "discordId"
+                },
+                "guildId": {
+                  "column": "guildId"
+                },
+                "hidden": {
+                  "column": "hidden"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "locked": {
+                  "column": "locked"
+                },
+                "ownerId": {
+                  "column": "ownerId"
+                },
+                "ownerLeftAt": {
+                  "column": "ownerLeftAt"
+                }
+              },
+              "namespaceId": "public",
+              "table": "VoiceChannel"
+            }
+          },
+          "VoiceChannelMember": {
+            "fields": {
+              "access": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "voiceChannelId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "User": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              },
+              "VoiceChannel": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "voiceChannelId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "VoiceChannel",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "access": {
+                  "column": "access"
+                },
+                "userId": {
+                  "column": "userId"
+                },
+                "voiceChannelId": {
+                  "column": "voiceChannelId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "VoiceChannelMember"
+            }
+          },
+          "VoiceChannelSettings": {
+            "fields": {
+              "categoryId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "claimDelayMinutes": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "enabled": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "guildId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "hidden": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "locked": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "logActions": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "logPresence": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "nameTemplate": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "triggerChannelId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "userLimit": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "Guild": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "guildId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Guild",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "categoryId": {
+                  "column": "categoryId"
+                },
+                "claimDelayMinutes": {
+                  "column": "claimDelayMinutes"
+                },
+                "enabled": {
+                  "column": "enabled"
+                },
+                "guildId": {
+                  "column": "guildId"
+                },
+                "hidden": {
+                  "column": "hidden"
+                },
+                "locked": {
+                  "column": "locked"
+                },
+                "logActions": {
+                  "column": "logActions"
+                },
+                "logPresence": {
+                  "column": "logPresence"
+                },
+                "nameTemplate": {
+                  "column": "nameTemplate"
+                },
+                "triggerChannelId": {
+                  "column": "triggerChannelId"
+                },
+                "userLimit": {
+                  "column": "userLimit"
+                }
+              },
+              "namespaceId": "public",
+              "table": "VoiceChannelSettings"
             }
           },
           "WelcomeSettings": {
@@ -3898,6 +4338,352 @@
                 }
               ]
             },
+            "VoiceChannel": {
+              "columns": {
+                "createdAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "dashboardMessageId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "discordId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "guildId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "hidden": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "locked": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "ownerId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "ownerLeftAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "VoiceChannel_guildId_idx_b8c02cbb"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "guildId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "VoiceChannel"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Guild"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "VoiceChannel_ownerId_idx_e2d0c1ef"
+                  },
+                  "source": {
+                    "columns": [
+                      "ownerId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "VoiceChannel"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "User"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "guildId"
+                  ],
+                  "name": "VoiceChannel_guildId_idx_b8c02cbb",
+                  "prefix": "VoiceChannel_guildId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "ownerId"
+                  ],
+                  "name": "VoiceChannel_ownerId_idx_e2d0c1ef",
+                  "prefix": "VoiceChannel_ownerId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "discordId"
+                  ]
+                },
+                {
+                  "columns": [
+                    "guildId",
+                    "ownerId"
+                  ]
+                }
+              ]
+            },
+            "VoiceChannelMember": {
+              "columns": {
+                "access": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "userId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "voiceChannelId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "VoiceChannelMember_userId_idx_a489d58a"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "userId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "VoiceChannelMember"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "User"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "VoiceChannelMember_voiceChannelId_idx_2f4c3073"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "voiceChannelId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "VoiceChannelMember"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "VoiceChannel"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "userId"
+                  ],
+                  "name": "VoiceChannelMember_userId_idx_a489d58a",
+                  "prefix": "VoiceChannelMember_userId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "voiceChannelId"
+                  ],
+                  "name": "VoiceChannelMember_voiceChannelId_idx_2f4c3073",
+                  "prefix": "VoiceChannelMember_voiceChannelId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "voiceChannelId",
+                  "userId"
+                ]
+              },
+              "uniques": []
+            },
+            "VoiceChannelSettings": {
+              "columns": {
+                "categoryId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "claimDelayMinutes": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 5
+                  },
+                  "nullable": false
+                },
+                "enabled": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "guildId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "hidden": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "locked": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "logActions": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": true
+                  },
+                  "nullable": false
+                },
+                "logPresence": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": true
+                  },
+                  "nullable": false
+                },
+                "nameTemplate": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "triggerChannelId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "userLimit": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 0
+                  },
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "primaryKey": true
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "guildId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "VoiceChannelSettings"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Guild"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "guildId"
+                ]
+              },
+              "uniques": []
+            },
             "WelcomeSettings": {
               "columns": {
                 "channelId": {
@@ -4230,7 +5016,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "7214f72b6f4a950f29778327c7ee166903638e02fe0918718e7dffbc46001e6e"
+    "storageHash": "1d915635170cd64484d07817c6b0fdaa6bd0c596f7d70ff98b59ed16a2d7907c"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

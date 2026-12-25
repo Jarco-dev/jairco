@@ -10,6 +10,7 @@ import { OpenCringeSettingsButton } from "@/modules/settings/presenter/discord/c
 import { OpenGroupsSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenGroupsSettingsButton.ts";
 import { OpenRemindersSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenRemindersSettingsButton.ts";
 import { OpenStickerFilterSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenStickerFilterSettingsButton.ts";
+import { OpenVoiceChannelsSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenVoiceChannelsSettingsButton.ts";
 import { OpenWelcomeSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenWelcomeSettingsButton.ts";
 import { OpenWordSnakeSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenWordSnakeSettingsButton.ts";
 import type { SettingsSummary } from "@/modules/settings/presenter/discord/services/SettingsSummaryService.ts";
@@ -87,6 +88,11 @@ export class SettingsOverviewMessage implements BaseMessage {
         return {
           title: `⏰ ${t.get("messages.remindersSettings.title")}`,
           button: OpenRemindersSettingsButton.build(t, stateId),
+        };
+      case "voiceChannels":
+        return {
+          title: `🔊 ${t.get("messages.voiceChannelsSettings.title")}`,
+          button: OpenVoiceChannelsSettingsButton.build(t, stateId),
         };
       case "groups":
         return {

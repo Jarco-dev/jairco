@@ -20,6 +20,7 @@ const PAGE_PERMISSIONS: Record<SettingsPage, AppPermissionString[]> = {
   calendar: ["ConfigureCalendar"],
   stickerFilter: ["ManageStickerFilter"],
   reminders: ["ManageReminders"],
+  voiceChannels: ["ConfigureVoiceChannels"],
   groups: ["ManageGroups"],
 };
 

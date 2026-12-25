@@ -8,6 +8,7 @@ import { GuildModule } from "@/modules/guilds/GuildModule.ts";
 import { ReminderModule } from "@/modules/reminders/ReminderModule.ts";
 import { SettingsModule } from "@/modules/settings/SettingsModule.ts";
 import { UserModule } from "@/modules/users/UserModule.ts";
+import { VoiceChannelModule } from "@/modules/voiceChannels/VoiceChannelModule.ts";
 import { WelcomeModule } from "@/modules/welcome/WelcomeModule.ts";
 import { WordSnakeModule } from "@/modules/wordSnake/WordSnakeModule.ts";
 import { DiscordModule } from "@/shared/presenter/discord/DiscordModule.ts";
@@ -27,6 +28,7 @@ container.load(
   CalendarModule,
   ReminderModule,
   ChannelModule,
+  VoiceChannelModule,
   SettingsModule,
   DiscordModule,
 );

@@ -17,6 +17,7 @@ model Guild {
   CalendarSettings  CalendarSettings?
   RemindersSettings RemindersSettings?
   StickerFilterSettings StickerFilterSettings?
+  VoiceChannelSettings VoiceChannelSettings?
 
   CountingGame       CountingGame?
   CountingStats      CountingStats[]
@@ -27,4 +28,5 @@ model Guild {
   Cringes            Cringe[]
   CalendarEvents     CalendarEvent[]
   Reminders          Reminder[]
+  VoiceChannels      VoiceChannel[]
 }

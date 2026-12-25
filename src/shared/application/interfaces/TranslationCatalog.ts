@@ -37,6 +37,10 @@ export interface TranslationCatalog {
       name: string;
       description: string;
     };
+    voice: {
+      name: string;
+      description: string;
+    };
   };
   commands: {
     ping: {
@@ -133,9 +137,33 @@ export interface TranslationCatalog {
         description: string;
       };
     };
+    voiceDashboard: {
+      builder: {
+        name: string;
+        description: string;
+      };
+    };
+    voiceLogs: {
+      builder: {
+        name: string;
+        description: string;
+      };
+    };
+    voiceRequest: {
+      builder: {
+        name: string;
+        description: string;
+      };
+    };
   };
   contextMenus: {
     addCringe: {
+      name: string;
+    };
+    kickVoice: {
+      name: string;
+    };
+    banVoice: {
       name: string;
     };
   };
@@ -393,6 +421,131 @@ export interface TranslationCatalog {
         endDateDescription: string;
       };
       invalidEndDate: string;
+    };
+    voiceChannelsSettings: {
+      title: string;
+      description: string;
+      selectTrigger: string;
+      selectCategory: string;
+      personalChannel: string;
+      locked: string;
+      hidden: string;
+      logPresence: string;
+      logActions: string;
+      defaults: string;
+      edit: string;
+      modal: {
+        name: string;
+        nameDescription: string;
+        limit: string;
+        limitDescription: string;
+        delay: string;
+        delayDescription: string;
+      };
+      invalid: string;
+    };
+    voice: {
+      logsUntil: string;
+      noLogs: string;
+      unlimited: string;
+      locked: string;
+      unlocked: string;
+      hidden: string;
+      visible: string;
+      limitValue: string;
+      limitHint: string;
+      lockedHint: string;
+      unlockedHint: string;
+      hiddenHint: string;
+      visibleHint: string;
+      peopleValue: string;
+      adminList: string;
+      whitelistList: string;
+      banList: string;
+      noPeople: string;
+      ownerValue: string;
+      ownerLeft: string;
+      rename: string;
+      limit: string;
+      lock: string;
+      unlock: string;
+      hide: string;
+      show: string;
+      people: string;
+      transfer: string;
+      claim: string;
+      name: string;
+      limitDescription: string;
+      invalidLimit: string;
+      renameLimit: string;
+      notInChannel: string;
+      syncFailed: string;
+      createFailed: string;
+      peopleTitle: string;
+      admins: string;
+      whitelist: string;
+      bans: string;
+      kick: string;
+      selectUsers: string;
+      selectUser: string;
+      transferTitle: string;
+      transferDescription: string;
+      transferred: string;
+      nobodyElse: string;
+      targetNotInCall: string;
+      isBot: string;
+      targetOwnsAnother: string;
+      ownsAnother: string;
+      alreadyOwner: string;
+      ownerPresent: string;
+      claimTooEarly: string;
+      isOwner: string;
+      limitReached: string;
+      cantModerate: string;
+      kicked: string;
+      banned: string;
+      adminGranted: string;
+      adminRevoked: string;
+      request: {
+        deniedAndBanned: string;
+        ban: string;
+        bannedBy: string;
+        title: string;
+        description: string;
+        select: string;
+        empty: string;
+        notFound: string;
+        ownChannel: string;
+        inside: string;
+        canJoin: string;
+        banned: string;
+        alreadyRequested: string;
+        sent: string;
+        moved: string;
+        accepted: string;
+        denied: string;
+        incoming: string;
+        accept: string;
+        deny: string;
+        acceptedBy: string;
+        deniedBy: string;
+      };
+    };
+    voiceLog: {
+      joined: string;
+      left: string;
+      renamed: string;
+      limited: string;
+      locked: string;
+      unlocked: string;
+      hidden: string;
+      shown: string;
+      adminChanged: string;
+      whitelistedChanged: string;
+      bansChanged: string;
+      kicked: string;
+      transferred: string;
+      claimed: string;
     };
   };
 }

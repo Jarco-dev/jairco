@@ -1,0 +1,701 @@
+[
+  {
+    "id": "table.VoiceChannel",
+    "label": "Create table \"VoiceChannel\"",
+    "summary": "Creates table \"VoiceChannel\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "VoiceChannel"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"VoiceChannel\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"VoiceChannel\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"VoiceChannel\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"VoiceChannel\"",
+        "sql": "CREATE TABLE \"public\".\"VoiceChannel\" (\n  \"createdAt\" timestamptz(3) NOT NULL,\n  \"dashboardMessageId\" text,\n  \"discordId\" text NOT NULL,\n  \"guildId\" int4 NOT NULL,\n  \"hidden\" bool DEFAULT false NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"locked\" bool DEFAULT false NOT NULL,\n  \"ownerId\" int4 NOT NULL,\n  \"ownerLeftAt\" timestamptz(3),\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"VoiceChannel\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"VoiceChannel\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"VoiceChannel\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.VoiceChannelMember",
+    "label": "Create table \"VoiceChannelMember\"",
+    "summary": "Creates table \"VoiceChannelMember\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "VoiceChannelMember"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"VoiceChannelMember\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"VoiceChannelMember\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"VoiceChannelMember\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"VoiceChannelMember\"",
+        "sql": "CREATE TABLE \"public\".\"VoiceChannelMember\" (\n  \"access\" text NOT NULL,\n  \"userId\" int4 NOT NULL,\n  \"voiceChannelId\" int4 NOT NULL,\n  PRIMARY KEY (\"voiceChannelId\", \"userId\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"VoiceChannelMember\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"VoiceChannelMember\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"VoiceChannelMember\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.VoiceChannelSettings",
+    "label": "Create table \"VoiceChannelSettings\"",
+    "summary": "Creates table \"VoiceChannelSettings\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "VoiceChannelSettings"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"VoiceChannelSettings\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"VoiceChannelSettings\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"VoiceChannelSettings\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"VoiceChannelSettings\"",
+        "sql": "CREATE TABLE \"public\".\"VoiceChannelSettings\" (\n  \"categoryId\" text,\n  \"claimDelayMinutes\" int4 DEFAULT 5 NOT NULL,\n  \"enabled\" bool DEFAULT false NOT NULL,\n  \"guildId\" int4 NOT NULL,\n  \"hidden\" bool DEFAULT false NOT NULL,\n  \"locked\" bool DEFAULT false NOT NULL,\n  \"logActions\" bool DEFAULT true NOT NULL,\n  \"logPresence\" bool DEFAULT true NOT NULL,\n  \"nameTemplate\" text NOT NULL,\n  \"triggerChannelId\" text,\n  \"userLimit\" int4 DEFAULT 0 NOT NULL,\n  PRIMARY KEY (\"guildId\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"VoiceChannelSettings\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"VoiceChannelSettings\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"VoiceChannelSettings\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.VoiceChannel.VoiceChannel_discordId_key",
+    "label": "Add unique constraint on \"VoiceChannel\" (discordId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "VoiceChannel_discordId_key",
+        "table": "VoiceChannel"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"VoiceChannel_discordId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "VoiceChannel_discordId_key",
+          "public",
+          "\"public\".\"VoiceChannel\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"VoiceChannel_discordId_key\" on \"VoiceChannel\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"VoiceChannel_discordId_key\"",
+        "sql": "ALTER TABLE \"public\".\"VoiceChannel\" ADD CONSTRAINT \"VoiceChannel_discordId_key\" UNIQUE (\"discordId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"VoiceChannel_discordId_key\" exists on (discordId)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "VoiceChannel_discordId_key",
+          "public",
+          "\"public\".\"VoiceChannel\"",
+          "u",
+          "[\"discordId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.VoiceChannel.VoiceChannel_guildId_ownerId_key",
+    "label": "Add unique constraint on \"VoiceChannel\" (guildId, ownerId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "VoiceChannel_guildId_ownerId_key",
+        "table": "VoiceChannel"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"VoiceChannel_guildId_ownerId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "VoiceChannel_guildId_ownerId_key",
+          "public",
+          "\"public\".\"VoiceChannel\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"VoiceChannel_guildId_ownerId_key\" on \"VoiceChannel\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"VoiceChannel_guildId_ownerId_key\"",
+        "sql": "ALTER TABLE \"public\".\"VoiceChannel\" ADD CONSTRAINT \"VoiceChannel_guildId_ownerId_key\" UNIQUE (\"guildId\", \"ownerId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"VoiceChannel_guildId_ownerId_key\" exists on (guildId, ownerId)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "VoiceChannel_guildId_ownerId_key",
+          "public",
+          "\"public\".\"VoiceChannel\"",
+          "u",
+          "[\"guildId\",\"ownerId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.VoiceChannel.VoiceChannel_guildId_idx_b8c02cbb",
+    "label": "Create index \"VoiceChannel_guildId_idx_b8c02cbb\" on \"VoiceChannel\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "VoiceChannel_guildId_idx_b8c02cbb",
+        "table": "VoiceChannel"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"VoiceChannel_guildId_idx_b8c02cbb\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"VoiceChannel_guildId_idx_b8c02cbb\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"VoiceChannel_guildId_idx_b8c02cbb\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"VoiceChannel_guildId_idx_b8c02cbb\"",
+        "sql": "CREATE INDEX \"VoiceChannel_guildId_idx_b8c02cbb\" ON \"public\".\"VoiceChannel\" (\"guildId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"VoiceChannel_guildId_idx_b8c02cbb\" exists on \"VoiceChannel\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"VoiceChannel_guildId_idx_b8c02cbb\"",
+          "i",
+          "I",
+          "\"public\".\"VoiceChannel\"",
+          "btree",
+          "[\"guildId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.VoiceChannel.VoiceChannel_ownerId_idx_e2d0c1ef",
+    "label": "Create index \"VoiceChannel_ownerId_idx_e2d0c1ef\" on \"VoiceChannel\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "VoiceChannel_ownerId_idx_e2d0c1ef",
+        "table": "VoiceChannel"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"VoiceChannel_ownerId_idx_e2d0c1ef\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"VoiceChannel_ownerId_idx_e2d0c1ef\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"VoiceChannel_ownerId_idx_e2d0c1ef\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"VoiceChannel_ownerId_idx_e2d0c1ef\"",
+        "sql": "CREATE INDEX \"VoiceChannel_ownerId_idx_e2d0c1ef\" ON \"public\".\"VoiceChannel\" (\"ownerId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"VoiceChannel_ownerId_idx_e2d0c1ef\" exists on \"VoiceChannel\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"VoiceChannel_ownerId_idx_e2d0c1ef\"",
+          "i",
+          "I",
+          "\"public\".\"VoiceChannel\"",
+          "btree",
+          "[\"ownerId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.VoiceChannelMember.VoiceChannelMember_userId_idx_a489d58a",
+    "label": "Create index \"VoiceChannelMember_userId_idx_a489d58a\" on \"VoiceChannelMember\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "VoiceChannelMember_userId_idx_a489d58a",
+        "table": "VoiceChannelMember"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"VoiceChannelMember_userId_idx_a489d58a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"VoiceChannelMember_userId_idx_a489d58a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"VoiceChannelMember_userId_idx_a489d58a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"VoiceChannelMember_userId_idx_a489d58a\"",
+        "sql": "CREATE INDEX \"VoiceChannelMember_userId_idx_a489d58a\" ON \"public\".\"VoiceChannelMember\" (\"userId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"VoiceChannelMember_userId_idx_a489d58a\" exists on \"VoiceChannelMember\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"VoiceChannelMember_userId_idx_a489d58a\"",
+          "i",
+          "I",
+          "\"public\".\"VoiceChannelMember\"",
+          "btree",
+          "[\"userId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.VoiceChannelMember.VoiceChannelMember_voiceChannelId_idx_2f4c3073",
+    "label": "Create index \"VoiceChannelMember_voiceChannelId_idx_2f4c3073\" on \"VoiceChannelMember\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "VoiceChannelMember_voiceChannelId_idx_2f4c3073",
+        "table": "VoiceChannelMember"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"VoiceChannelMember_voiceChannelId_idx_2f4c3073\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"VoiceChannelMember_voiceChannelId_idx_2f4c3073\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"VoiceChannelMember_voiceChannelId_idx_2f4c3073\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"VoiceChannelMember_voiceChannelId_idx_2f4c3073\"",
+        "sql": "CREATE INDEX \"VoiceChannelMember_voiceChannelId_idx_2f4c3073\" ON \"public\".\"VoiceChannelMember\" (\"voiceChannelId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"VoiceChannelMember_voiceChannelId_idx_2f4c3073\" exists on \"VoiceChannelMember\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"VoiceChannelMember_voiceChannelId_idx_2f4c3073\"",
+          "i",
+          "I",
+          "\"public\".\"VoiceChannelMember\"",
+          "btree",
+          "[\"voiceChannelId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.VoiceChannel.VoiceChannel_guildId_fkey",
+    "label": "Add foreign key \"VoiceChannel_guildId_fkey\" on \"VoiceChannel\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "VoiceChannel_guildId_fkey",
+        "table": "VoiceChannel"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"VoiceChannel_guildId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "VoiceChannel_guildId_fkey",
+          "public",
+          "\"public\".\"VoiceChannel\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"VoiceChannel_guildId_fkey\" on \"VoiceChannel\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"VoiceChannel_guildId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"VoiceChannel\"\nADD CONSTRAINT \"VoiceChannel_guildId_fkey\"\nFOREIGN KEY (\"guildId\")\nREFERENCES \"public\".\"Guild\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"VoiceChannel_guildId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "VoiceChannel_guildId_fkey",
+          "public",
+          "\"public\".\"VoiceChannel\"",
+          "f",
+          "[\"guildId\"]",
+          "\"public\".\"Guild\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.VoiceChannel.VoiceChannel_ownerId_fkey",
+    "label": "Add foreign key \"VoiceChannel_ownerId_fkey\" on \"VoiceChannel\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "VoiceChannel_ownerId_fkey",
+        "table": "VoiceChannel"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"VoiceChannel_ownerId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "VoiceChannel_ownerId_fkey",
+          "public",
+          "\"public\".\"VoiceChannel\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"VoiceChannel_ownerId_fkey\" on \"VoiceChannel\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"VoiceChannel_ownerId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"VoiceChannel\"\nADD CONSTRAINT \"VoiceChannel_ownerId_fkey\"\nFOREIGN KEY (\"ownerId\")\nREFERENCES \"public\".\"User\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"VoiceChannel_ownerId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "VoiceChannel_ownerId_fkey",
+          "public",
+          "\"public\".\"VoiceChannel\"",
+          "f",
+          "[\"ownerId\"]",
+          "\"public\".\"User\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.VoiceChannelMember.VoiceChannelMember_userId_fkey",
+    "label": "Add foreign key \"VoiceChannelMember_userId_fkey\" on \"VoiceChannelMember\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "VoiceChannelMember_userId_fkey",
+        "table": "VoiceChannelMember"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"VoiceChannelMember_userId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "VoiceChannelMember_userId_fkey",
+          "public",
+          "\"public\".\"VoiceChannelMember\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"VoiceChannelMember_userId_fkey\" on \"VoiceChannelMember\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"VoiceChannelMember_userId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"VoiceChannelMember\"\nADD CONSTRAINT \"VoiceChannelMember_userId_fkey\"\nFOREIGN KEY (\"userId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"VoiceChannelMember_userId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "VoiceChannelMember_userId_fkey",
+          "public",
+          "\"public\".\"VoiceChannelMember\"",
+          "f",
+          "[\"userId\"]",
+          "\"public\".\"User\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.VoiceChannelMember.VoiceChannelMember_voiceChannelId_fkey",
+    "label": "Add foreign key \"VoiceChannelMember_voiceChannelId_fkey\" on \"VoiceChannelMember\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "VoiceChannelMember_voiceChannelId_fkey",
+        "table": "VoiceChannelMember"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"VoiceChannelMember_voiceChannelId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "VoiceChannelMember_voiceChannelId_fkey",
+          "public",
+          "\"public\".\"VoiceChannelMember\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"VoiceChannelMember_voiceChannelId_fkey\" on \"VoiceChannelMember\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"VoiceChannelMember_voiceChannelId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"VoiceChannelMember\"\nADD CONSTRAINT \"VoiceChannelMember_voiceChannelId_fkey\"\nFOREIGN KEY (\"voiceChannelId\")\nREFERENCES \"public\".\"VoiceChannel\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"VoiceChannelMember_voiceChannelId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "VoiceChannelMember_voiceChannelId_fkey",
+          "public",
+          "\"public\".\"VoiceChannelMember\"",
+          "f",
+          "[\"voiceChannelId\"]",
+          "\"public\".\"VoiceChannel\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.VoiceChannelSettings.VoiceChannelSettings_guildId_fkey",
+    "label": "Add foreign key \"VoiceChannelSettings_guildId_fkey\" on \"VoiceChannelSettings\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "VoiceChannelSettings_guildId_fkey",
+        "table": "VoiceChannelSettings"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"VoiceChannelSettings_guildId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "VoiceChannelSettings_guildId_fkey",
+          "public",
+          "\"public\".\"VoiceChannelSettings\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"VoiceChannelSettings_guildId_fkey\" on \"VoiceChannelSettings\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"VoiceChannelSettings_guildId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"VoiceChannelSettings\"\nADD CONSTRAINT \"VoiceChannelSettings_guildId_fkey\"\nFOREIGN KEY (\"guildId\")\nREFERENCES \"public\".\"Guild\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"VoiceChannelSettings_guildId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "VoiceChannelSettings_guildId_fkey",
+          "public",
+          "\"public\".\"VoiceChannelSettings\"",
+          "f",
+          "[\"guildId\"]",
+          "\"public\".\"Guild\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  }
+]

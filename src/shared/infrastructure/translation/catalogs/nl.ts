@@ -41,6 +41,9 @@ export const nl: TranslationCatalog = {
     ViewBanCount: "Bekijk ban aantal",
     ManageWelcome: "Beheer welkom",
     ManageReminders: "Beheer herinneringen",
+    ConfigureVoiceChannels: "Configureer spraakkanalen",
+    ManageVoiceChannels: "Beheer spraakkanalen",
+    BypassVoiceModeration: "Kan niet uit spraak gezet worden",
   },
   commandsConfig: {
     settings: {
@@ -62,6 +65,10 @@ export const nl: TranslationCatalog = {
     calendar: {
       name: "kalender",
       description: "Alles te maken met de kalender",
+    },
+    voice: {
+      name: "spraak",
+      description: "Alles te maken met je eigen spraakkanaal",
     },
   },
   commands: {
@@ -163,10 +170,35 @@ export const nl: TranslationCatalog = {
         description: "Bekijk en beheer geplande evenementen",
       },
     },
+    voiceDashboard: {
+      builder: {
+        name: "dashboard",
+        description: "Beheer het spraakkanaal waar je in zit",
+      },
+    },
+    voiceLogs: {
+      builder: {
+        name: "logboek",
+        description:
+          "Bekijk de laatste logs van het spraakkanaal waar je in zit",
+      },
+    },
+    voiceRequest: {
+      builder: {
+        name: "verzoek",
+        description: "Vraag om toegang tot een vergrendeld of vol spraakkanaal",
+      },
+    },
   },
   contextMenus: {
     addCringe: {
       name: "Cringe toevoegen",
+    },
+    kickVoice: {
+      name: "Uit spraak zetten",
+    },
+    banVoice: {
+      name: "Verbannen uit spraak",
     },
   },
   messages: {
@@ -458,6 +490,154 @@ export const nl: TranslationCatalog = {
           "Formaat: 21/02/2027. Hierna geldt het evenement als oud",
       },
       invalidEndDate: "Ongeldige einddatum, gebruik een formaat als 21/02/2027",
+    },
+    voiceChannelsSettings: {
+      title: "Spraakkanalen",
+      description:
+        "Leden krijgen een eigen spraakkanaal door het kanaal te joinen dat je hieronder kiest. Nieuwe kanalen nemen de permissies van de categorie over.",
+      selectTrigger: "Kies het kanaal om te joinen…",
+      selectCategory: "Kies de categorie voor nieuwe kanalen…",
+      personalChannel:
+        "Dit is iemands eigen spraakkanaal, kies een ander kanaal",
+      locked: "Nieuwe kanalen vergrendelen",
+      hidden: "Nieuwe kanalen verbergen",
+      logPresence: "Log wie er joint en weggaat",
+      logActions: "Log wijzigingen en kicks",
+      defaults:
+        "**Naam:** {{name}}\n**Gebruikerslimiet:** {{limit}}\n**Iedereen kan overnemen na:** {{delay}} minuten",
+      edit: "Standaardwaarden bewerken",
+      modal: {
+        name: "Naam van nieuwe kanalen",
+        nameDescription: "Gebruik {{user}} voor de naam van de eigenaar",
+        limit: "Gebruikerslimiet",
+        limitDescription: "0 tot {{max}}, 0 betekent onbeperkt",
+        delay: "Minuten totdat iedereen kan overnemen",
+        delayDescription:
+          "0 tot {{max}}, nadat de eigenaar weggaat. Kanaalbeheerders kunnen direct overnemen",
+      },
+      invalid: "Vul een naam in, en hele getallen binnen de limieten",
+    },
+    voice: {
+      logsUntil:
+        "Logs tot {{time}}, gebruik het commando opnieuw voor nieuwere",
+      noLogs: "Er is nog niets gelogd",
+      unlimited: "Onbeperkt",
+      locked: "🔒 Vergrendeld",
+      unlocked: "🔓 Ontgrendeld",
+      hidden: "🙈 Verborgen",
+      visible: "👁️ Zichtbaar",
+      limitValue: "👥 Gebruikerslimiet: {{limit}}",
+      limitHint: "Mensen kunnen nog toegang vragen als het vol is",
+      lockedHint: "Anderen moeten toegang vragen",
+      unlockedHint: "Iedereen die het kanaal ziet kan joinen",
+      hiddenHint: "Alleen mensen die je toegang geeft kunnen het vinden",
+      visibleHint: "Anderen zien het kanaal en wie erin zit",
+      peopleValue: "🛡️ Mensen",
+      adminList: "Beheerders: {{users}}",
+      whitelistList: "Whitelist: {{users}}",
+      banList: "Verbannen: {{users}}",
+      noPeople: "Kies beheerders, geef mensen toegang, kick of verban",
+      ownerValue: "👑 **Eigenaar:** {{owner}}",
+      ownerLeft:
+        "De eigenaar is weg. Kanaalbeheerders kunnen het kanaal nu overnemen, anderen in het gesprek kunnen dat vanaf {{time}}, of als er geen beheerder in het gesprek zit.",
+      rename: "Hernoemen",
+      limit: "Gebruikerslimiet",
+      lock: "Vergrendelen",
+      unlock: "Ontgrendelen",
+      hide: "Verbergen",
+      show: "Tonen",
+      people: "Mensen",
+      transfer: "Overdragen",
+      claim: "Overnemen",
+      name: "Naam",
+      limitDescription: "0 tot {{max}}, 0 betekent onbeperkt",
+      invalidLimit:
+        "De gebruikerslimiet moet een heel getal van 0 tot {{max}} zijn",
+      renameLimit:
+        "Discord staat maar {{max}} naamswijzigingen per 10 minuten toe, probeer het {{time}} opnieuw",
+      notInChannel: "Je moet hiervoor in het spraakkanaal zitten",
+      syncFailed:
+        "Ik kon dit niet aanpassen in Discord, misschien mis ik permissies",
+      createFailed:
+        "Ik kon je spraakkanaal niet aanmaken. Vraag een serverbeheerder om mijn permissies en de categorie te controleren",
+      peopleTitle: "Mensen",
+      admins:
+        "**Beheerders**\n-# Kunnen alles behalve beheerders kiezen en het kanaal overdragen",
+      whitelist:
+        "**Whitelist**\n-# Kunnen altijd joinen, ook als het kanaal vergrendeld of verborgen is",
+      bans: "**Verbannen**\n-# Kunnen niet joinen, haal iemand uit de lijst om de ban op te heffen",
+      kick: "**Kick**\n-# Verbreekt iemands verbinding, diegene kan terugkomen met toegang",
+      selectUsers: "Kies gebruikers…",
+      selectUser: "Kies een gebruiker…",
+      transferTitle: "Kanaal overdragen",
+      transferDescription:
+        "Kies iemand in het gesprek als nieuwe eigenaar. Jij wordt een normale gebruiker.",
+      transferred: "{{user}} is nu de eigenaar",
+      nobodyElse: "Er zit niemand anders in het gesprek",
+      targetNotInCall: "{{user}} zit niet in het gesprek",
+      isBot: "Bots kunnen geen eigenaar zijn",
+      targetOwnsAnother: "{{user}} heeft al een ander spraakkanaal",
+      ownsAnother: "Je hebt al een ander spraakkanaal",
+      alreadyOwner: "Je bent al de eigenaar van dit kanaal",
+      ownerPresent: "De eigenaar zit nog in het gesprek",
+      claimTooEarly:
+        "Er zit nog een kanaalbeheerder in het gesprek, je kunt het kanaal {{time}} overnemen",
+      isOwner: "De eigenaar kan niet aan een lijst worden toegevoegd",
+      limitReached: "Een lijst kan maximaal {{max}} gebruikers bevatten",
+      cantModerate: "Je kunt {{users}} niet kicken of verbannen",
+      kicked: "{{user}} is uit het gesprek gezet",
+      banned: "{{user}} is verbannen uit dit spraakkanaal",
+      adminGranted: "Je bent nu beheerder van {{channel}}",
+      adminRevoked: "Je bent geen beheerder meer van {{channel}}",
+      request: {
+        deniedAndBanned:
+          "Je verzoek voor {{channel}} is afgewezen, en je bent eruit verbannen",
+        ban: "Verbannen",
+        bannedBy: "{{actor}} heeft {{user}} uit dit kanaal verbannen",
+        title: "Vraag om toegang",
+        description:
+          "Kies een vergrendeld of vol spraakkanaal. Je wordt verplaatst als iemand je verzoek accepteert.",
+        select: "Kies een spraakkanaal…",
+        empty:
+          "Er zijn geen vergrendelde of volle spraakkanalen waar je toegang tot kunt vragen",
+        notFound:
+          "Er is hier geen spraakkanaal waar je toegang tot kunt vragen",
+        ownChannel:
+          "Dit is je eigen kanaal. Join {{channel}} en ik verplaats je ernaartoe",
+        inside: "Je zit al in dit spraakkanaal",
+        canJoin: "Je hoeft het niet te vragen, je kunt {{channel}} joinen",
+        banned: "Je bent verbannen uit {{channel}}",
+        alreadyRequested:
+          "Je hebt kort geleden al toegang gevraagd tot {{channel}}",
+        sent: "Je verzoek voor {{channel}} is verstuurd",
+        moved:
+          "Je verzoek is geaccepteerd, je bent verplaatst naar {{channel}}",
+        accepted:
+          "Je verzoek is geaccepteerd. Join een willekeurig spraakkanaal binnen {{minutes}} minuten en ik verplaats je naar {{channel}}",
+        denied: "Je verzoek voor {{channel}} is afgewezen",
+        incoming: "🚪 {{user}} wil joinen",
+        accept: "Accepteren",
+        deny: "Afwijzen",
+        acceptedBy: "{{actor}} heeft {{user}} binnengelaten",
+        deniedBy: "{{actor}} heeft het verzoek van {{user}} afgewezen",
+      },
+    },
+    voiceLog: {
+      joined: "➡️ {{user}} is gejoind",
+      left: "⬅️ {{user}} is weggegaan",
+      renamed: "✏️ {{actor}} heeft het kanaal hernoemd naar {{name}}",
+      limited: "👥 {{actor}} heeft de gebruikerslimiet op {{limit}} gezet",
+      locked: "🔒 {{actor}} heeft het kanaal vergrendeld",
+      unlocked: "🔓 {{actor}} heeft het kanaal ontgrendeld",
+      hidden: "🙈 {{actor}} heeft het kanaal verborgen",
+      shown: "👁️ {{actor}} heeft het kanaal zichtbaar gemaakt",
+      adminChanged: "🛡️ {{actor}} heeft de beheerders gewijzigd: {{changes}}",
+      whitelistedChanged:
+        "📋 {{actor}} heeft de whitelist gewijzigd: {{changes}}",
+      bansChanged: "🔨 {{actor}} heeft de bans gewijzigd: {{changes}}",
+      kicked: "👢 {{actor}} heeft {{user}} gekickt",
+      transferred: "👑 {{actor}} heeft {{user}} eigenaar gemaakt",
+      claimed: "👑 {{user}} heeft het kanaal overgenomen",
     },
   },
 };

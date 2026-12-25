@@ -10,6 +10,7 @@ import { GetRemindersSettingsUseCase } from "@/modules/reminders/application/use
 import { GetRemindersUseCase } from "@/modules/reminders/application/usecases/GetRemindersUseCase.ts";
 import { REMINDER_RULES } from "@/modules/reminders/domain/rules/ReminderRules.ts";
 import type { SettingsPage } from "@/modules/settings/presenter/discord/states/SettingsPanelState.ts";
+import { GetVoiceChannelSettingsUseCase } from "@/modules/voiceChannels/application/usecases/GetVoiceChannelSettingsUseCase.ts";
 import { GetWelcomeSettingsUseCase } from "@/modules/welcome/application/usecases/GetWelcomeSettingsUseCase.ts";
 import { GetWordSnakeSettingsUseCase } from "@/modules/wordSnake/application/usecases/GetWordSnakeSettingsUseCase.ts";
 import type { LocaleTranslator } from "@/shared/application/interfaces/Translator.ts";
@@ -44,6 +45,8 @@ export class SettingsSummaryService {
     @inject(GetRemindersSettingsUseCase)
     private getRemindersSettings: GetRemindersSettingsUseCase,
     @inject(GetRemindersUseCase) private getReminders: GetRemindersUseCase,
+    @inject(GetVoiceChannelSettingsUseCase)
+    private getVoiceChannelSettings: GetVoiceChannelSettingsUseCase,
     @inject(GetGroupsUseCase) private getGroups: GetGroupsUseCase,
   ) {}
 
@@ -131,6 +134,19 @@ export class SettingsSummaryService {
             count: reminders.value.length,
             max: REMINDER_RULES.MAX_PER_GUILD,
           }),
+        ]);
+      }
+      case "voiceChannels": {
+        const settings = await this.getVoiceChannelSettings.execute({
+          guildId,
+        });
+        if (settings.isErr()) return errRes(settings.error);
+        const { enabled, triggerChannelId } = settings.value;
+        return okRes([
+          this.getStatus(t, enabled),
+          triggerChannelId
+            ? channelMention(triggerChannelId)
+            : t.get("messages.settingsOverview.noChannel"),
         ]);
       }
       case "groups": {

@@ -30,6 +30,7 @@ import { ReminderSettingsMessage } from "@/modules/settings/presenter/discord/me
 import { RemindersSettingsMessage } from "@/modules/settings/presenter/discord/messages/RemindersSettingsMessage.ts";
 import { SettingsOverviewMessage } from "@/modules/settings/presenter/discord/messages/SettingsOverviewMessage.ts";
 import { StickerFilterSettingsMessage } from "@/modules/settings/presenter/discord/messages/StickerFilterSettingsMessage.ts";
+import { VoiceChannelsSettingsMessage } from "@/modules/settings/presenter/discord/messages/VoiceChannelsSettingsMessage.ts";
 import { WelcomeSettingsMessage } from "@/modules/settings/presenter/discord/messages/WelcomeSettingsMessage.ts";
 import { WordSnakeSettingsMessage } from "@/modules/settings/presenter/discord/messages/WordSnakeSettingsMessage.ts";
 import { SettingsAccess } from "@/modules/settings/presenter/discord/services/SettingsAccess.ts";
@@ -38,6 +39,7 @@ import {
   type SettingsPanelData,
   SettingsPanelState,
 } from "@/modules/settings/presenter/discord/states/SettingsPanelState.ts";
+import { GetVoiceChannelSettingsUseCase } from "@/modules/voiceChannels/application/usecases/GetVoiceChannelSettingsUseCase.ts";
 import { GetWelcomeSettingsUseCase } from "@/modules/welcome/application/usecases/GetWelcomeSettingsUseCase.ts";
 import { GetWordSnakeSettingsUseCase } from "@/modules/wordSnake/application/usecases/GetWordSnakeSettingsUseCase.ts";
 import type { State } from "@/shared/application/interfaces/State.ts";
@@ -93,6 +95,8 @@ export class SettingsPanelService extends BasePanel<SettingsPanelData> {
     private getRemindersSettings: GetRemindersSettingsUseCase,
     @inject(GetRemindersUseCase) private getReminders: GetRemindersUseCase,
     @inject(GetReminderUseCase) private getReminder: GetReminderUseCase,
+    @inject(GetVoiceChannelSettingsUseCase)
+    private getVoiceChannelSettings: GetVoiceChannelSettingsUseCase,
     @inject(GetGroupsUseCase) private getGroups: GetGroupsUseCase,
     @inject(GetGroupUseCase) private getGroup: GetGroupUseCase,
     @inject(GetMemberPermissionsUseCase)
@@ -181,6 +185,15 @@ export class SettingsPanelService extends BasePanel<SettingsPanelData> {
       }
       case "reminders":
         return this.renderReminders(guildId, t, state);
+      case "voiceChannels": {
+        const settings = await this.getVoiceChannelSettings.execute({
+          guildId,
+        });
+        if (settings.isErr()) return errRes(settings.error);
+        return okRes(
+          new VoiceChannelsSettingsMessage(t, state.id, settings.value).build(),
+        );
+      }
       case "groups":
         return this.renderGroups(i, i.guild, t, state);
     }

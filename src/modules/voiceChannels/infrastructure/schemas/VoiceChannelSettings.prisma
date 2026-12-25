@@ -1,0 +1,17 @@
+// use prisma-8
+
+model VoiceChannelSettings {
+  guildId           Int     @id
+  enabled           Boolean @default(false)
+  triggerChannelId  String?
+  categoryId        String?
+  nameTemplate      String
+  userLimit         Int     @default(0)
+  locked            Boolean @default(false)
+  hidden            Boolean @default(false)
+  claimDelayMinutes Int     @default(5)
+  logPresence       Boolean @default(true)
+  logActions        Boolean @default(true)
+
+  Guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+}

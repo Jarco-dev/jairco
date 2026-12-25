@@ -50,6 +50,10 @@ export class InviteCommand extends CommandHandler<SlashCommandOptionsOnlyBuilder
         PermissionFlagsBits.ReadMessageHistory,
         PermissionFlagsBits.ManageMessages,
         PermissionFlagsBits.BanMembers,
+        PermissionFlagsBits.Connect,
+        PermissionFlagsBits.ManageChannels,
+        PermissionFlagsBits.ManageRoles,
+        PermissionFlagsBits.MoveMembers,
       ],
     });
     await i.reply(new InviteMessage(t, url).build());

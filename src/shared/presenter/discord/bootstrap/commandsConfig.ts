@@ -4,6 +4,9 @@ import { OpenCountingCommand } from "@/modules/counting/presenter/discord/comman
 import { AddCringeCommand } from "@/modules/cringe/presenter/discord/commands/AddCringeCommand.ts";
 import { OpenCringeCommand } from "@/modules/cringe/presenter/discord/commands/OpenCringeCommand.ts";
 import { SettingsGuiCommand } from "@/modules/settings/presenter/discord/commands/SettingsGuiCommand.ts";
+import { OpenVoiceDashboardCommand } from "@/modules/voiceChannels/presenter/discord/commands/OpenVoiceDashboardCommand.ts";
+import { OpenVoiceLogsCommand } from "@/modules/voiceChannels/presenter/discord/commands/OpenVoiceLogsCommand.ts";
+import { RequestVoiceCommand } from "@/modules/voiceChannels/presenter/discord/commands/RequestVoiceCommand.ts";
 import { OpenWordSnakeCommand } from "@/modules/wordSnake/presenter/discord/commands/OpenWordSnakeCommand.ts";
 import type { TranslationCatalog } from "@/shared/application/interfaces/TranslationCatalog.ts";
 import type { Translator } from "@/shared/application/interfaces/Translator.ts";
@@ -36,5 +39,13 @@ export function getCommandsConfig(translator: Translator): CommandsConfig {
       subcommands: [OpenCringeCommand, AddCringeCommand],
     },
     { builder: getBuilder("calendar"), subcommands: [OpenCalendarCommand] },
+    {
+      builder: getBuilder("voice"),
+      subcommands: [
+        OpenVoiceDashboardCommand,
+        RequestVoiceCommand,
+        OpenVoiceLogsCommand,
+      ],
+    },
   ];
 }
