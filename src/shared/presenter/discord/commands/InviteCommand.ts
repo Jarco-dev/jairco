@@ -46,9 +46,11 @@ export class InviteCommand extends CommandHandler<SlashCommandOptionsOnlyBuilder
       permissions: [
         PermissionFlagsBits.ViewChannel,
         PermissionFlagsBits.SendMessages,
+        PermissionFlagsBits.EmbedLinks,
         PermissionFlagsBits.AddReactions,
         PermissionFlagsBits.ReadMessageHistory,
         PermissionFlagsBits.ManageMessages,
+        PermissionFlagsBits.MentionEveryone,
         PermissionFlagsBits.BanMembers,
         PermissionFlagsBits.Connect,
         PermissionFlagsBits.ManageChannels,
