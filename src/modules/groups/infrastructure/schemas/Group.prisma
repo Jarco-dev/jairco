@@ -1,3 +1,5 @@
+// use prisma-8
+
 model Group {
   id          Int      @id @default(autoincrement())
   guildId     Int
@@ -7,8 +9,10 @@ model Group {
   updatedAt   DateTime
 
   Guild Guild  @relation(fields: [guildId], references: [id])
-  Roles Role[]
-  Users User[]
+  Roles      Role[]
+  GroupRoles GroupRole[]
+  Users      User[]
+  GroupUsers GroupUser[]
 
   @@unique([guildId, name])
 }

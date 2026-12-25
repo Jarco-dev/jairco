@@ -6,8 +6,8 @@ Active branch: `v2-refactor` — full overhaul: new modular architecture. PR bas
 
 ## Tech stack
 
-- Node `>=22.13.0` (the `engines` field), TypeScript `^7.0.2` (strict by default — see note below)
-- Backend: Inversify 8 (DI), Prisma 7 + Postgres (`@prisma/adapter-pg`), Redis (`ioredis`, short-lived state), Zod 4; `reflect-metadata` + `dotenv` at the entrypoint
+- Node `^22.18.0 || ^24.11.0 || >=26.0.0` (the `engines` field, required by Prisma 8), TypeScript `^7.0.2` (strict by default — see note below)
+- Backend: Inversify 8 (DI), Prisma 8 + Postgres (`@prisma/orm-postgres`), Redis (`ioredis`, short-lived state), Zod 4; `reflect-metadata` + `dotenv` at the entrypoint
 - Discord: discord.js ^14
 - Tooling: Biome 2.5 (lint + format), CUID2 for IDs
 
@@ -21,9 +21,14 @@ Active branch: `v2-refactor` — full overhaul: new modular architecture. PR bas
 | `npm run type-check` | `tsc --noEmit` |
 | `npm run format` | `biome format` (read-only) |
 | `npm run lint` | `biome check` — lint + format + import organization (read-only) |
-| `npm run prisma <args>` | Prisma CLI — always injects `--config ./src/shared/infrastructure/persistence/prisma/prismaConfig.ts` |
+| `npm run prisma:emit` | Emits the contract (`contract.json` + `contract.d.ts`) into `prisma/generated/`. Run after every `*.prisma` change |
+| `npm run prisma:update` | Pushes the schema to the database without migration files (replaces Prisma 7's `db push`). Asks before losing data; `--- --dry-run` previews |
+| `npm run prisma:plan` | Plans a migration (`--- --name <name>`) |
+| `npm run prisma:migrate` | Applies the planned migrations |
 
-**Passing flags through:** on this npm (11.x), a single `--` before a flag-like arg (e.g. `npm run lint -- --write`) prints an "Unknown cli config" warning and silently doesn't forward it — use `---` (triple dash) instead: `npm run lint --- --write` actually applies Biome's fixes, `npm run format --- --write` writes formatting. Positional (non-flag) args don't need any dash at all: `npm run prisma generate` works directly (that's what CI does). There is no `check` or `check:fix` script — use `format`/`lint` directly.
+Prisma 8 only accepts `--config` after the command, so there's one script per command. For any other command, add `--config ./src/shared/infrastructure/persistence/prisma/prismaConfig.ts` yourself.
+
+**Passing flags through:** on this npm (11.x), a single `--` before a flag-like arg (e.g. `npm run lint -- --write`) prints an "Unknown cli config" warning and silently doesn't forward it — use `---` (triple dash) instead: `npm run lint --- --write` actually applies Biome's fixes, `npm run format --- --write` writes formatting. There is no `check` or `check:fix` script — use `format`/`lint` directly.
 
 ## Architecture
 
@@ -34,7 +39,7 @@ src/
 ├── di/
 │   ├── container.ts        # builds the Inversify Container + container.load(...) of every module
 │   └── DiTypes.ts          # thin aggregator: re-exports each module's *DiTypes token object
-├── modules/<feature>/      # feature modules (groups, guilds, users today)
+├── modules/<feature>/      # feature modules (see "Modules")
 │   ├── <Feature>DiTypes.ts # this module's DI tokens (`as const` of Symbol.for(...))
 │   ├── <Feature>Module.ts  # this module's Inversify ContainerModule (bindings)
 │   ├── domain/             # entities, value objects, rules (no repository interfaces)
@@ -45,36 +50,50 @@ src/
 │   ├── infrastructure/
 │   │   ├── repositories/   # Prisma repos implementing application interfaces (Prisma<X>Repository)
 │   │   ├── mappers/        # domain <-> persistence mappers
+│   │   ├── services/       # other implementations of application interfaces (e.g. WoordenlijstWordChecker)
 │   │   └── schemas/        # this module's *.prisma model files (split schema)
-│   └── presenter/discord/  # target shape — see "Presenter conventions" (only scaffolded today)
+│   └── presenter/discord/  # see "Presenter conventions"
 │       ├── commands/       # slash command definitions + handlers
 │       ├── events/         # feature's own event classes, physically local
 │       ├── components/     # feature-specific interaction handlers
 │       ├── states/         # defineState definitions, one per flow
+│       ├── services/       # panel services and other presenter-only services
+│       ├── tasks/          # scheduled tasks, extending TaskHandler
 │       └── messages/       # feature reply builders
 └── shared/                 # cross-cutting building blocks
-    ├── SharedDiTypes.ts    # shared tokens (Logger, DateProvider, IdGenerator, DatabaseTransactionManager)
+    ├── SharedDiTypes.ts    # shared tokens (Logger, DateProvider, IdGenerator, CronSchedule, DatabaseTransactionManager)
     ├── SharedModule.ts     # binds shared services (ConsoleLogger, NodeDateProvider, Cuid2IdGenerator, Prisma…)
     ├── application/        # interfaces: Logger, DateProvider, IdGenerator, DatabaseTransactionManager, …
-    ├── infrastructure/     # persistence/ (Prisma service, transaction manager), logging/, date/, ids/
-    ├── kernel/             # types/ (ResultType, MaybePromise, UseCase), lib/ (okRes/errRes), errors/, values/
+    ├── infrastructure/     # persistence/ (Prisma service, transaction manager), logging/, date/, ids/, cron/
+    ├── kernel/             # types/ (ResultType, MaybePromise, UseCase), lib/ (okRes/errRes, paginate, KeyedQueue), errors/, values/
     └── presenter/discord/
-        ├── DiscordDiTypes.ts   # Client, Command, ContextMenu, Event tokens
+        ├── DiscordDiTypes.ts   # Client, Command, Component, ContextMenu, Event, Task tokens
         ├── DiscordModule.ts    # binds the client, registries, events, commands
         ├── bootstrap/          # composition root
         │   ├── createDiscordClient.ts  # builds the client
         │   ├── CommandRegistry.ts       # collects all commands, registers w/ Discord API
         │   ├── EventDispatcher.ts        # single per-event listener, fans out to module event classes
+        │   ├── TaskScheduler.ts          # runs all scheduled tasks (node-cron, Europe/Amsterdam)
         │   └── commandsConfig.ts         # command registration config
-        ├── interfaces/         # CommandHandler, EventHandler, ContextMenuHandler, Handler, message interfaces
-        ├── services/           # generic presenter services (PermissionChecker)
+        ├── interfaces/         # handlers/ (CommandHandler, EventHandler, …), messages/ (BaseMessage, ReplyResponse, …), Panel, CommandsConfig
+        ├── services/           # generic presenter services (PermissionChecker, BasePanel)
         ├── lib/                # plain helpers without DI (getBuilderTranslator, resolveLocale, CustomId)
-        ├── commands/           # no-domain-logic commands (ping, pong, fetch-user…)
+        ├── commands/           # no-domain-logic commands (about, ban-count, invite, ping)
         ├── events/             # framework-level events (ClientReadyEvent, InteractionRouterEvent)
         ├── components/         # generic reusable interaction handlers
         ├── states/             # defineState definitions that belong to no feature
+        ├── tasks/              # scheduled tasks that belong to no feature (UpdateStatusTask)
         └── messages/           # generic reply builders (SuccessMessage, ErrorMessage, AppErrorMessage)
 ```
+
+### Modules
+
+| Module | Contains |
+| --- | --- |
+| `guilds`, `users`, `groups` | Stored servers and users, permission groups |
+| `channels` | Sticker filter: on/off per server, and per channel |
+| `counting`, `wordSnake`, `cringe`, `welcome`, `calendar`, `reminders` | One feature each, including its own settings data and use cases |
+| `settings` | Only the Discord UI of `/settings overview`, for every feature (one page per feature) |
 
 Direction: `domain` knows nothing of `application` or `infrastructure`; `application` depends on `domain` and owns the repository/service interfaces; `infrastructure` implements those interfaces. Never import infrastructure from domain.
 
@@ -91,30 +110,46 @@ When adding a feature:
 2. Create `src/modules/<feature>/<Feature>DiTypes.ts` (an `as const` of `Symbol.for(...)` tokens).
 3. Create `src/modules/<feature>/<Feature>Module.ts` as a `new ContainerModule(({ bind }) => { … })`.
 4. Load it in `container.load(...)` in `src/di/container.ts`, and add its tokens to the aggregator in `src/di/DiTypes.ts`.
-5. If persisted: add model `*.prisma` files under `src/modules/<feature>/infrastructure/schemas/` and run `npm run prisma generate`.
-6. Add bot presenter: create `src/modules/<feature>/presenter/discord/{commands,events,components,states,messages}/`. Bind commands/events/components to the shared multi-inject tokens (see below) — `CommandRegistry` / `EventDispatcher` in `src/shared/presenter/discord/bootstrap/` pick them up automatically via DI.
+5. If persisted: add model `*.prisma` files under `src/modules/<feature>/infrastructure/schemas/` (first line `// use prisma-8`) and run `npm run prisma:emit`. Many-to-many needs an explicit join model, like `GroupRole`.
+6. Add bot presenter: create `src/modules/<feature>/presenter/discord/{commands,events,components,states,messages,services,tasks}/` (only the ones it needs). Bind commands/events/components to the shared multi-inject tokens (see below) — `CommandRegistry` / `EventDispatcher` in `src/shared/presenter/discord/bootstrap/` pick them up automatically via DI.
 
 ## Presenter conventions
-
-> **Current state:** only the shared presenter (`src/shared/presenter/discord/`) is built out today. Per-module presenters are scaffolding (an empty `groups/presenter/discord/`); add them following the shape below.
 
 - Per-module presenter code lives at `src/modules/<feature>/presenter/discord/`:
   - `commands/` — slash command definitions + handlers, implementing `CommandHandler`
   - `events/` — event handler classes scoped to this feature (physically local to the module; dispatch is centralized, see below)
-  - `components/` — feature-specific interaction handlers
+  - `components/` — feature-specific interaction handlers. Split a folder that gets too big into subfolders by what the components belong to (`settings` has one per settings page plus `overview/`, `cringe` has `period/` and `delete/`)
   - `states/` — state definitions shared by the feature's handlers (see "State between handlers")
   - `messages/` — feature reply builders (there are **no** embeds — use `messages/`)
-  - `services/` — optional, only if the feature needs its own presenter-layer service
+  - `services/` — optional, only if the feature needs its own presenter-layer service, such as a panel
+  - `tasks/` — scheduled tasks extending `TaskHandler`, bound to `DiscordDiTypes.Task`
 - Shared, reusable bot infra lives in `src/shared/presenter/discord/`:
   - `bootstrap/` — the composition root. `createDiscordClient.ts` builds the client; `CommandRegistry.ts` / `EventDispatcher.ts` wire up commands and events across all modules; `commandsConfig.ts` holds the registration config. This is the only place allowed to know the full picture (all registries, the client, login sequencing).
-  - `interfaces/` — `CommandHandler`, `EventHandler`, `ContextMenuHandler`, `Handler`, and the message interfaces (`BaseMessage`, `MessageResponse`, `ReplyResponse`, …). Modules implement these; interfaces don't know about bootstrap.
+  - `interfaces/` — `handlers/` (`Handler`, `CommandHandler`, `ComponentHandler`, `ContextMenuHandler`, `EventHandler`, `TaskHandler`), `messages/` (`BaseMessage`, `MessageResponse`, `ReplyResponse`, …), and `Panel` and `CommandsConfig`. Modules implement these; interfaces don't know about bootstrap.
   - `services/` — generic presenter services (`PermissionChecker`).
   - `lib/` — plain helpers without DI (`getBuilderTranslator`, `resolveLocale`, `CustomId`).
   - `commands/`, `events/`, `components/`, `states/`, `messages/` — generic, no-domain-logic equivalents (ping/pong/fetch-user commands, ClientReady/InteractionRouter events, generic components, states that belong to no feature, SuccessMessage/ErrorMessage/AppErrorMessage).
 - **Events**: there's exactly one real `client.on(...)` per Discord event name, driven by `EventDispatcher.ts`. Every feature's event class is bound to the shared `DiscordDiTypes.Event` multi-inject token; the dispatcher loops over the injected instances, filters by the event name each class declares, and calls `.execute()` on the matches. Event code stays physically owned by its module even though dispatch is centralized.
 - **Components / interactions**: routed through the `InteractionRouterEvent`, which branches by interaction type (command/context-menu/button/select-menu/modal/autocomplete) and dispatches to the matching handler by `customId`. Handlers are bound to shared multi-inject tokens.
 - **Autocomplete** is tightly coupled to its command, so it's an optional `autocomplete()` hook on the command class (or a sibling file next to it) — not its own component category.
-- **Messages** (`SuccessMessage`, `ErrorMessage`, `AppErrorMessage`) are the reply builders — there are no `BaseEmbed`/embed classes. Keep them pure — no side effects.
+- **Messages** (`SuccessMessage`, `ErrorMessage`, `AppErrorMessage`) are the reply builders — there are no `BaseEmbed`/embed classes. Keep them pure — no side effects. `StatusMessage` shows one line for simple replies; pass a layout (title, hint) for announcements in a channel. Use `Warning` when something isn't possible right now, `Error` when it's wrong or failed, `Record` for highscores.
+
+## Panels and settings
+
+A panel is one message that is re-rendered from its state after every interaction (`/settings overview`, `/counting stats`, …).
+
+- A panel extends `BasePanel` (`src/shared/presenter/discord/services/BasePanel.ts`) in the module's `services/`, and is bound to a token as `Panel<TData>`. `BasePanel` stores the state, checks that the user opened the panel, and re-renders.
+- Component handlers inject `Panel<TData>` through the token, never the class: the panel imports its messages and those import the components, so importing the class back creates a cycle that breaks `@inject`. They change data with a use case and end with `return this.panel.update(i, stateId, changes)`.
+- Messages build components with the static `build(t, stateId, …)` of the handler. `getBuilder` uses the same method.
+- Every component handler overrides `getPermissions()`. Lists use a select menu, because custom IDs have to be unique within a message.
+
+Adding a settings page:
+1. Add the settings entity, repository and `Get…`/`Update…SettingsUseCase` to the feature's own module. Rules such as "needs a channel before it can be enabled" belong in the entity.
+2. In `src/modules/settings/presenter/discord/`: add the page to `SETTINGS_PAGES`, its permission to `SettingsAccess`, a message built with `SettingsPageMessage`, an `Open…SettingsButton` in `components/overview/`, the page's own components in `components/<page>/`, and a case in `SettingsOverviewMessage`, `SettingsSummaryService` and `SettingsPanelService`.
+
+Groups have a hierarchy, enforced by `GroupActor` in the use cases: people only change groups with less access than they have, never their own highest group, and only give access that stays below their own. Administrators (the server owner, Discord administrators and people with the `Administrator` permission from a group) are above every group, and only they can give `ADMIN_PERMISSIONS` or change groups that have them.
+
+The client never pings anyone by default. Set `allowedMentions` on messages that should.
 
 ## State between handlers
 
@@ -148,7 +183,7 @@ No test runner is wired up yet — there's no `vitest` dependency or `test` scri
 
 ## CI
 
-`.github/workflows/ci.yaml` has two jobs on PR / push to `master`: `quality` runs `biome ci .` directly (via `biomejs/setup-biome`), `validation` runs `npm install -g npm@11`, `npm ci`, `npm run prisma generate`, then `npm run type-check`. Don't merge red.
+`.github/workflows/ci.yaml` has two jobs on PR / push to `master`: `quality` runs `biome ci .` directly (via `biomejs/setup-biome`), `validation` runs `npm install -g npm@11`, `npm ci`, `npm run prisma:emit`, then `npm run type-check`. Don't merge red.
 
 ## Don'ts
 

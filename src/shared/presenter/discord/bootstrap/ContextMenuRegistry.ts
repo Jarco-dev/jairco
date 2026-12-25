@@ -2,6 +2,7 @@ import {
   type ApplicationCommandDataResolvable,
   ApplicationCommandType,
   type MessageContextMenuCommandInteraction,
+  MessageFlags,
   type UserContextMenuCommandInteraction,
 } from "discord.js";
 import { inject, injectable, multiInject, optional } from "inversify";
@@ -11,10 +12,10 @@ import type { Translator } from "@/shared/application/interfaces/Translator.ts";
 import { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
-import type { ContextMenuHandler } from "@/shared/presenter/discord/interfaces/ContextMenuHandler.ts";
+import type { ContextMenuHandler } from "@/shared/presenter/discord/interfaces/handlers/ContextMenuHandler.ts";
+import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 import { AppErrorMessage } from "@/shared/presenter/discord/messages/shared/AppErrorMessage.ts";
 import { PermissionChecker } from "@/shared/presenter/discord/services/PermissionChecker.ts";
-import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 
 @injectable()
 export class ContextMenuRegistry {
@@ -76,17 +77,14 @@ export class ContextMenuRegistry {
         i,
         handler.getPermissions(),
       );
-
       if (hasPerms.isErr()) {
-        const t = this.translator.forLocale(resolveLocale(i));
-        i.reply(new AppErrorMessage(t, hasPerms.error).build());
+        await this.replyError(i, hasPerms.error);
         return errRes(hasPerms.error);
       }
 
       if (!hasPerms.value) {
-        const t = this.translator.forLocale(resolveLocale(i));
         const error = AppError.unauthorized("User is missing permissions");
-        i.reply(new AppErrorMessage(t, error).build());
+        await this.replyError(i, error);
         return errRes(error);
       }
     }
@@ -94,7 +92,22 @@ export class ContextMenuRegistry {
     this.logger.verbose(
       `[ContextMenuRegistry] Running "${i.commandName}" ${this.getHumanizedType(handler)} context menu`,
     );
-    return handler.handle(i);
+    const result = await handler.handle(i);
+    if (result.isErr() && !i.replied && !i.deferred) {
+      await this.replyError(i, result.error);
+    }
+    return result;
+  }
+
+  private async replyError(
+    i: UserContextMenuCommandInteraction | MessageContextMenuCommandInteraction,
+    error: AppError,
+  ): Promise<void> {
+    const t = this.translator.forLocale(resolveLocale(i));
+    await i.reply({
+      ...new AppErrorMessage(t, error).build(),
+      flags: [MessageFlags.IsComponentsV2, MessageFlags.Ephemeral],
+    });
   }
 
   getDeployPayload(): ApplicationCommandDataResolvable[] {

@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
   "scripts": {
     "dev": "tsx watch src/shared/presenter/discord/index.ts",
@@ -15,23 +15,33 @@
     "format": "biome format",
     "lint": "biome lint",
     "type-check": "tsc --noEmit",
-    "prisma": "prisma --config ./src/shared/infrastructure/persistence/prisma/prismaConfig.ts"
+    "prisma:emit": "prisma contract emit --config ./src/shared/infrastructure/persistence/prisma/prismaConfig.ts",
+    "prisma:update": "prisma db update --no-advance-ref --config ./src/shared/infrastructure/persistence/prisma/prismaConfig.ts",
+    "prisma:plan": "prisma migration plan --config ./src/shared/infrastructure/persistence/prisma/prismaConfig.ts",
+    "prisma:migrate": "prisma db migrate --config ./src/shared/infrastructure/persistence/prisma/prismaConfig.ts"
   },
   "dependencies": {
     "@paralleldrive/cuid2": "^3.3.0",
-    "@prisma/adapter-pg": "^7.10.1",
-    "@prisma/client": "^7.10.1",
+    "@prisma/orm-family-sql": "^8.0.1",
+    "@prisma/orm-framework": "^8.0.1",
+    "@prisma/orm-postgres": "^8.0.1",
+    "@prisma/orm-target-postgres": "^8.0.1",
+    "@prisma/orm-toolchain": "^8.0.1",
     "discord.js": "^14.29.0",
     "dotenv": "^18.0.10",
     "inversify": "^8.3.1",
     "ioredis": "^6.2.0",
+    "node-cron": "^4.6.2",
+    "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
+    "temporal-polyfill": "^1.0.9",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
     "@types/node": "^26.6.12",
-    "prisma": "^7.10.1",
+    "@types/pg": "^8.23.1",
+    "prisma": "^8.0.1",
     "tsc-alias": "^1.9.12",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"

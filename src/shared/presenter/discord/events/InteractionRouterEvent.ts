@@ -7,7 +7,7 @@ import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 import { CommandRegistry } from "@/shared/presenter/discord/bootstrap/CommandRegistry.ts";
 import { ComponentRegistry } from "@/shared/presenter/discord/bootstrap/ComponentRegistry.ts";
 import { ContextMenuRegistry } from "@/shared/presenter/discord/bootstrap/ContextMenuRegistry.ts";
-import { EventHandler } from "@/shared/presenter/discord/interfaces/EventHandler.ts";
+import { EventHandler } from "@/shared/presenter/discord/interfaces/handlers/EventHandler.ts";
 
 @injectable()
 export class InteractionRouterEvent extends EventHandler<"interactionCreate"> {

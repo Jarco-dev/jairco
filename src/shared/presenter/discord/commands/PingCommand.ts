@@ -1,6 +1,7 @@
 import {
   type ChatInputCommandInteraction,
-  SlashCommandSubcommandBuilder,
+  SlashCommandBuilder,
+  type SlashCommandOptionsOnlyBuilder,
 } from "discord.js";
 import { inject, injectable } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
@@ -8,21 +9,21 @@ import type { Translator } from "@/shared/application/interfaces/Translator.ts";
 import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
-import { CommandHandler } from "@/shared/presenter/discord/interfaces/CommandHandler.ts";
-import type { MessageResponse } from "@/shared/presenter/discord/interfaces/MessageResponse.ts";
+import { CommandHandler } from "@/shared/presenter/discord/interfaces/handlers/CommandHandler.ts";
+import type { MessageResponse } from "@/shared/presenter/discord/interfaces/messages/MessageResponse.ts";
 import { getBuilderTranslator } from "@/shared/presenter/discord/lib/getBuilderTranslator.ts";
 import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 import { BasicContainerMessage } from "@/shared/presenter/discord/messages/shared/BasicContainerMessage.ts";
 
 @injectable()
-export class PingCommand extends CommandHandler {
-  getBuilder(): SlashCommandSubcommandBuilder {
+export class PingCommand extends CommandHandler<SlashCommandOptionsOnlyBuilder> {
+  getBuilder(): SlashCommandOptionsOnlyBuilder {
     const { t, tAll } = getBuilderTranslator(
       this.translator,
       "commands.ping.builder",
     );
 
-    return new SlashCommandSubcommandBuilder()
+    return new SlashCommandBuilder()
       .setName(t("name"))
       .setNameLocalizations(tAll("name"))
       .setDescription(t("description"))

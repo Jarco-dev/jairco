@@ -4,14 +4,15 @@ import { GroupName } from "@/modules/groups/domain/values/GroupName.ts";
 import { RoleId } from "@/modules/groups/domain/values/RoleId.ts";
 import { GuildId } from "@/modules/guilds/domain/values/GuildId.ts";
 import { UserId } from "@/modules/users/domain/values/UserId.ts";
-import type { PrismaTypes } from "@/shared/infrastructure/persistence/prisma/types/PrismaTypes.ts";
+import type { PrismaRow } from "@/shared/infrastructure/persistence/prisma/types/PrismaTypes.ts";
+
 import { AppPermissionBitField } from "@/shared/kernel/values/AppPermissionBitField.ts";
 
 export class GroupMapper {
   static toDomain(
-    group: PrismaTypes.Group & {
-      Roles: { id: PrismaTypes.Role["id"] }[];
-      Users: { id: PrismaTypes.User["id"] }[];
+    group: PrismaRow<"Group"> & {
+      Roles: { id: PrismaRow<"Role">["id"] }[];
+      Users: { id: PrismaRow<"User">["id"] }[];
     },
   ): Group {
     return Group.unsafe({

@@ -1,0 +1,9 @@
+// use prisma-8
+
+model CalendarSettings {
+  guildId    Int     @id
+  enabled    Boolean @default(false)
+  autoDelete Boolean @default(false)
+
+  Guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+}

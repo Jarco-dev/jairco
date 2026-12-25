@@ -24,8 +24,8 @@ async function bootstrap(): Promise<void> {
   });
 
   const prisma = container.get<PrismaService>(PrismaService);
-  prisma.client
-    .$connect()
+  prisma
+    .connect()
     .catch((error) =>
       logger.error("[Bootstrap] Error while connecting to database", { error }),
     );

@@ -7,7 +7,8 @@ import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 import { CommandRegistry } from "@/shared/presenter/discord/bootstrap/CommandRegistry.ts";
 import { ContextMenuRegistry } from "@/shared/presenter/discord/bootstrap/ContextMenuRegistry.ts";
-import { EventHandler } from "@/shared/presenter/discord/interfaces/EventHandler.ts";
+import { TaskScheduler } from "@/shared/presenter/discord/bootstrap/TaskScheduler.ts";
+import { EventHandler } from "@/shared/presenter/discord/interfaces/handlers/EventHandler.ts";
 
 @injectable()
 export class BotReadyEvent extends EventHandler<"clientReady"> {
@@ -20,6 +21,7 @@ export class BotReadyEvent extends EventHandler<"clientReady"> {
     @inject(CommandRegistry) private commandRegistry: CommandRegistry,
     @inject(ContextMenuRegistry)
     private contextMenuRegistry: ContextMenuRegistry,
+    @inject(TaskScheduler) private taskScheduler: TaskScheduler,
   ) {
     super();
   }
@@ -38,7 +40,12 @@ export class BotReadyEvent extends EventHandler<"clientReady"> {
         this.logger.info(
           `[ContextMenuRegistry] Updated ${contextMenuPayload.length} context menu command(s)`,
         );
-      });
+      })
+      .catch((error) =>
+        this.logger.error("[Bootstrap] Failed to update commands", { error }),
+      );
+
+    this.taskScheduler.start();
 
     return okRes(undefined);
   }

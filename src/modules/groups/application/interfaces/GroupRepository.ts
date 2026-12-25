@@ -6,6 +6,18 @@ import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 export interface GroupRepository {
   save(group: Group): Promise<ResultType<Group, AppError>>;
   findById(id: GroupId): Promise<ResultType<Group | null, AppError>>;
+  findByIdInGuild(
+    guildDiscordId: string,
+    id: GroupId,
+  ): Promise<ResultType<Group | null, AppError>>;
+  findAllByGuildDiscordId(
+    guildDiscordId: string,
+  ): Promise<ResultType<Group[], AppError>>;
+  /** Only removes the user from groups of this server. */
+  removeUserFromAll(
+    guildDiscordId: string,
+    userDiscordId: string,
+  ): Promise<ResultType<void, AppError>>;
   findAllByDiscordIdInGuildByUserAndRoles(
     guildDiscordId: string,
     userDiscordId: string,

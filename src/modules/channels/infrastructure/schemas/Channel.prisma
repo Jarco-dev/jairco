@@ -1,0 +1,14 @@
+// use prisma-8
+
+model Channel {
+  id            Int      @id @default(autoincrement())
+  discordId     String   @unique
+  guildId       Int
+  stickerFilter Boolean  @default(false)
+  createdAt     DateTime
+  updatedAt     DateTime
+
+  Guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@index([guildId, stickerFilter])
+}

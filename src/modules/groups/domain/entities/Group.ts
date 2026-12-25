@@ -64,6 +64,11 @@ export class Group {
     return this.props.roleIds;
   }
 
+  setPermissions(permissions: AppPermissionBitField, updatedAt: Date): void {
+    this.props.permissions = permissions;
+    this.props.updatedAt = updatedAt;
+  }
+
   addRoles(roleIds: RoleId[]): ResultType<undefined, AppError> {
     const rawIds = this.props.roleIds.map((roleId) => roleId.value);
     const existing = roleIds.filter((roleId) => rawIds.includes(roleId.value));

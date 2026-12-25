@@ -10,6 +10,7 @@
 
     /* Bundler mode */
     "moduleResolution": "nodenext",
+    "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
     "rewriteRelativeImportExtensions": true,
     "emitDecoratorMetadata": true,
@@ -22,8 +23,12 @@
 
     // Code paths
     "paths": {
-      "@/*.ts": ["./src/*.ts"]
+      "@/*.ts": ["./src/*.ts"],
+      "@/shared/infrastructure/persistence/prisma/generated/*.json": [
+        "./src/shared/infrastructure/persistence/prisma/generated/*.json"
+      ]
     }
   },
-  "include": ["src/**/*"]
+  "include": ["src/**/*"],
+  "exclude": ["src/shared/infrastructure/persistence/prisma/migrations"]
 }

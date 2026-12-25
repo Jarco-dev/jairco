@@ -1,9 +1,30 @@
+// use prisma-8
+
 model Guild {
   id        Int      @id @default(autoincrement())
   discordId String   @unique
   createdAt DateTime
   updatedAt DateTime
 
-  Roles  Role[]
-  Groups Group[]
+  Roles    Role[]
+  Groups   Group[]
+  Channels Channel[]
+
+  CountingSettings  CountingSettings?
+  WordSnakeSettings WordSnakeSettings?
+  CringeSettings    CringeSettings?
+  WelcomeSettings   WelcomeSettings?
+  CalendarSettings  CalendarSettings?
+  RemindersSettings RemindersSettings?
+  StickerFilterSettings StickerFilterSettings?
+
+  CountingGame       CountingGame?
+  CountingStats      CountingStats[]
+  CountingBlacklist  CountingBlacklistEntry[]
+  WordSnakeGame      WordSnakeGame?
+  WordSnakeUsedWords WordSnakeUsedWord[]
+  WordSnakeStats     WordSnakeStats[]
+  Cringes            Cringe[]
+  CalendarEvents     CalendarEvent[]
+  Reminders          Reminder[]
 }

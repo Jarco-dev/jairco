@@ -1,10 +1,19 @@
 import type {
   SlashCommandBuilder,
+  SlashCommandOptionsOnlyBuilder,
   SlashCommandSubcommandGroupBuilder,
 } from "discord.js";
-import type { CommandHandler } from "@/shared/presenter/discord/interfaces/CommandHandler.ts";
+import type { CommandHandler } from "@/shared/presenter/discord/interfaces/handlers/CommandHandler.ts";
 
 export type SubCommand = new (...args: never[]) => CommandHandler;
+
+export type RootCommand = new (
+  ...args: never[]
+) => CommandHandler<SlashCommandOptionsOnlyBuilder>;
+
+export interface CommandWithoutSubCommands {
+  command: RootCommand;
+}
 
 export interface CommandWithSubCommands {
   builder: SlashCommandBuilder;
@@ -23,6 +32,9 @@ export type CommandWithGroupsAndSubCommands = CommandWithSubCommands &
   CommandWithGroups;
 
 export type CommandTreeNode =
-  CommandWithSubCommands | CommandWithGroups | CommandWithGroupsAndSubCommands;
+  | CommandWithoutSubCommands
+  | CommandWithSubCommands
+  | CommandWithGroups
+  | CommandWithGroupsAndSubCommands;
 
 export type CommandsConfig = CommandTreeNode[];

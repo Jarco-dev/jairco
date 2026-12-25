@@ -1,7 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import type { PrismaTypes } from "@/shared/infrastructure/persistence/prisma/types/PrismaTypes.ts";
-
-export type PrismaTransactionClient = PrismaTypes.Prisma.TransactionClient;
+import type { PrismaTransactionClient } from "@/shared/infrastructure/persistence/prisma/types/PrismaTypes.ts";
 
 export class PrismaTransactionContext {
   private readonly storage = new AsyncLocalStorage<PrismaTransactionClient>();

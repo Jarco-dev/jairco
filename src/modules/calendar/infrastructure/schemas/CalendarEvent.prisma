@@ -1,0 +1,15 @@
+// use prisma-8
+
+model CalendarEvent {
+  id          Int       @id @default(autoincrement())
+  guildId     Int
+  date        String
+  description String
+  organisers  String
+  endDate     Date?
+  createdAt   DateTime
+
+  Guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@index([guildId, endDate])
+}

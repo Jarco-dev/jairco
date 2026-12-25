@@ -15,11 +15,11 @@ import type {
   AnyComponentHandler,
   ComponentInteraction,
   ComponentKind,
-} from "@/shared/presenter/discord/interfaces/ComponentHandler.ts";
-import { AppErrorMessage } from "@/shared/presenter/discord/messages/shared/AppErrorMessage.ts";
+} from "@/shared/presenter/discord/interfaces/handlers/ComponentHandler.ts";
 import { CustomId } from "@/shared/presenter/discord/lib/CustomId.ts";
-import { PermissionChecker } from "@/shared/presenter/discord/services/PermissionChecker.ts";
 import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
+import { AppErrorMessage } from "@/shared/presenter/discord/messages/shared/AppErrorMessage.ts";
+import { PermissionChecker } from "@/shared/presenter/discord/services/PermissionChecker.ts";
 
 @injectable()
 export class ComponentRegistry {
@@ -84,17 +84,14 @@ export class ComponentRegistry {
         i,
         handler.getPermissions(),
       );
-
       if (hasPerms.isErr()) {
-        const t = this.translator.forLocale(resolveLocale(i));
-        i.reply(new AppErrorMessage(t, hasPerms.error).build());
+        await this.replyError(i, hasPerms.error);
         return errRes(hasPerms.error);
       }
 
       if (!hasPerms.value) {
-        const t = this.translator.forLocale(resolveLocale(i));
         const error = AppError.unauthorized("User is missing permissions");
-        i.reply(new AppErrorMessage(t, error).build());
+        await this.replyError(i, error);
         return errRes(error);
       }
     }
