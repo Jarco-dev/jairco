@@ -63,6 +63,8 @@ export class InviteCommand extends CommandHandler<SlashCommandOptionsOnlyBuilder
         PermissionFlagsBits.UseEmbeddedActivities,
         PermissionFlagsBits.UseSoundboard,
         PermissionFlagsBits.UseExternalSounds,
+        PermissionFlagsBits.CreatePublicThreads,
+        PermissionFlagsBits.CreatePrivateThreads,
       ],
     });
     await i.reply(new InviteMessage(t, url).build());
