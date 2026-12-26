@@ -23,7 +23,7 @@ export async function trackRun<TLabels extends MetricLabels, TValue>(
   run: () => MaybePromise<ResultType<TValue, AppError>>,
 ): Promise<ResultType<TValue, AppError>> {
   const stopTimer = metrics.startTimer(definitions.duration);
-  let outcome: Outcome = "Exception";
+  let outcome: Outcome = "Failed";
   try {
     const result = await run();
     outcome = getOutcome(result);

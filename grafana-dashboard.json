@@ -36,9 +36,9 @@
   "graphTooltip": 1,
   "schemaVersion": 39,
   "version": 1,
-  "refresh": "1m",
+  "refresh": "5s",
   "time": {
-    "from": "now-7d",
+    "from": "now-1h",
     "to": "now"
   },
   "links": [],
@@ -1085,7 +1085,7 @@
       "id": 13,
       "type": "piechart",
       "title": "Commands executed",
-      "description": "In the selected period.",
+      "description": "Total over the period chosen at \"Totals over\".",
       "transparent": true,
       "gridPos": {
         "h": 10,
@@ -1105,7 +1105,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "topk(8, round(sum by (name) (increase(jairco_interactions_total{job=~\"$job\", instance=~\"$instance\", type=~\"command|contextMenu\"}[$__range]))) > 0)",
+          "expr": "topk(8, round(sum by (name) (increase(jairco_interactions_total{job=~\"$job\", instance=~\"$instance\", type=~\"command|contextMenu\"}[$window]))) > 0)",
           "legendFormat": "{{name}}",
           "range": false,
           "instant": true
@@ -1196,7 +1196,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -1268,7 +1268,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 15,
@@ -1299,7 +1300,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 100,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -1371,7 +1372,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 16,
@@ -1402,7 +1404,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "s",
@@ -1474,13 +1476,14 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 17,
       "type": "timeseries",
       "title": "Failed interactions",
-      "description": "InternalError and Exception are problems in the bot, the others are caused by how it's used. Total over the chosen period, the last day by default.",
+      "description": "Rejected is caused by how the bot is used, such as missing permissions. Failed is a problem in the bot. Total over the chosen period, the last day by default.",
       "transparent": true,
       "gridPos": {
         "h": 8,
@@ -1500,12 +1503,12 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "round(sum by (outcome) (increase(jairco_interactions_total{job=~\"$job\", instance=~\"$instance\", outcome!=\"Success\"}[$window])))",
+          "expr": "round(sum by (outcome) (increase(jairco_events_total{event=\"interactionCreate\", job=~\"$job\", instance=~\"$instance\", outcome!=\"Success\"}[$window])))",
           "legendFormat": "{{outcome}}",
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -1578,7 +1581,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 1019,
@@ -1622,7 +1626,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -1694,7 +1698,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 19,
@@ -1725,7 +1730,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "s",
@@ -1792,7 +1797,8 @@
           "mode": "single",
           "sort": "none"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 20,
@@ -1823,7 +1829,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -1894,7 +1900,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 21,
@@ -1958,7 +1965,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -2047,7 +2054,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 1024,
@@ -2102,7 +2110,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "s",
@@ -2174,7 +2182,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 23,
@@ -2216,7 +2225,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "s",
@@ -2288,7 +2297,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 24,
@@ -2319,7 +2329,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -2391,7 +2401,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 25,
@@ -2422,7 +2433,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -2494,7 +2505,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 1029,
@@ -2670,7 +2682,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "decbytes",
@@ -2743,7 +2755,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 28,
@@ -2877,7 +2890,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "s",
@@ -2944,7 +2957,8 @@
           "mode": "single",
           "sort": "none"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 30,
@@ -2986,7 +3000,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "s",
@@ -3058,7 +3072,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 31,
@@ -3100,7 +3115,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "s",
@@ -3172,7 +3187,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 32,
@@ -3220,7 +3236,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "round(sum (increase(jairco_events_total{job=~\"$job\", instance=~\"$instance\", outcome=~\"InternalError|Exception\"}[$window])))",
+          "expr": "round(sum (increase(jairco_events_total{job=~\"$job\", instance=~\"$instance\", outcome=\"Failed\"}[$window])))",
           "legendFormat": "Failed events",
           "range": true
         },
@@ -3258,7 +3274,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -3331,7 +3347,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 33,
@@ -3362,7 +3379,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -3435,7 +3452,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 1038,
@@ -3540,7 +3558,7 @@
       "id": 35,
       "type": "stat",
       "title": "Mistakes",
-      "description": "Times the count started over. In the selected period.",
+      "description": "Times the count started over. Total over the period chosen at \"Totals over\".",
       "transparent": true,
       "gridPos": {
         "h": 4,
@@ -3560,7 +3578,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "round(sum (increase(jairco_counting_submissions_total{job=~\"$job\", instance=~\"$instance\", outcome=\"incorrect\"}[$__range])))",
+          "expr": "round(sum (increase(jairco_counting_submissions_total{job=~\"$job\", instance=~\"$instance\", outcome=\"incorrect\"}[$window])))",
           "legendFormat": "",
           "range": false,
           "instant": true
@@ -3680,7 +3698,7 @@
       "id": 37,
       "type": "stat",
       "title": "Highest count",
-      "description": "In the selected period.",
+      "description": "In the last 7 days.",
       "transparent": true,
       "gridPos": {
         "h": 4,
@@ -3700,7 +3718,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "max(max_over_time(jairco_counting_current_count{job=~\"$job\", instance=~\"$instance\"}[$__range]))",
+          "expr": "max(max_over_time(jairco_counting_current_count{job=~\"$job\", instance=~\"$instance\"}[7d]))",
           "legendFormat": "",
           "range": false,
           "instant": true
@@ -3750,7 +3768,7 @@
       "id": 38,
       "type": "stat",
       "title": "Rejected",
-      "description": "Messages that were deleted without ending the streak. In the selected period.",
+      "description": "Messages that were deleted without ending the streak. Total over the period chosen at \"Totals over\".",
       "transparent": true,
       "gridPos": {
         "h": 4,
@@ -3770,7 +3788,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "round(sum (increase(jairco_counting_submissions_total{job=~\"$job\", instance=~\"$instance\", outcome=\"rejected\"}[$__range])))",
+          "expr": "round(sum (increase(jairco_counting_submissions_total{job=~\"$job\", instance=~\"$instance\", outcome=\"rejected\"}[$window])))",
           "legendFormat": "",
           "range": false,
           "instant": true
@@ -3820,7 +3838,7 @@
       "id": 39,
       "type": "stat",
       "title": "Blacklisted",
-      "description": "Users added to the blacklist, by hand or for changing their count. In the selected period.",
+      "description": "Users added to the blacklist, by hand or for changing their count. Total over the period chosen at \"Totals over\".",
       "transparent": true,
       "gridPos": {
         "h": 4,
@@ -3840,7 +3858,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "round(sum (increase(jairco_counting_blacklist_additions_total{job=~\"$job\", instance=~\"$instance\"}[$__range])))",
+          "expr": "round(sum (increase(jairco_counting_blacklist_additions_total{job=~\"$job\", instance=~\"$instance\"}[$window])))",
           "legendFormat": "",
           "range": false,
           "instant": true
@@ -3915,7 +3933,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -3983,7 +4001,8 @@
           "mode": "single",
           "sort": "none"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 41,
@@ -4014,7 +4033,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -4102,7 +4121,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 1047,
@@ -4207,7 +4227,7 @@
       "id": 43,
       "type": "stat",
       "title": "Mistakes",
-      "description": "Times the snake ended. In the selected period.",
+      "description": "Times the snake ended. Total over the period chosen at \"Totals over\".",
       "transparent": true,
       "gridPos": {
         "h": 4,
@@ -4227,7 +4247,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "round(sum (increase(jairco_word_snake_submissions_total{job=~\"$job\", instance=~\"$instance\", outcome=\"incorrect\"}[$__range])))",
+          "expr": "round(sum (increase(jairco_word_snake_submissions_total{job=~\"$job\", instance=~\"$instance\", outcome=\"incorrect\"}[$window])))",
           "legendFormat": "",
           "range": false,
           "instant": true
@@ -4347,7 +4367,7 @@
       "id": 45,
       "type": "stat",
       "title": "Longest streak",
-      "description": "In the selected period.",
+      "description": "In the last 7 days.",
       "transparent": true,
       "gridPos": {
         "h": 4,
@@ -4367,7 +4387,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "max(max_over_time(jairco_word_snake_current_streak{job=~\"$job\", instance=~\"$instance\"}[$__range]))",
+          "expr": "max(max_over_time(jairco_word_snake_current_streak{job=~\"$job\", instance=~\"$instance\"}[7d]))",
           "legendFormat": "",
           "range": false,
           "instant": true
@@ -4442,7 +4462,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -4510,7 +4530,8 @@
           "mode": "single",
           "sort": "none"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 47,
@@ -4541,7 +4562,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -4613,7 +4634,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 1054,
@@ -4788,7 +4810,7 @@
       "id": 50,
       "type": "stat",
       "title": "Created",
-      "description": "In the selected period.",
+      "description": "Total over the period chosen at \"Totals over\".",
       "transparent": true,
       "gridPos": {
         "h": 4,
@@ -4808,7 +4830,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "round(sum (increase(jairco_voice_channels_created_total{job=~\"$job\", instance=~\"$instance\", outcome=\"created\"}[$__range])))",
+          "expr": "round(sum (increase(jairco_voice_channels_created_total{job=~\"$job\", instance=~\"$instance\", outcome=\"created\"}[$window])))",
           "legendFormat": "",
           "range": false,
           "instant": true
@@ -4858,7 +4880,7 @@
       "id": 51,
       "type": "stat",
       "title": "Join requests",
-      "description": "In the selected period.",
+      "description": "Total over the period chosen at \"Totals over\".",
       "transparent": true,
       "gridPos": {
         "h": 4,
@@ -4878,7 +4900,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "round(sum (increase(jairco_voice_join_requests_total{job=~\"$job\", instance=~\"$instance\"}[$__range])))",
+          "expr": "round(sum (increase(jairco_voice_join_requests_total{job=~\"$job\", instance=~\"$instance\"}[$window])))",
           "legendFormat": "",
           "range": false,
           "instant": true
@@ -4975,7 +4997,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -5063,7 +5085,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 53,
@@ -5127,7 +5150,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -5199,7 +5222,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 1061,
@@ -5304,7 +5328,7 @@
       "id": 55,
       "type": "stat",
       "title": "Cringe added",
-      "description": "In the selected period.",
+      "description": "Total over the period chosen at \"Totals over\".",
       "transparent": true,
       "gridPos": {
         "h": 4,
@@ -5324,7 +5348,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "round(sum (increase(jairco_cringe_attempts_total{job=~\"$job\", instance=~\"$instance\", outcome=\"added\"}[$__range])))",
+          "expr": "round(sum (increase(jairco_cringe_attempts_total{job=~\"$job\", instance=~\"$instance\", outcome=\"added\"}[$window])))",
           "legendFormat": "",
           "range": false,
           "instant": true
@@ -5399,7 +5423,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -5471,7 +5495,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 57,
@@ -5658,7 +5683,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -5746,7 +5771,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 60,
@@ -5838,7 +5864,7 @@
       "id": 61,
       "type": "stat",
       "title": "Welcomed",
-      "description": "In the selected period.",
+      "description": "Total over the period chosen at \"Totals over\".",
       "transparent": true,
       "gridPos": {
         "h": 4,
@@ -5858,7 +5884,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "round(sum (increase(jairco_welcome_messages_total{job=~\"$job\", instance=~\"$instance\", outcome=\"sent\"}[$__range])))",
+          "expr": "round(sum (increase(jairco_welcome_messages_total{job=~\"$job\", instance=~\"$instance\", outcome=\"sent\"}[$window])))",
           "legendFormat": "",
           "range": false,
           "instant": true
@@ -5933,7 +5959,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -6021,7 +6047,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 63,
@@ -6113,7 +6140,7 @@
       "id": 64,
       "type": "stat",
       "title": "Events added",
-      "description": "In the selected period.",
+      "description": "Total over the period chosen at \"Totals over\".",
       "transparent": true,
       "gridPos": {
         "h": 4,
@@ -6133,7 +6160,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "round(sum (increase(jairco_calendar_events_created_total{job=~\"$job\", instance=~\"$instance\"}[$__range])))",
+          "expr": "round(sum (increase(jairco_calendar_events_created_total{job=~\"$job\", instance=~\"$instance\"}[$window])))",
           "legendFormat": "",
           "range": false,
           "instant": true
@@ -6219,7 +6246,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -6291,7 +6318,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "5s"
     },
     {
       "id": 66,
@@ -6383,7 +6411,7 @@
       "id": 67,
       "type": "stat",
       "title": "Stickers removed",
-      "description": "In the selected period.",
+      "description": "Total over the period chosen at \"Totals over\".",
       "transparent": true,
       "gridPos": {
         "h": 4,
@@ -6403,7 +6431,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "round(sum (increase(jairco_sticker_filter_deletions_total{job=~\"$job\", instance=~\"$instance\"}[$__range])))",
+          "expr": "round(sum (increase(jairco_sticker_filter_deletions_total{job=~\"$job\", instance=~\"$instance\"}[$window])))",
           "legendFormat": "",
           "range": false,
           "instant": true
@@ -6478,7 +6506,7 @@
           "range": true
         }
       ],
-      "maxDataPoints": 300,
+      "maxDataPoints": 360,
       "fieldConfig": {
         "defaults": {
           "unit": "none",
@@ -6546,7 +6574,8 @@
           "mode": "single",
           "sort": "none"
         }
-      }
+      },
+      "interval": "5s"
     }
   ]
 }

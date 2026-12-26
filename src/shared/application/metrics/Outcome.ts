@@ -4,15 +4,14 @@ import {
 } from "@/shared/kernel/errors/AppError.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 
-/** "Exception" means that something was thrown instead of returned. */
-export type Outcome = `${AppErrorCodes}` | "Success" | "Exception";
+/** "Rejected" is caused by how the bot is used, "Failed" is a problem in the bot. */
+export type Outcome = "Success" | "Rejected" | "Failed";
 
-export const OUTCOMES: readonly Outcome[] = [
-  "Success",
-  ...Object.values(AppErrorCodes),
-  "Exception",
-];
+export const OUTCOMES: readonly Outcome[] = ["Success", "Rejected", "Failed"];
 
 export function getOutcome(result: ResultType<unknown, AppError>): Outcome {
-  return result.isErr() ? (result.error.code as AppErrorCodes) : "Success";
+  if (result.isOk()) return "Success";
+  return result.error.code === AppErrorCodes.InternalError
+    ? "Failed"
+    : "Rejected";
 }
