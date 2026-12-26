@@ -1,6 +1,7 @@
 import { ContainerModule } from "inversify";
 import type { CringeRepository } from "@/modules/cringe/application/interfaces/CringeRepository.ts";
 import type { CringeSettingsRepository } from "@/modules/cringe/application/interfaces/CringeSettingsRepository.ts";
+import { CringeAttempts } from "@/modules/cringe/application/metrics/CringeMetrics.ts";
 import { AddCringeUseCase } from "@/modules/cringe/application/usecases/AddCringeUseCase.ts";
 import { DeleteCringeUseCase } from "@/modules/cringe/application/usecases/DeleteCringeUseCase.ts";
 import { GetCringeLeaderboardUseCase } from "@/modules/cringe/application/usecases/GetCringeLeaderboardUseCase.ts";
@@ -34,8 +35,12 @@ import { CringeYearPeriodButton } from "@/modules/cringe/presenter/discord/compo
 import { CringeAdder } from "@/modules/cringe/presenter/discord/services/CringeAdder.ts";
 import { CringePanelService } from "@/modules/cringe/presenter/discord/services/CringePanelService.ts";
 import type { CringePanelData } from "@/modules/cringe/presenter/discord/states/CringePanelState.ts";
+import type { GaugeSource } from "@/shared/application/interfaces/GaugeSource.ts";
+import { EnabledGuildsGauge } from "@/shared/application/metrics/EnabledGuildsGauge.ts";
+import { recordResult } from "@/shared/application/metrics/recordResult.ts";
 import { DiscordDiTypes } from "@/shared/presenter/discord/DiscordDiTypes.ts";
 import type { Panel } from "@/shared/presenter/discord/interfaces/Panel.ts";
+import { SharedDiTypes } from "@/shared/SharedDiTypes.ts";
 
 export const CringeModule = new ContainerModule(({ bind }) => {
   // Repositories
@@ -52,6 +57,20 @@ export const CringeModule = new ContainerModule(({ bind }) => {
     CringePanelService,
   );
 
+  // Metrics
+  bind(SharedDiTypes.Metric).toConstantValue(CringeAttempts);
+  bind<GaugeSource<{ feature: string }>>(
+    SharedDiTypes.GaugeSource,
+  ).toDynamicValue(
+    (context) =>
+      new EnabledGuildsGauge(
+        "cringe",
+        context.get<CringeSettingsRepository>(
+          CringeDiTypes.CringeSettingsRepository,
+        ),
+      ),
+  );
+
   // Use cases
   bind(GetCringeSettingsUseCase).toSelf();
   bind(UpdateCringeSettingsUseCase).toSelf();
@@ -61,7 +80,13 @@ export const CringeModule = new ContainerModule(({ bind }) => {
   bind(ResetUserCringesUseCase).toSelf();
   bind(GetCringeStatisticsUseCase).toSelf();
   bind(GetCringeLeaderboardUseCase).toSelf();
-  bind(AddCringeUseCase).toSelf();
+  bind(AddCringeUseCase)
+    .toSelf()
+    .onActivation(
+      recordResult((result, metrics) =>
+        metrics.increment(CringeAttempts, { outcome: result.type }),
+      ),
+    );
 
   // Commands
   bind(DiscordDiTypes.Command).to(AddCringeCommand);

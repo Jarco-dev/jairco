@@ -78,6 +78,18 @@ export class PrismaWordSnakeGameRepository implements WordSnakeGameRepository {
     }
   }
 
+  async findLongestCurrentLength(): Promise<ResultType<number, AppError>> {
+    try {
+      const { highest } = await this.repo.aggregate((aggregate) => ({
+        highest: aggregate.max("length"),
+      }));
+      return okRes(highest ?? 0);
+    } catch (error) {
+      this.logger.error("Failed to get longest current snake", { error });
+      return errRes(AppError.internal("Failed to get longest current snake"));
+    }
+  }
+
   async isWordUsed(
     guildId: GuildId,
     word: SnakeWord,

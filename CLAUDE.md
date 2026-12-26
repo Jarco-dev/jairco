@@ -9,6 +9,7 @@ Active branch: `v2-refactor` — full overhaul: new modular architecture. PR bas
 - Node `^22.18.0 || ^24.11.0 || >=26.0.0` (the `engines` field, required by Prisma 8), TypeScript `^7.0.2` (strict by default — see note below)
 - Backend: Inversify 8 (DI), Prisma 8 + Postgres (`@prisma/orm-postgres`), Redis (`ioredis`, short-lived state), Zod 4; `reflect-metadata` + `dotenv` at the entrypoint
 - Discord: discord.js ^14
+- Metrics: `prom-client`, served by the bot's own HTTP server
 - Tooling: Biome 2.5 (lint + format), CUID2 for IDs
 
 ## Commands
@@ -46,12 +47,14 @@ src/
 │   ├── application/
 │   │   ├── interfaces/     # repository + service INTERFACES (e.g. GroupRepository)
 │   │   ├── usecases/       # use cases
+│   │   ├── metrics/        # metric definitions and gauges (see "Metrics")
 │   │   └── dtos/           # DTOs
 │   ├── infrastructure/
 │   │   ├── repositories/   # Prisma repos implementing application interfaces (Prisma<X>Repository)
 │   │   ├── mappers/        # domain <-> persistence mappers
 │   │   ├── services/       # other implementations of application interfaces (e.g. WoordenlijstWordChecker)
 │   │   └── schemas/        # this module's *.prisma model files (split schema)
+│   ├── presenter/http/     # endpoints/, only if the feature has any (see "HTTP endpoints")
 │   └── presenter/discord/  # see "Presenter conventions"
 │       ├── commands/       # slash command definitions + handlers
 │       ├── events/         # feature's own event classes, physically local
@@ -61,11 +64,12 @@ src/
 │       ├── tasks/          # scheduled tasks, extending TaskHandler
 │       └── messages/       # feature reply builders
 └── shared/                 # cross-cutting building blocks
-    ├── SharedDiTypes.ts    # shared tokens (Logger, DateProvider, IdGenerator, CronSchedule, DatabaseTransactionManager)
+    ├── SharedDiTypes.ts    # shared tokens (Logger, DateProvider, IdGenerator, CronSchedule, DatabaseTransactionManager, HttpEndpoint, Metrics, …)
     ├── SharedModule.ts     # binds shared services (ConsoleLogger, NodeDateProvider, Cuid2IdGenerator, Prisma…)
-    ├── application/        # interfaces: Logger, DateProvider, IdGenerator, DatabaseTransactionManager, …
-    ├── infrastructure/     # persistence/ (Prisma service, transaction manager), logging/, date/, ids/, cron/
+    ├── application/        # interfaces: Logger, DateProvider, IdGenerator, DatabaseTransactionManager, …; metrics/: shared definitions
+    ├── infrastructure/     # persistence/ (Prisma service, transaction manager), logging/, date/, ids/, cron/, http/, metrics/
     ├── kernel/             # types/ (ResultType, MaybePromise, UseCase), lib/ (okRes/errRes, paginate, KeyedQueue), errors/, values/
+    ├── presenter/http/     # endpoints/ (MetricsEndpoint)
     └── presenter/discord/
         ├── DiscordDiTypes.ts   # Client, Command, Component, ContextMenu, Event, Task tokens
         ├── DiscordModule.ts    # binds the client, registries, events, commands
@@ -73,6 +77,7 @@ src/
         │   ├── createDiscordClient.ts  # builds the client
         │   ├── CommandRegistry.ts       # collects all commands, registers w/ Discord API
         │   ├── EventDispatcher.ts        # single per-event listener, fans out to module event classes
+        │   ├── RestMetrics.ts            # counts requests to the Discord API
         │   ├── TaskScheduler.ts          # runs all scheduled tasks (node-cron, Europe/Amsterdam)
         │   └── commandsConfig.ts         # command registration config
         ├── interfaces/         # handlers/ (CommandHandler, EventHandler, …), messages/ (BaseMessage, ReplyResponse, …), Panel, CommandsConfig
@@ -82,6 +87,7 @@ src/
         ├── events/             # framework-level events (ClientReadyEvent, InteractionRouterEvent)
         ├── components/         # generic reusable interaction handlers
         ├── states/             # defineState definitions that belong to no feature
+        ├── metrics/            # definitions and gauges about Discord and its handlers
         ├── tasks/              # scheduled tasks that belong to no feature (UpdateStatusTask)
         └── messages/           # generic reply builders (SuccessMessage, ErrorMessage, AppErrorMessage)
 ```
@@ -112,7 +118,8 @@ When adding a feature:
 3. Create `src/modules/<feature>/<Feature>Module.ts` as a `new ContainerModule(({ bind }) => { … })`.
 4. Load it in `container.load(...)` in `src/di/container.ts`, and add its tokens to the aggregator in `src/di/DiTypes.ts`.
 5. If persisted: add model `*.prisma` files under `src/modules/<feature>/infrastructure/schemas/` (first line `// use prisma-8`) and run `npm run prisma:emit`. Many-to-many needs an explicit join model, like `GroupRole`.
-6. Add bot presenter: create `src/modules/<feature>/presenter/discord/{commands,events,components,states,messages,services,tasks}/` (only the ones it needs). Bind commands/events/components to the shared multi-inject tokens (see below) — `CommandRegistry` / `EventDispatcher` in `src/shared/presenter/discord/bootstrap/` pick them up automatically via DI.
+6. Add metrics for what matters about the feature (see "Metrics").
+7. Add bot presenter: create `src/modules/<feature>/presenter/discord/{commands,events,components,states,messages,services,tasks}/` (only the ones it needs). Bind commands/events/components to the shared multi-inject tokens (see below) — `CommandRegistry` / `EventDispatcher` in `src/shared/presenter/discord/bootstrap/` pick them up automatically via DI.
 
 ## Presenter conventions
 
@@ -170,6 +177,21 @@ The client never pings anyone by default. Set `allowedMentions` on messages that
 - `get` / `update` / `consume` return an `Expired` error once the state is gone. Use `consume` for one-shot actions such as confirmations.
 - State never checks access. Store an `ownerId` in the data and compare it with `i.user.id` in the handlers that need it, before `consume`.
 - Component handlers can just return the error: `ComponentRegistry` replies with it if the handler hasn't replied yet.
+
+## HTTP endpoints
+
+`HttpServer` (`src/shared/infrastructure/http/`) listens on `HTTP_PORT` (9000) and knows nothing about the endpoints. To add one, implement `HttpEndpoint` in `presenter/http/endpoints/` and bind it to `SharedDiTypes.HttpEndpoint`. Return an `AppError` for a fitting error status. Paths match exactly, and there is no authentication: add that before serving anything private.
+
+## Metrics
+
+- Define a metric with `defineCounter` / `defineHistogram` / `defineGauge` (`src/shared/application/interfaces/Metrics.ts`) in the feature's `application/metrics/<Feature>Metrics.ts`. Names start with `jairco_`, counters end with `_total` and durations are in seconds.
+- Bind counters and histograms to `SharedDiTypes.Metric`. Only `src/shared/infrastructure/metrics/` may import `prom-client`.
+- Count what a use case returns in the module, with `bind(…).toSelf().onActivation(recordResult(…))`, so the use case knows nothing about metrics. Only inject `Metrics` for what no use case returns, such as whether a message was sent.
+- Gauges are read on every scrape: implement `GaugeSource` and bind it to `SharedDiTypes.GaugeSource`. Keep it cheap, it's left out when it takes longer than 3 seconds.
+- Never use IDs or user input in labels, every value is stored separately. List all values of a label, and only use `"any"` when they come from code, such as names of handlers.
+- Interactions, events and tasks are measured for every handler already (`trackRun`), so only add metrics for what those can't show, such as the outcome of a game.
+- A feature with an `enabled` setting binds an `EnabledGuildsGauge` with its settings repository.
+- Add a panel to `grafana-dashboard.json` for every new metric.
 
 ## Code conventions
 

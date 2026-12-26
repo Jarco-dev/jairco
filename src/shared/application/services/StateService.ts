@@ -2,11 +2,13 @@ import { inject, injectable } from "inversify";
 import type { IdGenerator } from "@/shared/application/interfaces/IdGenerator.ts";
 import type { KeyValueStore } from "@/shared/application/interfaces/KeyValueStore.ts";
 import type { Logger } from "@/shared/application/interfaces/Logger.ts";
+import type { Metrics } from "@/shared/application/interfaces/Metrics.ts";
 import type {
   State,
   StateDefinition,
 } from "@/shared/application/interfaces/State.ts";
-import { AppError } from "@/shared/kernel/errors/AppError.ts";
+import { StateLookups } from "@/shared/application/metrics/StateMetrics.ts";
+import { AppError, AppErrorCodes } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
@@ -18,6 +20,7 @@ export class StateService {
     @inject(SharedDiTypes.KeyValueStore) private store: KeyValueStore,
     @inject(SharedDiTypes.IdGenerator) private ids: IdGenerator,
     @inject(SharedDiTypes.Logger) private logger: Logger,
+    @inject(SharedDiTypes.Metrics) private metrics: Metrics,
   ) {}
 
   async set<TData>(
@@ -36,6 +39,20 @@ export class StateService {
   }
 
   async get<TData>(
+    definition: StateDefinition<TData>,
+    id: string | undefined,
+  ): Promise<ResultType<State<TData>, AppError>> {
+    const state = await this.read(definition, id);
+    const isMiss = state.isErr() && state.error.code === AppErrorCodes.Expired;
+    if (state.isOk() || isMiss)
+      this.metrics.increment(StateLookups, {
+        state: definition.name,
+        result: isMiss ? "miss" : "hit",
+      });
+    return state;
+  }
+
+  private async read<TData>(
     definition: StateDefinition<TData>,
     id: string | undefined,
   ): Promise<ResultType<State<TData>, AppError>> {

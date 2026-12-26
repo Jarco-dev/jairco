@@ -9,4 +9,6 @@ export interface RemindersSettingsRepository {
   findByGuildDiscordId(
     guildDiscordId: string,
   ): Promise<ResultType<RemindersSettings | null, AppError>>;
+  /** The number of servers that have it enabled. */
+  countEnabled(): Promise<ResultType<number, AppError>>;
 }

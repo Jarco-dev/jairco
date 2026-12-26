@@ -8,6 +8,7 @@ import {
 import { inject, injectable, multiInject, optional } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
 import type { Logger } from "@/shared/application/interfaces/Logger.ts";
+import type { Metrics } from "@/shared/application/interfaces/Metrics.ts";
 import type { Translator } from "@/shared/application/interfaces/Translator.ts";
 import { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
@@ -15,6 +16,7 @@ import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 import type { ContextMenuHandler } from "@/shared/presenter/discord/interfaces/handlers/ContextMenuHandler.ts";
 import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 import { AppErrorMessage } from "@/shared/presenter/discord/messages/shared/AppErrorMessage.ts";
+import { InteractionMetrics } from "@/shared/presenter/discord/metrics/HandlerMetrics.ts";
 import { PermissionChecker } from "@/shared/presenter/discord/services/PermissionChecker.ts";
 
 @injectable()
@@ -23,6 +25,7 @@ export class ContextMenuRegistry {
 
   constructor(
     @inject(DiTypes.shared.Logger) private logger: Logger,
+    @inject(DiTypes.shared.Metrics) private metrics: Metrics,
     @inject(DiTypes.shared.Translator) private translator: Translator,
     @inject(PermissionChecker) private permissions: PermissionChecker,
     @multiInject(DiTypes.discord.ContextMenu)
@@ -43,6 +46,10 @@ export class ContextMenuRegistry {
       }
 
       this.byKey.set(key, handler);
+      this.metrics.prepare(InteractionMetrics.total, {
+        type: "contextMenu",
+        name,
+      });
       this.logger.verbose(
         `[ContextMenuRegistry] Registered ${this.getHumanizedType(handler)} context menu: ${name}`,
       );
@@ -57,6 +64,10 @@ export class ContextMenuRegistry {
     this.logger.info(
       `[ContextMenuRegistry] Registered ${userMenuCount} user and ${messageMenuCount} message context menu(s)`,
     );
+  }
+
+  has(type: ApplicationCommandType, name: string): boolean {
+    return this.byKey.has(this.key(type, name));
   }
 
   async dispatchInteractionEvent(

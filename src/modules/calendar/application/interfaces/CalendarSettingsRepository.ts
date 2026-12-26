@@ -9,4 +9,6 @@ export interface CalendarSettingsRepository {
   findByGuildDiscordId(
     guildDiscordId: string,
   ): Promise<ResultType<CalendarSettings | null, AppError>>;
+  /** The number of servers that have it enabled. */
+  countEnabled(): Promise<ResultType<number, AppError>>;
 }

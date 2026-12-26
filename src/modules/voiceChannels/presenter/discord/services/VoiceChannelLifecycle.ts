@@ -9,6 +9,7 @@ import {
 } from "discord.js";
 import { inject, injectable } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
+import { VoiceChannelsCreated } from "@/modules/voiceChannels/application/metrics/VoiceChannelMetrics.ts";
 import { CreateVoiceChannelUseCase } from "@/modules/voiceChannels/application/usecases/CreateVoiceChannelUseCase.ts";
 import { DeleteVoiceChannelUseCase } from "@/modules/voiceChannels/application/usecases/DeleteVoiceChannelUseCase.ts";
 import { GetOwnedVoiceChannelUseCase } from "@/modules/voiceChannels/application/usecases/GetOwnedVoiceChannelUseCase.ts";
@@ -26,6 +27,7 @@ import { getHumanIds } from "@/modules/voiceChannels/presenter/discord/lib/voice
 import { VoiceChannelLogger } from "@/modules/voiceChannels/presenter/discord/services/VoiceChannelLogger.ts";
 import { VoiceNotifier } from "@/modules/voiceChannels/presenter/discord/services/VoiceNotifier.ts";
 import type { Logger } from "@/shared/application/interfaces/Logger.ts";
+import type { Metrics } from "@/shared/application/interfaces/Metrics.ts";
 import type { Translator } from "@/shared/application/interfaces/Translator.ts";
 import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
@@ -67,6 +69,7 @@ export class VoiceChannelLifecycle {
     @inject(VoiceChannelLogger) private channelLogger: VoiceChannelLogger,
     @inject(DiTypes.shared.Translator) private translator: Translator,
     @inject(DiTypes.shared.Logger) private logger: Logger,
+    @inject(DiTypes.shared.Metrics) private metrics: Metrics,
   ) {}
 
   async handleJoin(
@@ -209,6 +212,7 @@ export class VoiceChannelLifecycle {
 
     const channel = await this.createInDiscord(member, settings);
     if (!channel) {
+      this.metrics.increment(VoiceChannelsCreated, { outcome: "failed" });
       await this.replyCreateFailed(member, settings);
       return okRes(undefined);
     }
@@ -218,6 +222,9 @@ export class VoiceChannelLifecycle {
       ownerId: member.id,
       locked: settings.locked,
       hidden: settings.hidden,
+    });
+    this.metrics.increment(VoiceChannelsCreated, {
+      outcome: created.isOk() ? "created" : "failed",
     });
     if (created.isErr()) {
       await channel.delete().catch(() => undefined);

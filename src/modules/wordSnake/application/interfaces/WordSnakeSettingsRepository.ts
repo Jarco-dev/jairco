@@ -9,4 +9,6 @@ export interface WordSnakeSettingsRepository {
   findByGuildDiscordId(
     guildDiscordId: string,
   ): Promise<ResultType<WordSnakeSettings | null, AppError>>;
+  /** The number of servers that have it enabled. */
+  countEnabled(): Promise<ResultType<number, AppError>>;
 }

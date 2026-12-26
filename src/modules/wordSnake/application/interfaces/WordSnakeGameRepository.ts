@@ -10,6 +10,8 @@ export interface WordSnakeGameRepository {
   findByGuildDiscordId(
     guildDiscordId: string,
   ): Promise<ResultType<WordSnakeGame | null, AppError>>;
+  /** The length of the longest current snake of all servers, 0 without any games. */
+  findLongestCurrentLength(): Promise<ResultType<number, AppError>>;
   isWordUsed(
     guildId: GuildId,
     word: SnakeWord,

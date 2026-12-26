@@ -7,4 +7,6 @@ export interface CountingGameRepository {
   findByGuildDiscordId(
     guildDiscordId: string,
   ): Promise<ResultType<CountingGame | null, AppError>>;
+  /** The current count of the server that is the furthest, 0 without any games. */
+  findHighestCurrentCount(): Promise<ResultType<number, AppError>>;
 }

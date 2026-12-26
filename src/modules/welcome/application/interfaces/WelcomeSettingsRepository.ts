@@ -9,4 +9,6 @@ export interface WelcomeSettingsRepository {
   findByGuildDiscordId(
     guildDiscordId: string,
   ): Promise<ResultType<WelcomeSettings | null, AppError>>;
+  /** The number of servers that have it enabled. */
+  countEnabled(): Promise<ResultType<number, AppError>>;
 }

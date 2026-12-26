@@ -140,4 +140,16 @@ export class PrismaReminderRepository implements ReminderRepository {
       return errRes(AppError.internal("Failed to claim reminder"));
     }
   }
+
+  async countAll(): Promise<ResultType<number, AppError>> {
+    try {
+      const { total } = await this.repo.aggregate((aggregate) => ({
+        total: aggregate.count(),
+      }));
+      return okRes(total);
+    } catch (error) {
+      this.logger.error("Failed to count reminders", { error });
+      return errRes(AppError.internal("Failed to count reminders"));
+    }
+  }
 }

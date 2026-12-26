@@ -10,6 +10,10 @@ import {
 } from "discord.js";
 import { inject, injectable } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
+import {
+  VoiceJoinRequestAnswers,
+  VoiceJoinRequests,
+} from "@/modules/voiceChannels/application/metrics/VoiceChannelMetrics.ts";
 import { GetVoiceChannelsUseCase } from "@/modules/voiceChannels/application/usecases/GetVoiceChannelsUseCase.ts";
 import { GetVoiceChannelUseCase } from "@/modules/voiceChannels/application/usecases/GetVoiceChannelUseCase.ts";
 import { UpdateVoiceAccessUseCase } from "@/modules/voiceChannels/application/usecases/UpdateVoiceAccessUseCase.ts";
@@ -41,6 +45,7 @@ import {
   VoicePendingMoveState,
 } from "@/modules/voiceChannels/presenter/discord/states/VoicePendingMoveState.ts";
 import type { Logger } from "@/shared/application/interfaces/Logger.ts";
+import type { Metrics } from "@/shared/application/interfaces/Metrics.ts";
 import type { Translator } from "@/shared/application/interfaces/Translator.ts";
 import { StateService } from "@/shared/application/services/StateService.ts";
 import { AppError } from "@/shared/kernel/errors/AppError.ts";
@@ -74,6 +79,7 @@ export class VoiceJoinRequesterService implements VoiceJoinRequester {
     @inject(StateService) private states: StateService,
     @inject(DiTypes.shared.Translator) private translator: Translator,
     @inject(DiTypes.shared.Logger) private logger: Logger,
+    @inject(DiTypes.shared.Metrics) private metrics: Metrics,
   ) {}
 
   async open(
@@ -178,6 +184,7 @@ export class VoiceJoinRequesterService implements VoiceJoinRequester {
       await this.states.consume(VoiceJoinRequestState, state.value);
       return errRes(AppError.internal("Failed to send join request"));
     }
+    this.metrics.increment(VoiceJoinRequests, {});
     return this.reply(i, StatusMessageType.Success, "sent", channel);
   }
 
@@ -215,6 +222,7 @@ export class VoiceJoinRequesterService implements VoiceJoinRequester {
       state.value,
     );
     if (consumed.isErr()) return errRes(consumed.error);
+    this.metrics.increment(VoiceJoinRequestAnswers, { answer });
 
     const actorMention = userMention(actor.userId);
     if (answer === "accept") {

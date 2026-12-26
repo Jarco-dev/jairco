@@ -65,4 +65,18 @@ export class PrismaCountingSettingsRepository
       return errRes(AppError.internal("Failed to find counting settings"));
     }
   }
+
+  async countEnabled(): Promise<ResultType<number, AppError>> {
+    try {
+      const { total } = await this.repo
+        .where({ enabled: true })
+        .aggregate((aggregate) => ({ total: aggregate.count() }));
+      return okRes(total);
+    } catch (error) {
+      this.logger.error("Failed to count enabled counting settings", { error });
+      return errRes(
+        AppError.internal("Failed to count enabled counting settings"),
+      );
+    }
+  }
 }

@@ -9,4 +9,6 @@ export interface StickerFilterSettingsRepository {
   findByGuildDiscordId(
     guildDiscordId: string,
   ): Promise<ResultType<StickerFilterSettings | null, AppError>>;
+  /** The number of servers that have it enabled. */
+  countEnabled(): Promise<ResultType<number, AppError>>;
 }

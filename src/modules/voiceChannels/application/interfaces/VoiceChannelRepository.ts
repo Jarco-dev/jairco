@@ -15,4 +15,5 @@ export interface VoiceChannelRepository {
   ): Promise<ResultType<PersonalVoiceChannel[], AppError>>;
   /** Also succeeds when it was already deleted. */
   deleteByDiscordId(discordId: string): Promise<ResultType<void, AppError>>;
+  countAll(): Promise<ResultType<number, AppError>>;
 }

@@ -1,6 +1,9 @@
 import type { Message } from "discord.js";
 import { inject, injectable } from "inversify";
+import { DiTypes } from "@/di/DiTypes.ts";
+import { StickerFilterDeletions } from "@/modules/channels/application/metrics/ChannelMetrics.ts";
 import { IsStickerFilterEnabledUseCase } from "@/modules/channels/application/usecases/IsStickerFilterEnabledUseCase.ts";
+import type { Metrics } from "@/shared/application/interfaces/Metrics.ts";
 import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import { okRes } from "@/shared/kernel/lib/OkResult.ts";
@@ -16,6 +19,7 @@ export class StickerFilterMessageCreateEvent extends EventHandler<"messageCreate
     @inject(PermissionChecker) private permissions: PermissionChecker,
     @inject(IsStickerFilterEnabledUseCase)
     private isStickerFilterEnabled: IsStickerFilterEnabledUseCase,
+    @inject(DiTypes.shared.Metrics) private metrics: Metrics,
   ) {
     super();
   }
@@ -39,8 +43,11 @@ export class StickerFilterMessageCreateEvent extends EventHandler<"messageCreate
       message.member ?? (await message.guild.members.fetch(message.author.id));
     const permissions = await this.permissions.getForMember(member);
     if (permissions.isErr()) return errRes(permissions.error);
-    if (!permissions.value.has(AppPermissionBitField.Flags.BypassStickerFilter))
-      await message.delete();
+    if (permissions.value.has(AppPermissionBitField.Flags.BypassStickerFilter))
+      return okRes(undefined);
+
+    await message.delete();
+    this.metrics.increment(StickerFilterDeletions, {});
     return okRes(undefined);
   }
 }

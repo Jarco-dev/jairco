@@ -7,18 +7,21 @@ import {
 import { inject, injectable, multiInject } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
 import type { Logger } from "@/shared/application/interfaces/Logger.ts";
+import type { Metrics } from "@/shared/application/interfaces/Metrics.ts";
 import type { Translator } from "@/shared/application/interfaces/Translator.ts";
 import { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 import { getCommandsConfig } from "@/shared/presenter/discord/bootstrap/commandsConfig.ts";
 import type { AnyCommandHandler } from "@/shared/presenter/discord/interfaces/handlers/CommandHandler.ts";
+import { getCommandPath } from "@/shared/presenter/discord/lib/getCommandPath.ts";
 import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 import { AppErrorMessage } from "@/shared/presenter/discord/messages/shared/AppErrorMessage.ts";
 import {
   StatusMessage,
   StatusMessageType,
 } from "@/shared/presenter/discord/messages/shared/StatusMessage.ts";
+import { InteractionMetrics } from "@/shared/presenter/discord/metrics/HandlerMetrics.ts";
 import { PermissionChecker } from "@/shared/presenter/discord/services/PermissionChecker.ts";
 
 type CommandClass<T extends AnyCommandHandler = AnyCommandHandler> = new (
@@ -32,6 +35,7 @@ export class CommandRegistry {
 
   constructor(
     @inject(DiTypes.shared.Logger) private logger: Logger,
+    @inject(DiTypes.shared.Metrics) private metrics: Metrics,
     @inject(DiTypes.shared.Translator) private translator: Translator,
     @inject(PermissionChecker) private permissions: PermissionChecker,
     @multiInject(DiTypes.discord.Command) commands: AnyCommandHandler[],
@@ -46,13 +50,14 @@ export class CommandRegistry {
     );
   }
 
+  has(path: string): boolean {
+    return this.byPath.has(path);
+  }
+
   async dispatchInteractionEvent(
     i: ChatInputCommandInteraction | AutocompleteInteraction,
   ): Promise<ResultType<void, AppError>> {
-    const group = i.options.getSubcommandGroup(false);
-    const sub = i.options.getSubcommand(false);
-    const path = [i.commandName, group, sub].filter(Boolean).join(" ");
-
+    const path = getCommandPath(i);
     const command = this.byPath.get(path);
     if (!command) {
       return errRes(
@@ -140,6 +145,10 @@ export class CommandRegistry {
 
       const path = [...prefix, instance.getBuilder().name].join(" ");
       map.set(path, instance);
+      this.metrics.prepare(InteractionMetrics.total, {
+        type: "command",
+        name: path,
+      });
       this.logger.verbose(`[CommandRegistry] Registered command: /${path}`);
     };
 

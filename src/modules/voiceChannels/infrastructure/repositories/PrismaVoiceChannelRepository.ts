@@ -128,6 +128,18 @@ export class PrismaVoiceChannelRepository implements VoiceChannelRepository {
     }
   }
 
+  async countAll(): Promise<ResultType<number, AppError>> {
+    try {
+      const { total } = await this.repo.aggregate((aggregate) => ({
+        total: aggregate.count(),
+      }));
+      return okRes(total);
+    } catch (error) {
+      this.logger.error("Failed to count voice channels", { error });
+      return errRes(AppError.internal("Failed to count voice channels"));
+    }
+  }
+
   private withUsers() {
     return this.repo
       .include("Owner")

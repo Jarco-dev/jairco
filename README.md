@@ -15,6 +15,21 @@ The Jairco discord bot
 * Run `docker compose up -d` and the bot should startup
 * The bot is now ready for use
 
+# Metrics
+
+The bot serves [Prometheus](https://prometheus.io) metrics at `/metrics` on port `9000`. Change the port with `HTTP_PORT`.
+
+The port isn't published by the compose files. There is no login on it, so don't make it public. To use it:
+
+* Let Prometheus join the `backend` network and scrape `bot:9000`, or publish the port to your own machine with `127.0.0.1:9000:9000`
+* Add the bot to the `scrape_configs` of Prometheus:
+  ```yaml
+  - job_name: jairco
+    static_configs:
+      - targets: ["bot:9000"]
+  ```
+* In Grafana, go to `Dashboards` > `New` > `Import` and upload `grafana-dashboard.json`
+
 # Npm commands
 * `npm run lint` Lint the entire project
 * `npm run fix` Fix the project according to the linter

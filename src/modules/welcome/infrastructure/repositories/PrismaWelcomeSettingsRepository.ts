@@ -69,4 +69,18 @@ export class PrismaWelcomeSettingsRepository
       return errRes(AppError.internal("Failed to find welcome settings"));
     }
   }
+
+  async countEnabled(): Promise<ResultType<number, AppError>> {
+    try {
+      const { total } = await this.repo
+        .where({ enabled: true })
+        .aggregate((aggregate) => ({ total: aggregate.count() }));
+      return okRes(total);
+    } catch (error) {
+      this.logger.error("Failed to count enabled welcome settings", { error });
+      return errRes(
+        AppError.internal("Failed to count enabled welcome settings"),
+      );
+    }
+  }
 }

@@ -3,6 +3,11 @@ import {
   type Logger,
   LogLevel,
 } from "@/shared/application/interfaces/Logger.ts";
+import type { Metrics } from "@/shared/application/interfaces/Metrics.ts";
+import {
+  type LogLevelName,
+  LogMessages,
+} from "@/shared/application/metrics/LogMetrics.ts";
 import type { env } from "@/shared/infrastructure/config/env.ts";
 import { SharedDiTypes } from "@/shared/SharedDiTypes.ts";
 
@@ -10,7 +15,7 @@ import { SharedDiTypes } from "@/shared/SharedDiTypes.ts";
 export class ConsoleLogger implements Logger {
   logLevel: LogLevel = LogLevel.INFO;
   private readonly levelConfigs: {
-    [key in LogLevel]: { name: string; color: string };
+    [key in LogLevel]: { name: LogLevelName; color: string };
   } = {
     [LogLevel.VERBOSE]: { name: "VERBOSE", color: "\x1b[37m" },
     [LogLevel.DEBUG]: { name: "DEBUG", color: "\x1b[36m" },
@@ -19,7 +24,10 @@ export class ConsoleLogger implements Logger {
     [LogLevel.ERROR]: { name: "ERROR", color: "\x1b[31m" },
   };
 
-  constructor(@inject(SharedDiTypes.envConfig) private config: typeof env) {
+  constructor(
+    @inject(SharedDiTypes.envConfig) private config: typeof env,
+    @inject(SharedDiTypes.Metrics) private metrics: Metrics,
+  ) {
     this.setLogLevel(LogLevel[this.config.LOG_LEVEL]);
   }
 
@@ -56,6 +64,9 @@ export class ConsoleLogger implements Logger {
     message: string,
     meta?: Record<string, unknown>,
   ): void {
+    this.metrics.increment(LogMessages, {
+      level: this.levelConfigs[level].name,
+    });
     if (level < this.logLevel) return;
     console.log(
       `${this.levelConfigs[level].color}%s %s\x1b[0m`,

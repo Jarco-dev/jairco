@@ -7,4 +7,9 @@ export const SharedDiTypes = {
   DateProvider: Symbol.for("DateProvider"),
   envConfig: Symbol.for("envConfig"),
   Translator: Symbol.for("Translator"),
+  HttpEndpoint: Symbol.for("HttpEndpoint"),
+  Metrics: Symbol.for("Metrics"),
+  MetricsExporter: Symbol.for("MetricsExporter"),
+  Metric: Symbol.for("Metric"),
+  GaugeSource: Symbol.for("GaugeSource"),
 } as const;

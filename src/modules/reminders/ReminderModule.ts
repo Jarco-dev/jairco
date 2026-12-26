@@ -1,6 +1,8 @@
 import { ContainerModule } from "inversify";
 import type { ReminderRepository } from "@/modules/reminders/application/interfaces/ReminderRepository.ts";
 import type { RemindersSettingsRepository } from "@/modules/reminders/application/interfaces/RemindersSettingsRepository.ts";
+import { RemindersSent } from "@/modules/reminders/application/metrics/ReminderMetrics.ts";
+import { RemindersGauge } from "@/modules/reminders/application/metrics/RemindersGauge.ts";
 import { ClaimDueRemindersUseCase } from "@/modules/reminders/application/usecases/ClaimDueRemindersUseCase.ts";
 import { DeleteReminderUseCase } from "@/modules/reminders/application/usecases/DeleteReminderUseCase.ts";
 import { GetRemindersSettingsUseCase } from "@/modules/reminders/application/usecases/GetRemindersSettingsUseCase.ts";
@@ -12,7 +14,10 @@ import { PrismaReminderRepository } from "@/modules/reminders/infrastructure/rep
 import { PrismaRemindersSettingsRepository } from "@/modules/reminders/infrastructure/repositories/PrismaRemindersSettingsRepository.ts";
 import { SendRemindersTask } from "@/modules/reminders/presenter/discord/tasks/SendRemindersTask.ts";
 import { ReminderDiTypes } from "@/modules/reminders/ReminderDiTypes.ts";
+import type { GaugeSource } from "@/shared/application/interfaces/GaugeSource.ts";
+import { EnabledGuildsGauge } from "@/shared/application/metrics/EnabledGuildsGauge.ts";
 import { DiscordDiTypes } from "@/shared/presenter/discord/DiscordDiTypes.ts";
+import { SharedDiTypes } from "@/shared/SharedDiTypes.ts";
 
 export const ReminderModule = new ContainerModule(({ bind }) => {
   // Repositories
@@ -21,6 +26,21 @@ export const ReminderModule = new ContainerModule(({ bind }) => {
   ).to(PrismaRemindersSettingsRepository);
   bind<ReminderRepository>(ReminderDiTypes.ReminderRepository).to(
     PrismaReminderRepository,
+  );
+
+  // Metrics
+  bind(SharedDiTypes.Metric).toConstantValue(RemindersSent);
+  bind<GaugeSource>(SharedDiTypes.GaugeSource).to(RemindersGauge);
+  bind<GaugeSource<{ feature: string }>>(
+    SharedDiTypes.GaugeSource,
+  ).toDynamicValue(
+    (context) =>
+      new EnabledGuildsGauge(
+        "reminders",
+        context.get<RemindersSettingsRepository>(
+          ReminderDiTypes.RemindersSettingsRepository,
+        ),
+      ),
   );
 
   // Use cases

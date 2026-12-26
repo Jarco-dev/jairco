@@ -1,6 +1,12 @@
 import { ContainerModule } from "inversify";
 import type { VoiceChannelRepository } from "@/modules/voiceChannels/application/interfaces/VoiceChannelRepository.ts";
 import type { VoiceChannelSettingsRepository } from "@/modules/voiceChannels/application/interfaces/VoiceChannelSettingsRepository.ts";
+import {
+  VoiceChannelsCreated,
+  VoiceJoinRequestAnswers,
+  VoiceJoinRequests,
+} from "@/modules/voiceChannels/application/metrics/VoiceChannelMetrics.ts";
+import { VoiceChannelsGauge } from "@/modules/voiceChannels/application/metrics/VoiceChannelsGauge.ts";
 import { VoiceChannelEditor } from "@/modules/voiceChannels/application/services/VoiceChannelEditor.ts";
 import { ClaimVoiceChannelUseCase } from "@/modules/voiceChannels/application/usecases/ClaimVoiceChannelUseCase.ts";
 import { CreateVoiceChannelUseCase } from "@/modules/voiceChannels/application/usecases/CreateVoiceChannelUseCase.ts";
@@ -66,8 +72,11 @@ import { VoiceRenameLimiter } from "@/modules/voiceChannels/presenter/discord/se
 import { VoiceRequestFeedback } from "@/modules/voiceChannels/presenter/discord/services/VoiceRequestFeedback.ts";
 import type { VoiceLogPanelData } from "@/modules/voiceChannels/presenter/discord/states/VoiceLogPanelState.ts";
 import { VoiceChannelDiTypes } from "@/modules/voiceChannels/VoiceChannelDiTypes.ts";
+import type { GaugeSource } from "@/shared/application/interfaces/GaugeSource.ts";
+import { EnabledGuildsGauge } from "@/shared/application/metrics/EnabledGuildsGauge.ts";
 import { DiscordDiTypes } from "@/shared/presenter/discord/DiscordDiTypes.ts";
 import type { Panel } from "@/shared/presenter/discord/interfaces/Panel.ts";
+import { SharedDiTypes } from "@/shared/SharedDiTypes.ts";
 export const VoiceChannelModule = new ContainerModule(({ bind }) => {
   // Repositories
   bind<VoiceChannelSettingsRepository>(
@@ -99,6 +108,23 @@ export const VoiceChannelModule = new ContainerModule(({ bind }) => {
   bind(VoiceRenameLimiter).toSelf();
   bind(VoiceNotifier).toSelf();
   bind(VoiceRequestFeedback).toSelf();
+
+  // Metrics
+  bind(SharedDiTypes.Metric).toConstantValue(VoiceChannelsCreated);
+  bind(SharedDiTypes.Metric).toConstantValue(VoiceJoinRequestAnswers);
+  bind(SharedDiTypes.Metric).toConstantValue(VoiceJoinRequests);
+  bind<GaugeSource>(SharedDiTypes.GaugeSource).to(VoiceChannelsGauge);
+  bind<GaugeSource<{ feature: string }>>(
+    SharedDiTypes.GaugeSource,
+  ).toDynamicValue(
+    (context) =>
+      new EnabledGuildsGauge(
+        "voiceChannels",
+        context.get<VoiceChannelSettingsRepository>(
+          VoiceChannelDiTypes.VoiceChannelSettingsRepository,
+        ),
+      ),
+  );
 
   // Use cases
   bind(ClaimVoiceChannelUseCase).toSelf();

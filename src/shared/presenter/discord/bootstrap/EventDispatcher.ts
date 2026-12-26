@@ -2,8 +2,14 @@ import type { Client, ClientEvents } from "discord.js";
 import { inject, injectable, multiInject } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
 import type { Logger } from "@/shared/application/interfaces/Logger.ts";
+import type { Metrics } from "@/shared/application/interfaces/Metrics.ts";
+import { trackRun } from "@/shared/application/metrics/trackRun.ts";
 import { AppErrorCodes } from "@/shared/kernel/errors/AppError.ts";
 import type { AnyEventHandler } from "@/shared/presenter/discord/interfaces/handlers/EventHandler.ts";
+import {
+  type EventLabels,
+  EventMetrics,
+} from "@/shared/presenter/discord/metrics/HandlerMetrics.ts";
 
 @injectable()
 export class EventDispatcher {
@@ -11,6 +17,7 @@ export class EventDispatcher {
 
   constructor(
     @inject(DiTypes.shared.Logger) private logger: Logger,
+    @inject(DiTypes.shared.Metrics) private metrics: Metrics,
     @inject(DiTypes.discord.Client) private client: Client,
     @multiInject(DiTypes.discord.Event) events: AnyEventHandler[],
   ) {
@@ -22,6 +29,7 @@ export class EventDispatcher {
       if (existing) existing.push(event);
       else this.byEvent.set(event.event, [event]);
 
+      this.metrics.prepare(EventMetrics.total, this.getLabels(event));
       handlerCount++;
       this.logger.verbose(
         `[EventDispatcher] Registered event: ${event.constructor.name} (${event.event})`,
@@ -62,7 +70,12 @@ export class EventDispatcher {
     args: ClientEvents[keyof ClientEvents],
   ): Promise<void> {
     try {
-      const result = await handler.handle(...args);
+      const result = await trackRun(
+        this.metrics,
+        EventMetrics,
+        this.getLabels(handler),
+        () => handler.handle(...args),
+      );
 
       if (result.isErr() && result.error.code === AppErrorCodes.InternalError) {
         this.logger.error(
@@ -81,5 +94,9 @@ export class EventDispatcher {
         handler: handler.constructor.name,
       });
     }
+  }
+
+  private getLabels(handler: AnyEventHandler): EventLabels {
+    return { event: handler.event, handler: handler.constructor.name };
   }
 }

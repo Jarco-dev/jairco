@@ -22,4 +22,5 @@ export interface ReminderRepository {
     reminder: Reminder,
     nextRunAt: Date,
   ): Promise<ResultType<boolean, AppError>>;
+  countAll(): Promise<ResultType<number, AppError>>;
 }

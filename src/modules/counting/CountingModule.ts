@@ -3,6 +3,11 @@ import type { CountingBlacklistRepository } from "@/modules/counting/application
 import type { CountingGameRepository } from "@/modules/counting/application/interfaces/CountingGameRepository.ts";
 import type { CountingSettingsRepository } from "@/modules/counting/application/interfaces/CountingSettingsRepository.ts";
 import type { CountingStatsRepository } from "@/modules/counting/application/interfaces/CountingStatsRepository.ts";
+import {
+  CountingBlacklistAdditions,
+  CountingSubmissions,
+} from "@/modules/counting/application/metrics/CountingMetrics.ts";
+import { CurrentCountGauge } from "@/modules/counting/application/metrics/CurrentCountGauge.ts";
 import { AddToCountingBlacklistUseCase } from "@/modules/counting/application/usecases/AddToCountingBlacklistUseCase.ts";
 import { GetCountingBlacklistEntryUseCase } from "@/modules/counting/application/usecases/GetCountingBlacklistEntryUseCase.ts";
 import { GetCountingBlacklistUseCase } from "@/modules/counting/application/usecases/GetCountingBlacklistUseCase.ts";
@@ -33,8 +38,12 @@ import { CountingReactionAddEvent } from "@/modules/counting/presenter/discord/e
 import { ChangedCountAnnouncer } from "@/modules/counting/presenter/discord/services/ChangedCountAnnouncer.ts";
 import { CountingPanelService } from "@/modules/counting/presenter/discord/services/CountingPanelService.ts";
 import type { CountingPanelData } from "@/modules/counting/presenter/discord/states/CountingPanelState.ts";
+import type { GaugeSource } from "@/shared/application/interfaces/GaugeSource.ts";
+import { EnabledGuildsGauge } from "@/shared/application/metrics/EnabledGuildsGauge.ts";
+import { recordResult } from "@/shared/application/metrics/recordResult.ts";
 import { DiscordDiTypes } from "@/shared/presenter/discord/DiscordDiTypes.ts";
 import type { Panel } from "@/shared/presenter/discord/interfaces/Panel.ts";
+import { SharedDiTypes } from "@/shared/SharedDiTypes.ts";
 
 export const CountingModule = new ContainerModule(({ bind }) => {
   // Repositories
@@ -57,6 +66,22 @@ export const CountingModule = new ContainerModule(({ bind }) => {
     CountingPanelService,
   );
 
+  // Metrics
+  bind(SharedDiTypes.Metric).toConstantValue(CountingBlacklistAdditions);
+  bind(SharedDiTypes.Metric).toConstantValue(CountingSubmissions);
+  bind<GaugeSource>(SharedDiTypes.GaugeSource).to(CurrentCountGauge);
+  bind<GaugeSource<{ feature: string }>>(
+    SharedDiTypes.GaugeSource,
+  ).toDynamicValue(
+    (context) =>
+      new EnabledGuildsGauge(
+        "counting",
+        context.get<CountingSettingsRepository>(
+          CountingDiTypes.CountingSettingsRepository,
+        ),
+      ),
+  );
+
   // Use cases
   bind(GetCountingSettingsUseCase).toSelf();
   bind(UpdateCountingSettingsUseCase).toSelf();
@@ -66,8 +91,21 @@ export const CountingModule = new ContainerModule(({ bind }) => {
   bind(GetCountingBlacklistUseCase).toSelf();
   bind(GetCountingBlacklistEntryUseCase).toSelf();
   bind(RemoveFromCountingBlacklistUseCase).toSelf();
-  bind(AddToCountingBlacklistUseCase).toSelf();
-  bind(SubmitCountUseCase).toSelf();
+  bind(AddToCountingBlacklistUseCase)
+    .toSelf()
+    .onActivation(
+      recordResult((_, metrics) =>
+        metrics.increment(CountingBlacklistAdditions, {}),
+      ),
+    );
+  bind(SubmitCountUseCase)
+    .toSelf()
+    .onActivation(
+      recordResult((result, metrics) => {
+        if (result.type !== "ignored")
+          metrics.increment(CountingSubmissions, { outcome: result.type });
+      }),
+    );
   bind(PunishChangedCountUseCase).toSelf();
 
   // Events

@@ -25,6 +25,9 @@ const envSchema = z.object({
   REDIS_PASSWORD: z.string().optional(),
   REDIS_DATABASE: z.coerce.number().int().nonnegative().default(0),
 
+  // Http server
+  HTTP_PORT: z.coerce.number().int().positive().default(9000),
+
   // Miscellaneous
   NODE_ENV: z
     .enum(["development", "production", "test"])

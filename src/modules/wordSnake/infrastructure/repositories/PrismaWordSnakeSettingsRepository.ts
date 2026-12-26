@@ -65,4 +65,20 @@ export class PrismaWordSnakeSettingsRepository
       return errRes(AppError.internal("Failed to find word snake settings"));
     }
   }
+
+  async countEnabled(): Promise<ResultType<number, AppError>> {
+    try {
+      const { total } = await this.repo
+        .where({ enabled: true })
+        .aggregate((aggregate) => ({ total: aggregate.count() }));
+      return okRes(total);
+    } catch (error) {
+      this.logger.error("Failed to count enabled word snake settings", {
+        error,
+      });
+      return errRes(
+        AppError.internal("Failed to count enabled word snake settings"),
+      );
+    }
+  }
 }

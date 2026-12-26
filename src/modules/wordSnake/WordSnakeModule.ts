@@ -3,6 +3,11 @@ import type { WordChecker } from "@/modules/wordSnake/application/interfaces/Wor
 import type { WordSnakeGameRepository } from "@/modules/wordSnake/application/interfaces/WordSnakeGameRepository.ts";
 import type { WordSnakeSettingsRepository } from "@/modules/wordSnake/application/interfaces/WordSnakeSettingsRepository.ts";
 import type { WordSnakeStatsRepository } from "@/modules/wordSnake/application/interfaces/WordSnakeStatsRepository.ts";
+import { CurrentStreakGauge } from "@/modules/wordSnake/application/metrics/CurrentStreakGauge.ts";
+import {
+  WordCheckDuration,
+  WordSnakeSubmissions,
+} from "@/modules/wordSnake/application/metrics/WordSnakeMetrics.ts";
 import { GetCurrentWordUseCase } from "@/modules/wordSnake/application/usecases/GetCurrentWordUseCase.ts";
 import { GetWordSnakeLeaderboardUseCase } from "@/modules/wordSnake/application/usecases/GetWordSnakeLeaderboardUseCase.ts";
 import { GetWordSnakeSettingsUseCase } from "@/modules/wordSnake/application/usecases/GetWordSnakeSettingsUseCase.ts";
@@ -29,8 +34,12 @@ import { ChangedWordAnnouncer } from "@/modules/wordSnake/presenter/discord/serv
 import { WordSnakePanelService } from "@/modules/wordSnake/presenter/discord/services/WordSnakePanelService.ts";
 import type { WordSnakePanelData } from "@/modules/wordSnake/presenter/discord/states/WordSnakePanelState.ts";
 import { WordSnakeDiTypes } from "@/modules/wordSnake/WordSnakeDiTypes.ts";
+import type { GaugeSource } from "@/shared/application/interfaces/GaugeSource.ts";
+import { EnabledGuildsGauge } from "@/shared/application/metrics/EnabledGuildsGauge.ts";
+import { recordResult } from "@/shared/application/metrics/recordResult.ts";
 import { DiscordDiTypes } from "@/shared/presenter/discord/DiscordDiTypes.ts";
 import type { Panel } from "@/shared/presenter/discord/interfaces/Panel.ts";
+import { SharedDiTypes } from "@/shared/SharedDiTypes.ts";
 
 export const WordSnakeModule = new ContainerModule(({ bind }) => {
   // Repositories
@@ -51,13 +60,36 @@ export const WordSnakeModule = new ContainerModule(({ bind }) => {
     WordSnakePanelService,
   );
 
+  // Metrics
+  bind(SharedDiTypes.Metric).toConstantValue(WordCheckDuration);
+  bind(SharedDiTypes.Metric).toConstantValue(WordSnakeSubmissions);
+  bind<GaugeSource>(SharedDiTypes.GaugeSource).to(CurrentStreakGauge);
+  bind<GaugeSource<{ feature: string }>>(
+    SharedDiTypes.GaugeSource,
+  ).toDynamicValue(
+    (context) =>
+      new EnabledGuildsGauge(
+        "wordSnake",
+        context.get<WordSnakeSettingsRepository>(
+          WordSnakeDiTypes.WordSnakeSettingsRepository,
+        ),
+      ),
+  );
+
   // Use cases
   bind(GetWordSnakeSettingsUseCase).toSelf();
   bind(UpdateWordSnakeSettingsUseCase).toSelf();
   bind(GetWordSnakeStatisticsUseCase).toSelf();
   bind(GetWordSnakeUserStatsUseCase).toSelf();
   bind(GetWordSnakeLeaderboardUseCase).toSelf();
-  bind(SubmitWordUseCase).toSelf();
+  bind(SubmitWordUseCase)
+    .toSelf()
+    .onActivation(
+      recordResult((result, metrics) => {
+        if (result.type !== "ignored")
+          metrics.increment(WordSnakeSubmissions, { outcome: result.type });
+      }),
+    );
   bind(GetCurrentWordUseCase).toSelf();
 
   // Events

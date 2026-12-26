@@ -1,6 +1,10 @@
 import { ContainerModule } from "inversify";
 import type { CalendarEventRepository } from "@/modules/calendar/application/interfaces/CalendarEventRepository.ts";
 import type { CalendarSettingsRepository } from "@/modules/calendar/application/interfaces/CalendarSettingsRepository.ts";
+import {
+  CalendarEventsCreated,
+  CalendarEventsDeleted,
+} from "@/modules/calendar/application/metrics/CalendarMetrics.ts";
 import { AddCalendarEventUseCase } from "@/modules/calendar/application/usecases/AddCalendarEventUseCase.ts";
 import { DeleteOldCalendarEventsUseCase } from "@/modules/calendar/application/usecases/DeleteOldCalendarEventsUseCase.ts";
 import { GetCalendarEventsUseCase } from "@/modules/calendar/application/usecases/GetCalendarEventsUseCase.ts";
@@ -22,8 +26,12 @@ import { ToggleOldCalendarEventsButton } from "@/modules/calendar/presenter/disc
 import { CalendarPanelService } from "@/modules/calendar/presenter/discord/services/CalendarPanelService.ts";
 import type { CalendarPanelData } from "@/modules/calendar/presenter/discord/states/CalendarPanelState.ts";
 import { DeleteOldCalendarEventsTask } from "@/modules/calendar/presenter/discord/tasks/DeleteOldCalendarEventsTask.ts";
+import type { GaugeSource } from "@/shared/application/interfaces/GaugeSource.ts";
+import { EnabledGuildsGauge } from "@/shared/application/metrics/EnabledGuildsGauge.ts";
+import { recordResult } from "@/shared/application/metrics/recordResult.ts";
 import { DiscordDiTypes } from "@/shared/presenter/discord/DiscordDiTypes.ts";
 import type { Panel } from "@/shared/presenter/discord/interfaces/Panel.ts";
+import { SharedDiTypes } from "@/shared/SharedDiTypes.ts";
 
 export const CalendarModule = new ContainerModule(({ bind }) => {
   // Repositories
@@ -39,13 +47,46 @@ export const CalendarModule = new ContainerModule(({ bind }) => {
     CalendarPanelService,
   );
 
+  // Metrics
+  bind(SharedDiTypes.Metric).toConstantValue(CalendarEventsCreated);
+  bind(SharedDiTypes.Metric).toConstantValue(CalendarEventsDeleted);
+  bind<GaugeSource<{ feature: string }>>(
+    SharedDiTypes.GaugeSource,
+  ).toDynamicValue(
+    (context) =>
+      new EnabledGuildsGauge(
+        "calendar",
+        context.get<CalendarSettingsRepository>(
+          CalendarDiTypes.CalendarSettingsRepository,
+        ),
+      ),
+  );
+
   // Use cases
   bind(GetCalendarSettingsUseCase).toSelf();
   bind(UpdateCalendarSettingsUseCase).toSelf();
   bind(GetCalendarEventsUseCase).toSelf();
-  bind(AddCalendarEventUseCase).toSelf();
-  bind(RemoveCalendarEventUseCase).toSelf();
-  bind(DeleteOldCalendarEventsUseCase).toSelf();
+  bind(AddCalendarEventUseCase)
+    .toSelf()
+    .onActivation(
+      recordResult((_, metrics) =>
+        metrics.increment(CalendarEventsCreated, {}),
+      ),
+    );
+  bind(RemoveCalendarEventUseCase)
+    .toSelf()
+    .onActivation(
+      recordResult((_, metrics) =>
+        metrics.increment(CalendarEventsDeleted, { reason: "manual" }),
+      ),
+    );
+  bind(DeleteOldCalendarEventsUseCase)
+    .toSelf()
+    .onActivation(
+      recordResult((count, metrics) =>
+        metrics.increment(CalendarEventsDeleted, { reason: "expired" }, count),
+      ),
+    );
 
   // Commands
   bind(DiscordDiTypes.Command).to(OpenCalendarCommand);
