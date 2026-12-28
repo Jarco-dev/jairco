@@ -4,12 +4,12 @@ import type {
   LocaleTranslator,
   Translator,
 } from "@/shared/application/interfaces/Translator.ts";
+import { CatalogLocaleTranslator } from "@/shared/infrastructure/translation/CatalogLocaleTranslator.ts";
+import { catalogs } from "@/shared/infrastructure/translation/catalogs/index.ts";
 import {
   DEFAULT_LOCALE,
   type SupportedLocale,
-} from "@/shared/application/translation/locales.ts";
-import { CatalogLocaleTranslator } from "@/shared/infrastructure/translation/CatalogLocaleTranslator.ts";
-import { catalogs } from "@/shared/infrastructure/translation/catalogs/index.ts";
+} from "@/shared/kernel/values/locales.ts";
 import { SharedDiTypes } from "@/shared/SharedDiTypes.ts";
 
 @injectable()

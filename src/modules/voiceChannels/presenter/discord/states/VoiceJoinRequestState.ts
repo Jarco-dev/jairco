@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { defineState } from "@/shared/application/interfaces/State.ts";
-import { SUPPORTED_LOCALES } from "@/shared/application/translation/locales.ts";
+import { SUPPORTED_LOCALES } from "@/shared/kernel/values/locales.ts";
 
 const schema = z.object({
   channelId: z.string(),

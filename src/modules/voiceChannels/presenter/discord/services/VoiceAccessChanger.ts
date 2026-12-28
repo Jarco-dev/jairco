@@ -5,6 +5,7 @@ import {
 } from "discord.js";
 import { inject, injectable } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
+import { GuildTranslator } from "@/modules/guilds/application/services/GuildTranslator.ts";
 import { UpdateVoiceAccessUseCase } from "@/modules/voiceChannels/application/usecases/UpdateVoiceAccessUseCase.ts";
 import { VOICE_CHANNEL_RULES } from "@/modules/voiceChannels/domain/rules/VoiceChannelRules.ts";
 import type { VoiceAccess } from "@/modules/voiceChannels/domain/values/VoiceAccess.ts";
@@ -43,6 +44,7 @@ export class VoiceAccessChanger {
     @inject(VoiceNotifier) private notifier: VoiceNotifier,
     @inject(VoiceChannelLogger) private channelLogger: VoiceChannelLogger,
     @inject(DiTypes.shared.Translator) private translator: Translator,
+    @inject(GuildTranslator) private guildTranslator: GuildTranslator,
   ) {}
 
   async change(
@@ -99,7 +101,7 @@ export class VoiceAccessChanger {
     grantedIds: string[],
     revokedIds: string[],
   ): Promise<void> {
-    const t = this.translator.forLocale(resolveLocale(channel.guild));
+    const t = await this.guildTranslator.forGuild(channel.guild.id);
     const params = { channel: channelMention(channel.id) };
     if (grantedIds.length > 0) {
       const message = new StatusMessage(

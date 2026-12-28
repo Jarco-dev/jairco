@@ -10,6 +10,7 @@ import {
 } from "discord.js";
 import { inject, injectable } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
+import { GuildTranslator } from "@/modules/guilds/application/services/GuildTranslator.ts";
 import {
   VoiceJoinRequestAnswers,
   VoiceJoinRequests,
@@ -78,6 +79,7 @@ export class VoiceJoinRequesterService implements VoiceJoinRequester {
     @inject(VoiceRequestFeedback) private feedback: VoiceRequestFeedback,
     @inject(StateService) private states: StateService,
     @inject(DiTypes.shared.Translator) private translator: Translator,
+    @inject(GuildTranslator) private guildTranslator: GuildTranslator,
     @inject(DiTypes.shared.Logger) private logger: Logger,
     @inject(DiTypes.shared.Metrics) private metrics: Metrics,
   ) {}
@@ -170,7 +172,7 @@ export class VoiceJoinRequesterService implements VoiceJoinRequester {
     try {
       await channel.send(
         new VoiceJoinRequestMessage(
-          this.translator.forLocale(resolveLocale(i.guild)),
+          await this.guildTranslator.forGuild(i.guildId),
           stateId,
           member.id,
           managerIds,
@@ -340,7 +342,7 @@ export class VoiceJoinRequesterService implements VoiceJoinRequester {
     key: "acceptedBy" | "deniedBy" | "bannedBy",
   ): Promise<void> {
     const { components } = new StatusMessage(
-      this.translator.forLocale(resolveLocale(i.guild)),
+      await this.guildTranslator.forGuild(i.guildId),
       key === "acceptedBy"
         ? StatusMessageType.Success
         : StatusMessageType.Error,

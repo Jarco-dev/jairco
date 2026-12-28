@@ -29,10 +29,12 @@ import { GroupRolesTabButton } from "@/modules/settings/presenter/discord/compon
 import { GroupSelect } from "@/modules/settings/presenter/discord/components/groups/GroupSelect.ts";
 import { GroupUsersSelect } from "@/modules/settings/presenter/discord/components/groups/GroupUsersSelect.ts";
 import { GroupUsersTabButton } from "@/modules/settings/presenter/discord/components/groups/GroupUsersTabButton.ts";
+import { LanguageSelect } from "@/modules/settings/presenter/discord/components/language/LanguageSelect.ts";
 import { OpenCalendarSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenCalendarSettingsButton.ts";
 import { OpenCountingSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenCountingSettingsButton.ts";
 import { OpenCringeSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenCringeSettingsButton.ts";
 import { OpenGroupsSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenGroupsSettingsButton.ts";
+import { OpenLanguageSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenLanguageSettingsButton.ts";
 import { OpenRemindersSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenRemindersSettingsButton.ts";
 import { OpenStickerFilterSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenStickerFilterSettingsButton.ts";
 import { OpenVoiceChannelsSettingsButton } from "@/modules/settings/presenter/discord/components/overview/OpenVoiceChannelsSettingsButton.ts";
@@ -155,6 +157,10 @@ export const SettingsModule = new ContainerModule(({ bind }) => {
   bind(DiscordDiTypes.Component).toService(OpenCringeSettingsButton);
   bind(OpenGroupsSettingsButton).toSelf();
   bind(DiscordDiTypes.Component).toService(OpenGroupsSettingsButton);
+  bind(LanguageSelect).toSelf();
+  bind(DiscordDiTypes.Component).toService(LanguageSelect);
+  bind(OpenLanguageSettingsButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(OpenLanguageSettingsButton);
   bind(OpenRemindersSettingsButton).toSelf();
   bind(DiscordDiTypes.Component).toService(OpenRemindersSettingsButton);
   bind(OpenStickerFilterSettingsButton).toSelf();

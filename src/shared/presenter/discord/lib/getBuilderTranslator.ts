@@ -7,7 +7,7 @@ import type {
 import {
   DEFAULT_LOCALE,
   type SupportedLocale,
-} from "@/shared/application/translation/locales.ts";
+} from "@/shared/kernel/values/locales.ts";
 
 export function getBuilderTranslator<const P extends TranslationPrefix>(
   translator: Translator,

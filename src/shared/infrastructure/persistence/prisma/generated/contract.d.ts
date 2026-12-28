@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'1d915635170cd64484d07817c6b0fdaa6bd0c596f7d70ff98b59ed16a2d7907c'>;
+  StorageHashBase<'26689d0a9a323887a9d98c570e523518df360ef44f106446f675071c54454b05'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
@@ -451,6 +451,7 @@ export namespace Models {
     CringeSettings: public_CringeSettings | null;
     Cringes: public_Cringe[];
     Groups: public_Group[];
+    GuildSettings: public_GuildSettings | null;
     Reminders: public_Reminder[];
     RemindersSettings: public_RemindersSettings | null;
     Roles: public_Role[];
@@ -473,6 +474,7 @@ export namespace Models {
       | 'CringeSettings'
       | 'Cringes'
       | 'Groups'
+      | 'GuildSettings'
       | 'Reminders'
       | 'RemindersSettings'
       | 'Roles'
@@ -484,6 +486,12 @@ export namespace Models {
       | 'WordSnakeSettings'
       | 'WordSnakeStats'
       | 'WordSnakeUsedWords';
+  };
+  export type public_GuildSettings = {
+    guildId: FieldOutputTypes['public']['GuildSettings']['guildId'];
+    locale: FieldOutputTypes['public']['GuildSettings']['locale'];
+    Guild: public_Guild;
+    readonly [RelationKeys]?: 'Guild';
   };
   export type public_Reminder = {
     channelDiscordId: FieldOutputTypes['public']['Reminder']['channelDiscordId'];
@@ -642,6 +650,7 @@ export declare const models: {
     GroupRole: Models.public_GroupRole;
     GroupUser: Models.public_GroupUser;
     Guild: Models.public_Guild;
+    GuildSettings: Models.public_GuildSettings;
     Reminder: Models.public_Reminder;
     RemindersSettings: Models.public_RemindersSettings;
     Role: Models.public_Role;
@@ -1567,6 +1576,43 @@ type ContractBase = Omit<
               indexes: readonly [];
               foreignKeys: readonly [];
             };
+            readonly GuildSettings: {
+              columns: {
+                readonly guildId: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly locale: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'en-US'>;
+                  };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['guildId'] };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'GuildSettings';
+                    readonly columns: readonly ['guildId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Guild';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
             readonly Reminder: {
               columns: {
                 readonly channelDiscordId: {
@@ -2451,6 +2497,10 @@ type ContractBase = Omit<
     readonly GroupRole: { readonly namespace: 'public' & NamespaceId; readonly model: 'GroupRole' };
     readonly GroupUser: { readonly namespace: 'public' & NamespaceId; readonly model: 'GroupUser' };
     readonly Guild: { readonly namespace: 'public' & NamespaceId; readonly model: 'Guild' };
+    readonly GuildSettings: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'GuildSettings';
+    };
     readonly Reminder: { readonly namespace: 'public' & NamespaceId; readonly model: 'Reminder' };
     readonly RemindersSettings: {
       readonly namespace: 'public' & NamespaceId;
@@ -3342,6 +3392,18 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['guildId'];
                 };
               };
+              readonly GuildSettings: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'GuildSettings';
+                };
+                readonly cardinality: '1:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['guildId'];
+                };
+              };
               readonly Reminders: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -3475,6 +3537,40 @@ type ContractBase = Omit<
                 readonly discordId: { readonly column: 'discordId' };
                 readonly id: { readonly column: 'id' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
+          readonly GuildSettings: {
+            readonly fields: {
+              readonly guildId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly locale: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly Guild: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Guild';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['guildId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'GuildSettings';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly guildId: { readonly column: 'guildId' };
+                readonly locale: { readonly column: 'locale' };
               };
             };
           };

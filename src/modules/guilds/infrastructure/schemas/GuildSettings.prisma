@@ -1,0 +1,8 @@
+// use prisma-8
+
+model GuildSettings {
+  guildId Int    @id
+  locale  String @default("en-US")
+
+  Guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+}

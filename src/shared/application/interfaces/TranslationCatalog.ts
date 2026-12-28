@@ -194,6 +194,10 @@ export interface TranslationCatalog {
       deletesOldEvents: string;
       keepsOldEvents: string;
     };
+    languageSettings: {
+      title: string;
+      description: string;
+    };
     stickerFilterSettings: {
       title: string;
       description: string;

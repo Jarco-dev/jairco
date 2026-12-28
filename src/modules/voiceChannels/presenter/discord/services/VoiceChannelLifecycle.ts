@@ -9,6 +9,7 @@ import {
 } from "discord.js";
 import { inject, injectable } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
+import { GuildTranslator } from "@/modules/guilds/application/services/GuildTranslator.ts";
 import { VoiceChannelsCreated } from "@/modules/voiceChannels/application/metrics/VoiceChannelMetrics.ts";
 import { CreateVoiceChannelUseCase } from "@/modules/voiceChannels/application/usecases/CreateVoiceChannelUseCase.ts";
 import { DeleteVoiceChannelUseCase } from "@/modules/voiceChannels/application/usecases/DeleteVoiceChannelUseCase.ts";
@@ -28,13 +29,11 @@ import { VoiceChannelLogger } from "@/modules/voiceChannels/presenter/discord/se
 import { VoiceNotifier } from "@/modules/voiceChannels/presenter/discord/services/VoiceNotifier.ts";
 import type { Logger } from "@/shared/application/interfaces/Logger.ts";
 import type { Metrics } from "@/shared/application/interfaces/Metrics.ts";
-import type { Translator } from "@/shared/application/interfaces/Translator.ts";
 import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import { KeyedQueue } from "@/shared/kernel/lib/KeyedQueue.ts";
 import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
-import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 import {
   StatusMessage,
   StatusMessageType,
@@ -67,7 +66,7 @@ export class VoiceChannelLifecycle {
     private channelSync: VoiceChannelSync,
     @inject(VoiceNotifier) private notifier: VoiceNotifier,
     @inject(VoiceChannelLogger) private channelLogger: VoiceChannelLogger,
-    @inject(DiTypes.shared.Translator) private translator: Translator,
+    @inject(GuildTranslator) private guildTranslator: GuildTranslator,
     @inject(DiTypes.shared.Logger) private logger: Logger,
     @inject(DiTypes.shared.Metrics) private metrics: Metrics,
   ) {}
@@ -321,7 +320,7 @@ export class VoiceChannelLifecycle {
   ): Promise<void> {
     const { guild } = member;
     const trigger = this.findChannel(guild, settings.triggerChannelId ?? "");
-    const t = this.translator.forLocale(resolveLocale(guild));
+    const t = await this.guildTranslator.forGuild(guild.id);
     await trigger
       ?.send(
         this.notifier.addPing(

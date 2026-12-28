@@ -1,15 +1,13 @@
 import { type Message, userMention } from "discord.js";
 import { inject, injectable } from "inversify";
-import { DiTypes } from "@/di/DiTypes.ts";
 import { SubmitCountUseCase } from "@/modules/counting/application/usecases/SubmitCountUseCase.ts";
-import type { Translator } from "@/shared/application/interfaces/Translator.ts";
+import { GuildTranslator } from "@/modules/guilds/application/services/GuildTranslator.ts";
 import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import { KeyedQueue } from "@/shared/kernel/lib/KeyedQueue.ts";
 import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 import { EventHandler } from "@/shared/presenter/discord/interfaces/handlers/EventHandler.ts";
-import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 import { VALIDATION_EMOJIS } from "@/shared/presenter/discord/lib/validationEmojis.ts";
 import {
   StatusMessage,
@@ -21,7 +19,7 @@ export class CountingMessageCreateEvent extends EventHandler<"messageCreate"> {
   readonly event = "messageCreate" as const;
   private readonly queue = new KeyedQueue();
   constructor(
-    @inject(DiTypes.shared.Translator) private translator: Translator,
+    @inject(GuildTranslator) private guildTranslator: GuildTranslator,
     @inject(SubmitCountUseCase) private submitCount: SubmitCountUseCase,
   ) {
     super();
@@ -56,19 +54,19 @@ export class CountingMessageCreateEvent extends EventHandler<"messageCreate"> {
       case "incorrect":
         await message.react(VALIDATION_EMOJIS.incorrect);
         await message.reply(
-          this.getIncorrectMessage(message, outcome.value).build(),
+          (await this.getIncorrectMessage(message, outcome.value)).build(),
         );
         break;
     }
     return okRes(undefined);
   }
 
-  private getIncorrectMessage(
+  private async getIncorrectMessage(
     message: Message<true>,
     outcome: { number: number; count: number; previousHighest: number },
-  ): StatusMessage {
+  ): Promise<StatusMessage> {
     const { number, count, previousHighest } = outcome;
-    const t = this.translator.forLocale(resolveLocale(message.guild));
+    const t = await this.guildTranslator.forGuild(message.guildId);
     const params = {
       user: userMention(message.author.id),
       number,

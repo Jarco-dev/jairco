@@ -56,6 +56,10 @@
       "model": "Guild",
       "namespace": "public"
     },
+    "GuildSettings": {
+      "model": "GuildSettings",
+      "namespace": "public"
+    },
     "Reminder": {
       "model": "Reminder",
       "namespace": "public"
@@ -1400,6 +1404,22 @@
                   "namespace": "public"
                 }
               },
+              "GuildSettings": {
+                "cardinality": "1:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "guildId"
+                  ]
+                },
+                "to": {
+                  "model": "GuildSettings",
+                  "namespace": "public"
+                }
+              },
               "Reminders": {
                 "cardinality": "1:N",
                 "on": {
@@ -1589,6 +1609,54 @@
               },
               "namespaceId": "public",
               "table": "Guild"
+            }
+          },
+          "GuildSettings": {
+            "fields": {
+              "guildId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "locale": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "Guild": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "guildId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Guild",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "guildId": {
+                  "column": "guildId"
+                },
+                "locale": {
+                  "column": "locale"
+                }
+              },
+              "namespaceId": "public",
+              "table": "GuildSettings"
             }
           },
           "Reminder": {
@@ -4000,6 +4068,53 @@
                 }
               ]
             },
+            "GuildSettings": {
+              "columns": {
+                "guildId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "locale": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "en-US"
+                  },
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "primaryKey": true
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "guildId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "GuildSettings"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Guild"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "guildId"
+                ]
+              },
+              "uniques": []
+            },
             "Reminder": {
               "columns": {
                 "channelDiscordId": {
@@ -5016,7 +5131,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "1d915635170cd64484d07817c6b0fdaa6bd0c596f7d70ff98b59ed16a2d7907c"
+    "storageHash": "26689d0a9a323887a9d98c570e523518df360ef44f106446f675071c54454b05"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

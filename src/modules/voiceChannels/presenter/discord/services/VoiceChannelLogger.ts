@@ -1,18 +1,15 @@
 import type { VoiceChannel } from "discord.js";
 import { inject, injectable } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
+import { GuildTranslator } from "@/modules/guilds/application/services/GuildTranslator.ts";
 import { GetVoiceChannelSettingsUseCase } from "@/modules/voiceChannels/application/usecases/GetVoiceChannelSettingsUseCase.ts";
 import { VoiceLogState } from "@/modules/voiceChannels/presenter/discord/states/VoiceLogState.ts";
 import type { DateProvider } from "@/shared/application/interfaces/DateProvider.ts";
 import type { TranslationCatalog } from "@/shared/application/interfaces/TranslationCatalog.ts";
-import type {
-  TranslationParams,
-  Translator,
-} from "@/shared/application/interfaces/Translator.ts";
+import type { TranslationParams } from "@/shared/application/interfaces/Translator.ts";
 import { StateService } from "@/shared/application/services/StateService.ts";
 import { KeyedQueue } from "@/shared/kernel/lib/KeyedQueue.ts";
 import { formatDate } from "@/shared/presenter/discord/lib/formatDate.ts";
-import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 
 type VoiceLogEvent = keyof TranslationCatalog["messages"]["voiceLog"];
 
@@ -25,7 +22,7 @@ export class VoiceChannelLogger {
     @inject(GetVoiceChannelSettingsUseCase)
     private getSettings: GetVoiceChannelSettingsUseCase,
     @inject(StateService) private states: StateService,
-    @inject(DiTypes.shared.Translator) private translator: Translator,
+    @inject(GuildTranslator) private guildTranslator: GuildTranslator,
     @inject(DiTypes.shared.DateProvider) private dates: DateProvider,
   ) {}
 
@@ -43,7 +40,7 @@ export class VoiceChannelLogger {
     const { logPresence, logActions } = settings.value;
     if (!(isPresence ? logPresence : logActions)) return;
 
-    const t = this.translator.forLocale(resolveLocale(channel.guild));
+    const t = await this.guildTranslator.forGuild(channel.guild.id);
     const line = `${time} ${t.get(`messages.voiceLog.${event}`, params)}`;
     await this.queue.run(channel.id, async () => {
       const lines = [...(await this.getLines(channel.id)), line];

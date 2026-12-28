@@ -96,7 +96,7 @@ src/
 
 | Module | Contains |
 | --- | --- |
-| `guilds`, `users`, `groups` | Stored servers and users, permission groups |
+| `guilds`, `users`, `groups` | Stored servers (including their default language) and users, permission groups |
 | `channels` | Sticker filter: on/off per server, and per channel |
 | `counting`, `wordSnake`, `cringe`, `welcome`, `calendar`, `reminders` | One feature each, including its own settings data and use cases |
 | `voiceChannels` | Personal voice channels: join to create, dashboard, moderation and join requests |
@@ -159,6 +159,11 @@ Adding a settings page:
 Groups have a hierarchy, enforced by `GroupActor` in the use cases: people only change groups with less access than they have, never their own highest group, and only give access that stays below their own. Administrators (the server owner, Discord administrators and people with the `Administrator` permission from a group) are above every group, and only they can give `ADMIN_PERMISSIONS` or change groups that have them.
 
 The client never pings anyone by default. Set `allowedMentions` on messages that should.
+
+## Languages
+
+- Replies to an interaction use the language of the user: `translator.forLocale(resolveLocale(i))`.
+- Everything else uses the default language of the server: `GuildTranslator.forGuild(guildId)`. It's set on the language page of `/settings overview` and is English until then. Never use `preferredLocale` of the server.
 
 ## Voice channels
 

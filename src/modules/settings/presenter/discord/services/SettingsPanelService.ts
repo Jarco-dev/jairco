@@ -16,6 +16,7 @@ import { GetCringeSettingsUseCase } from "@/modules/cringe/application/usecases/
 import { GetGroupsUseCase } from "@/modules/groups/application/usecases/GetGroupsUseCase.ts";
 import { GetGroupUseCase } from "@/modules/groups/application/usecases/GetGroupUseCase.ts";
 import { GetMemberPermissionsUseCase } from "@/modules/groups/application/usecases/GetMemberPermissionsUseCase.ts";
+import { GetGuildSettingsUseCase } from "@/modules/guilds/application/usecases/GetGuildSettingsUseCase.ts";
 import { GetRemindersSettingsUseCase } from "@/modules/reminders/application/usecases/GetRemindersSettingsUseCase.ts";
 import { GetRemindersUseCase } from "@/modules/reminders/application/usecases/GetRemindersUseCase.ts";
 import { GetReminderUseCase } from "@/modules/reminders/application/usecases/GetReminderUseCase.ts";
@@ -26,6 +27,7 @@ import { CringeSettingsMessage } from "@/modules/settings/presenter/discord/mess
 import { GroupMemberMessage } from "@/modules/settings/presenter/discord/messages/GroupMemberMessage.ts";
 import { GroupSettingsMessage } from "@/modules/settings/presenter/discord/messages/GroupSettingsMessage.ts";
 import { GroupsSettingsMessage } from "@/modules/settings/presenter/discord/messages/GroupsSettingsMessage.ts";
+import { LanguageSettingsMessage } from "@/modules/settings/presenter/discord/messages/LanguageSettingsMessage.ts";
 import { ReminderSettingsMessage } from "@/modules/settings/presenter/discord/messages/ReminderSettingsMessage.ts";
 import { RemindersSettingsMessage } from "@/modules/settings/presenter/discord/messages/RemindersSettingsMessage.ts";
 import { SettingsOverviewMessage } from "@/modules/settings/presenter/discord/messages/SettingsOverviewMessage.ts";
@@ -97,6 +99,8 @@ export class SettingsPanelService extends BasePanel<SettingsPanelData> {
     @inject(GetReminderUseCase) private getReminder: GetReminderUseCase,
     @inject(GetVoiceChannelSettingsUseCase)
     private getVoiceChannelSettings: GetVoiceChannelSettingsUseCase,
+    @inject(GetGuildSettingsUseCase)
+    private getGuildSettings: GetGuildSettingsUseCase,
     @inject(GetGroupsUseCase) private getGroups: GetGroupsUseCase,
     @inject(GetGroupUseCase) private getGroup: GetGroupUseCase,
     @inject(GetMemberPermissionsUseCase)
@@ -192,6 +196,13 @@ export class SettingsPanelService extends BasePanel<SettingsPanelData> {
         if (settings.isErr()) return errRes(settings.error);
         return okRes(
           new VoiceChannelsSettingsMessage(t, state.id, settings.value).build(),
+        );
+      }
+      case "language": {
+        const settings = await this.getGuildSettings.execute({ guildId });
+        if (settings.isErr()) return errRes(settings.error);
+        return okRes(
+          new LanguageSettingsMessage(t, state.id, settings.value).build(),
         );
       }
       case "groups":

@@ -1,13 +1,11 @@
 import { type Message, type PartialMessage, userMention } from "discord.js";
 import { inject, injectable } from "inversify";
-import { DiTypes } from "@/di/DiTypes.ts";
+import { GuildTranslator } from "@/modules/guilds/application/services/GuildTranslator.ts";
 import { GetCurrentWordUseCase } from "@/modules/wordSnake/application/usecases/GetCurrentWordUseCase.ts";
-import type { Translator } from "@/shared/application/interfaces/Translator.ts";
 import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
-import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 import {
   StatusMessage,
   StatusMessageType,
@@ -16,7 +14,7 @@ import {
 @injectable()
 export class ChangedWordAnnouncer {
   constructor(
-    @inject(DiTypes.shared.Translator) private translator: Translator,
+    @inject(GuildTranslator) private guildTranslator: GuildTranslator,
     @inject(GetCurrentWordUseCase)
     private getCurrentWord: GetCurrentWordUseCase,
   ) {}
@@ -34,7 +32,7 @@ export class ChangedWordAnnouncer {
     if (current.isErr()) return errRes(current.error);
     if (!current.value) return okRes(undefined);
 
-    const t = this.translator.forLocale(resolveLocale(message.guild));
+    const t = await this.guildTranslator.forGuild(message.guildId);
     await message.channel.send(
       new StatusMessage(
         t,

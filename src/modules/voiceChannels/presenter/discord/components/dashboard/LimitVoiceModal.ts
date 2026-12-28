@@ -7,6 +7,7 @@ import {
 } from "discord.js";
 import { inject, injectable } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
+import { GuildTranslator } from "@/modules/guilds/application/services/GuildTranslator.ts";
 import { VOICE_CHANNEL_RULES } from "@/modules/voiceChannels/domain/rules/VoiceChannelRules.ts";
 import type { VoiceDashboard } from "@/modules/voiceChannels/presenter/discord/interfaces/VoiceDashboard.ts";
 import { VoiceChannelLogger } from "@/modules/voiceChannels/presenter/discord/services/VoiceChannelLogger.ts";
@@ -39,6 +40,7 @@ export class LimitVoiceModal extends ModalHandler {
     private dashboard: VoiceDashboard,
     @inject(VoiceChannelLogger) private channelLogger: VoiceChannelLogger,
     @inject(DiTypes.shared.Translator) private translator: Translator,
+    @inject(GuildTranslator) private guildTranslator: GuildTranslator,
   ) {
     super();
   }
@@ -109,7 +111,7 @@ export class LimitVoiceModal extends ModalHandler {
     });
     if (applied.isErr()) return errRes(applied.error);
     if (applied.value) {
-      const serverT = this.translator.forLocale(resolveLocale(channel.guild));
+      const serverT = await this.guildTranslator.forGuild(channel.guild.id);
       await this.channelLogger.log(channel, "limited", {
         actor: userMention(actor.userId),
         limit: userLimit || serverT.get("messages.voice.unlimited"),

@@ -6,6 +6,7 @@ import { GetStickerFilterSettingsUseCase } from "@/modules/channels/application/
 import { GetCountingSettingsUseCase } from "@/modules/counting/application/usecases/GetCountingSettingsUseCase.ts";
 import { GetCringeSettingsUseCase } from "@/modules/cringe/application/usecases/GetCringeSettingsUseCase.ts";
 import { GetGroupsUseCase } from "@/modules/groups/application/usecases/GetGroupsUseCase.ts";
+import { GetGuildSettingsUseCase } from "@/modules/guilds/application/usecases/GetGuildSettingsUseCase.ts";
 import { GetRemindersSettingsUseCase } from "@/modules/reminders/application/usecases/GetRemindersSettingsUseCase.ts";
 import { GetRemindersUseCase } from "@/modules/reminders/application/usecases/GetRemindersUseCase.ts";
 import { REMINDER_RULES } from "@/modules/reminders/domain/rules/ReminderRules.ts";
@@ -18,6 +19,7 @@ import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
 import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
+import { LOCALE_NAMES } from "@/shared/kernel/values/locales.ts";
 
 export interface SettingsSummary {
   page: SettingsPage;
@@ -47,6 +49,8 @@ export class SettingsSummaryService {
     @inject(GetRemindersUseCase) private getReminders: GetRemindersUseCase,
     @inject(GetVoiceChannelSettingsUseCase)
     private getVoiceChannelSettings: GetVoiceChannelSettingsUseCase,
+    @inject(GetGuildSettingsUseCase)
+    private getGuildSettings: GetGuildSettingsUseCase,
     @inject(GetGroupsUseCase) private getGroups: GetGroupsUseCase,
   ) {}
 
@@ -148,6 +152,11 @@ export class SettingsSummaryService {
             ? channelMention(triggerChannelId)
             : t.get("messages.settingsOverview.noChannel"),
         ]);
+      }
+      case "language": {
+        const settings = await this.getGuildSettings.execute({ guildId });
+        if (settings.isErr()) return errRes(settings.error);
+        return okRes([LOCALE_NAMES[settings.value.locale]]);
       }
       case "groups": {
         const groups = await this.getGroups.execute({ guildId });

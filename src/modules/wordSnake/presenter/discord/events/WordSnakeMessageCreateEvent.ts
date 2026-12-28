@@ -1,12 +1,11 @@
 import { type Message, userMention } from "discord.js";
 import { inject, injectable } from "inversify";
-import { DiTypes } from "@/di/DiTypes.ts";
+import { GuildTranslator } from "@/modules/guilds/application/services/GuildTranslator.ts";
 import type { SubmitWordOutput } from "@/modules/wordSnake/application/dtos/SubmitWordDto.ts";
 import { SubmitWordUseCase } from "@/modules/wordSnake/application/usecases/SubmitWordUseCase.ts";
 import type {
   LocaleTranslator,
   TranslationKey,
-  Translator,
 } from "@/shared/application/interfaces/Translator.ts";
 import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
@@ -14,7 +13,6 @@ import { KeyedQueue } from "@/shared/kernel/lib/KeyedQueue.ts";
 import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 import { EventHandler } from "@/shared/presenter/discord/interfaces/handlers/EventHandler.ts";
-import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 import { VALIDATION_EMOJIS } from "@/shared/presenter/discord/lib/validationEmojis.ts";
 import {
   StatusMessage,
@@ -28,7 +26,7 @@ export class WordSnakeMessageCreateEvent extends EventHandler<"messageCreate"> {
   readonly event = "messageCreate" as const;
   private readonly queue = new KeyedQueue();
   constructor(
-    @inject(DiTypes.shared.Translator) private translator: Translator,
+    @inject(GuildTranslator) private guildTranslator: GuildTranslator,
     @inject(SubmitWordUseCase) private submitWord: SubmitWordUseCase,
   ) {
     super();
@@ -51,7 +49,8 @@ export class WordSnakeMessageCreateEvent extends EventHandler<"messageCreate"> {
     });
     if (outcome.isErr()) return errRes(outcome.error);
 
-    const t = this.translator.forLocale(resolveLocale(message.guild));
+    // Most messages don't get a reply, so this is only looked up when needed
+    const getTranslator = () => this.guildTranslator.forGuild(message.guildId);
     switch (outcome.value.type) {
       case "ignored":
         break;
@@ -62,7 +61,7 @@ export class WordSnakeMessageCreateEvent extends EventHandler<"messageCreate"> {
       case "unavailable":
         await this.sendTemporary(
           message,
-          t,
+          await getTranslator(),
           `messages.wordSnake.${outcome.value.type}`,
         );
         await message.delete();
@@ -71,7 +70,7 @@ export class WordSnakeMessageCreateEvent extends EventHandler<"messageCreate"> {
         await message.react(VALIDATION_EMOJIS.incorrect);
         await message.reply(
           new StatusMessage(
-            t,
+            await getTranslator(),
             StatusMessageType.Warning,
             "messages.wordSnake.invalidFirst.description",
             undefined,
@@ -88,7 +87,11 @@ export class WordSnakeMessageCreateEvent extends EventHandler<"messageCreate"> {
       case "incorrect":
         await message.react(VALIDATION_EMOJIS.incorrect);
         await message.reply(
-          this.getIncorrectMessage(message, t, outcome.value).build(),
+          this.getIncorrectMessage(
+            message,
+            await getTranslator(),
+            outcome.value,
+          ).build(),
         );
         break;
     }

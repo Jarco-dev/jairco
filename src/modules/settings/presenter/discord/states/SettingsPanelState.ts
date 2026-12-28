@@ -10,6 +10,7 @@ export const SETTINGS_PAGES = [
   "stickerFilter",
   "reminders",
   "voiceChannels",
+  "language",
   "groups",
 ] as const;
 

@@ -10,6 +10,7 @@ model Guild {
   Groups   Group[]
   Channels Channel[]
 
+  GuildSettings     GuildSettings?
   CountingSettings  CountingSettings?
   WordSnakeSettings WordSnakeSettings?
   CringeSettings    CringeSettings?

@@ -49,6 +49,7 @@ export const enUS: TranslationCatalog = {
     ConfigureVoiceChannels: "Configure voice channels",
     ManageVoiceChannels: "Manage voice channels",
     BypassVoiceModeration: "Can't be kicked or banned from voice",
+    ManageLanguage: "Manage language",
   },
   commandsConfig: {
     settings: {
@@ -224,6 +225,11 @@ export const enUS: TranslationCatalog = {
       groups: "Groups: {{count}}",
       deletesOldEvents: "Deletes old events",
       keepsOldEvents: "Keeps old events",
+    },
+    languageSettings: {
+      title: "Language",
+      description:
+        "The default language of the bot in this server. Replies to you are in your own Discord language, if I support it.",
     },
     stickerFilterSettings: {
       title: "Sticker filter",

@@ -6,6 +6,7 @@ import {
 } from "discord.js";
 import { inject, injectable } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
+import { GuildTranslator } from "@/modules/guilds/application/services/GuildTranslator.ts";
 import { GetVoiceChannelSettingsUseCase } from "@/modules/voiceChannels/application/usecases/GetVoiceChannelSettingsUseCase.ts";
 import { GetVoiceChannelUseCase } from "@/modules/voiceChannels/application/usecases/GetVoiceChannelUseCase.ts";
 import { RestoreVoiceChannelUseCase } from "@/modules/voiceChannels/application/usecases/RestoreVoiceChannelUseCase.ts";
@@ -25,10 +26,8 @@ import {
 import { getPresentIds } from "@/modules/voiceChannels/presenter/discord/lib/voicePresence.ts";
 import { VoiceDashboardMessage } from "@/modules/voiceChannels/presenter/discord/messages/VoiceDashboardMessage.ts";
 import type { Logger } from "@/shared/application/interfaces/Logger.ts";
-import type { Translator } from "@/shared/application/interfaces/Translator.ts";
 import { KeyedQueue } from "@/shared/kernel/lib/KeyedQueue.ts";
 import type { MessageResponse } from "@/shared/presenter/discord/interfaces/messages/MessageResponse.ts";
-import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 @injectable()
 export class VoiceChannelSyncService implements VoiceChannelSync {
   private readonly queue = new KeyedQueue();
@@ -43,7 +42,7 @@ export class VoiceChannelSyncService implements VoiceChannelSync {
     private getSettings: GetVoiceChannelSettingsUseCase,
     @inject(SetVoiceDashboardMessageUseCase)
     private setDashboardMessage: SetVoiceDashboardMessageUseCase,
-    @inject(DiTypes.shared.Translator) private translator: Translator,
+    @inject(GuildTranslator) private guildTranslator: GuildTranslator,
     @inject(DiTypes.shared.Logger) private logger: Logger,
   ) {}
 
@@ -136,7 +135,7 @@ export class VoiceChannelSyncService implements VoiceChannelSync {
     });
     if (settings.isErr()) throw settings.error;
     const message = new VoiceDashboardMessage(
-      this.translator.forLocale(resolveLocale(channel.guild)),
+      await this.guildTranslator.forGuild(channel.guild.id),
       stored,
       {
         name: channel.name,

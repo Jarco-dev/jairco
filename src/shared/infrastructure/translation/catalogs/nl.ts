@@ -50,6 +50,7 @@ export const nl: TranslationCatalog = {
     ConfigureVoiceChannels: "Configureer spraakkanalen",
     ManageVoiceChannels: "Beheer spraakkanalen",
     BypassVoiceModeration: "Kan niet uit spraak gezet worden",
+    ManageLanguage: "Beheer taal",
   },
   commandsConfig: {
     settings: {
@@ -229,6 +230,11 @@ export const nl: TranslationCatalog = {
       groups: "Groepen: {{count}}",
       deletesOldEvents: "Verwijdert oude evenementen",
       keepsOldEvents: "Bewaart oude evenementen",
+    },
+    languageSettings: {
+      title: "Taal",
+      description:
+        "De standaardtaal van de bot in deze server. Antwoorden aan jou zijn in je eigen Discord taal, als ik die ondersteun.",
     },
     stickerFilterSettings: {
       title: "Sticker filter",

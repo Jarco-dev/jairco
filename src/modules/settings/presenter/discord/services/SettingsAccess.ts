@@ -21,6 +21,7 @@ const PAGE_PERMISSIONS: Record<SettingsPage, AppPermissionString[]> = {
   stickerFilter: ["ManageStickerFilter"],
   reminders: ["ManageReminders"],
   voiceChannels: ["ConfigureVoiceChannels"],
+  language: ["ManageLanguage"],
   groups: ["ManageGroups"],
 };
 

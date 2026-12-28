@@ -1,8 +1,8 @@
 import type { TranslationCatalog } from "@/shared/application/interfaces/TranslationCatalog.ts";
-import type { SupportedLocale } from "@/shared/application/translation/locales.ts";
 import type { DotPaths } from "@/shared/kernel/types/DotPaths.ts";
 import type { DotPrefixes } from "@/shared/kernel/types/DotPrefixes.ts";
 import type { DotValue } from "@/shared/kernel/types/DotValue.ts";
+import type { SupportedLocale } from "@/shared/kernel/values/locales.ts";
 
 export type TranslationKey = DotPaths<TranslationCatalog>;
 
