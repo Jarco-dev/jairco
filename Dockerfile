@@ -1,43 +1,45 @@
-FROM node:20.15.1-alpine AS base
+FROM node:26-alpine AS base
 
 WORKDIR /usr/src/app
 
 FROM base AS deps
 
 COPY package*.json ./
-COPY ./prisma ./prisma
 
-RUN apk add --no-cache python3 make g++
 RUN npm ci
-RUN npx prisma generate
 
-FROM deps AS development
+FROM base AS development
 
-RUN rm -rf ./prisma
-RUN apk add --no-cache bash
+COPY --from=deps --chown=node:node /usr/src/app/node_modules ./node_modules
+COPY --chown=node:node package*.json tsconfig.json ./
 
 USER node
 
-CMD npx prisma migrate deploy && npm run dev
+# src/ is bind-mounted, so the contract is emitted at start rather than baked in.
+# prisma:update refuses to start when a change would lose data; run it by hand then
+CMD ["sh", "-c", "npm run prisma:emit && npm run prisma:update --- --no-interactive && exec npm run dev"]
 
 FROM deps AS build
 
+COPY tsconfig.json ./
 COPY ./src ./src
-COPY tsconfig.json ./tsconfig.json
 
+RUN npm run prisma:emit
 RUN npm run build
 
 FROM base AS production
 
-RUN mkdir storage
-RUN chown -R node:node /usr/src/app
+ENV NODE_ENV=production
+
+COPY --chown=node:node package*.json ./
+COPY --from=deps --chown=node:node /usr/src/app/node_modules ./node_modules
+COPY --from=build --chown=node:node /usr/src/app/dist ./dist
+COPY --from=build --chown=node:node /usr/src/app/src/shared/infrastructure/persistence/prisma/generated ./src/shared/infrastructure/persistence/prisma/generated
+COPY --from=build --chown=node:node /usr/src/app/src/shared/infrastructure/persistence/prisma/migrations ./src/shared/infrastructure/persistence/prisma/migrations
+COPY --from=build --chown=node:node /usr/src/app/src/shared/infrastructure/persistence/prisma/prismaConfig.ts ./src/shared/infrastructure/persistence/prisma/prismaConfig.ts
 
 USER node
 
-COPY package.json .
-COPY ./prisma ./prisma
-COPY ./lang ./lang
-COPY --from=deps /usr/src/app/node_modules ./node_modules
-COPY --from=build /usr/src/app/dist ./dist
-
-CMD npx prisma migrate deploy && npm run start
+# exec form + `exec` so node replaces the shell and actually receives SIGTERM,
+# which src/index.ts uses to shut down the client and Prisma cleanly
+CMD ["sh", "-c", "npm run prisma:migrate --- --no-interactive && exec node ./dist/shared/presenter/discord/index.js"]

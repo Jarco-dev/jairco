@@ -1,0 +1,19 @@
+// use prisma-8
+
+model Cringe {
+  id               Int      @id @default(autoincrement())
+  guildId          Int
+  givenById        Int
+  receivedById     Int
+  channelDiscordId String?
+  messageDiscordId String?  @unique
+  messageContent   String?
+  createdAt        DateTime
+
+  Guild      Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  GivenBy    User  @relation("CringeGivenBy", fields: [givenById], references: [id])
+  ReceivedBy User  @relation("CringeReceivedBy", fields: [receivedById], references: [id])
+
+  @@index([guildId, givenById])
+  @@index([guildId, receivedById])
+}

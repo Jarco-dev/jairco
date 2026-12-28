@@ -1,0 +1,17 @@
+// use prisma-8
+
+model Reminder {
+  id               Int      @id @default(autoincrement())
+  guildId          Int
+  channelDiscordId String
+  roleDiscordId    String?
+  message          String
+  cronExpression   String
+  nextRunAt        DateTime
+  createdAt        DateTime
+  updatedAt        DateTime
+
+  Guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@index([nextRunAt])
+}

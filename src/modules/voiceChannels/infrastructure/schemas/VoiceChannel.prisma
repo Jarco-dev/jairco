@@ -1,0 +1,19 @@
+// use prisma-8
+
+model VoiceChannel {
+  id                 Int       @id @default(autoincrement())
+  guildId            Int
+  discordId          String    @unique
+  ownerId            Int
+  ownerLeftAt        DateTime?
+  locked             Boolean   @default(false)
+  hidden             Boolean   @default(false)
+  dashboardMessageId String?
+  createdAt          DateTime
+
+  Guild   Guild                @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  Owner   User                 @relation(fields: [ownerId], references: [id])
+  Members VoiceChannelMember[]
+
+  @@unique([guildId, ownerId])
+}

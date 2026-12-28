@@ -1,0 +1,10 @@
+// use prisma-8
+
+model CountingGame {
+  guildId              Int     @id
+  currentCount         Int     @default(0)
+  highestCount         Int     @default(0)
+  currentUserDiscordId String?
+
+  Guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+}

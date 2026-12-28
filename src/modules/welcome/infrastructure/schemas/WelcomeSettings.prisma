@@ -1,0 +1,10 @@
+// use prisma-8
+
+model WelcomeSettings {
+  guildId   Int     @id
+  enabled   Boolean @default(false)
+  channelId String?
+  message   String?
+
+  Guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+}
