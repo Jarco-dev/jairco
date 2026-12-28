@@ -1,0 +1,13 @@
+// use prisma-8
+
+model VoiceChannelMember {
+  voiceChannelId Int
+  userId         Int
+  access         String
+
+  VoiceChannel VoiceChannel @relation(fields: [voiceChannelId], references: [id], onDelete: Cascade)
+  User         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([voiceChannelId, userId])
+  @@index([userId])
+}

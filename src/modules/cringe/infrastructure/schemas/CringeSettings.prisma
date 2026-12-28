@@ -1,0 +1,8 @@
+// use prisma-8
+
+model CringeSettings {
+  guildId Int     @id
+  enabled Boolean @default(false)
+
+  Guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+}

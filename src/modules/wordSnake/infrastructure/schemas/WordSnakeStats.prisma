@@ -1,0 +1,13 @@
+// use prisma-8
+
+model WordSnakeStats {
+  guildId   Int
+  userId    Int
+  correct   Int @default(0)
+  incorrect Int @default(0)
+
+  Guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  User  User  @relation(fields: [userId], references: [id])
+
+  @@id([guildId, userId])
+}

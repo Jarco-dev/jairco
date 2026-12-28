@@ -1,0 +1,15 @@
+// use prisma-8
+
+model Role {
+  id        Int      @id @default(autoincrement())
+  discordId String   @unique
+  guildId   Int
+  createdAt DateTime
+  updatedAt DateTime
+
+  Guild  Guild   @relation(fields: [guildId], references: [id])
+  Groups     Group[]
+  GroupRoles GroupRole[]
+
+  @@unique([guildId, discordId])
+}
