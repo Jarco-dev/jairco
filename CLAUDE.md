@@ -168,6 +168,7 @@ The client never pings anyone by default. Set `allowedMentions` on messages that
 ## Voice channels
 
 - `VoiceContextResolver` is the only way to get a channel to change: people can only change the personal channel they are in, including people with `ManageVoiceChannels`.
+- People with `ManageVoiceChannels` have the rights of the owner, so they can claim or transfer a channel while the owner is in the call. Everyone else can only claim it once the owner has left.
 - Bans aren't stored. A banned user is a member overwrite in Discord that denies `Connect` (`getBannedIds`). Admins, the whitelist, locked and hidden are stored.
 - After changing a stored channel, call `VoiceDashboard.update` (from its components) or `VoiceChannelSync.sync`. They rebuild all permissions from the category (`buildVoiceOverwrites`) and update the dashboard in the side chat, so never change overwrites directly. Pass the channel from before the change as `previous`: when Discord refuses, the change is undone and the dashboard stays as it was.
 - The dashboard in the side chat is shared and doesn't expire, so it isn't a `BasePanel`. Other voice panels expire after 15 minutes (`VoiceContextResolver`). Its components use the Discord ID of the channel as `stateId`.

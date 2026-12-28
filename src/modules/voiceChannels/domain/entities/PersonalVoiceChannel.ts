@@ -162,17 +162,18 @@ export class PersonalVoiceChannel {
   ): ClaimVoiceChannelOutcome {
     const { presentIds, now, delayMinutes } = context;
     if (this.isOwner(user.discordId)) return { type: "alreadyOwner" };
-    // Nobody can take the channel from an owner who is in the call, not even managers
-    const claimableAt = this.getClaimableAt(delayMinutes);
-    if (presentIds.includes(this.props.owner.discordId) || !claimableAt)
-      return { type: "ownerPresent" };
+    // Only managers can take the channel from an owner who is in the call
+    if (!actor.isManager) {
+      const claimableAt = this.getClaimableAt(delayMinutes);
+      if (presentIds.includes(this.props.owner.discordId) || !claimableAt)
+        return { type: "ownerPresent" };
 
-    const hasPriority =
-      actor.isManager ||
-      this.isAdmin(user.discordId) ||
-      !presentIds.some((userId) => this.isAdmin(userId));
-    if (!hasPriority && now < claimableAt)
-      return { type: "tooEarly", claimableAt };
+      const hasPriority =
+        this.isAdmin(user.discordId) ||
+        !presentIds.some((userId) => this.isAdmin(userId));
+      if (!hasPriority && now < claimableAt)
+        return { type: "tooEarly", claimableAt };
+    }
     this.setOwner(user);
     return { type: "claimed" };
   }
