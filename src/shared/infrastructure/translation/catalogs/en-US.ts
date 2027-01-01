@@ -553,6 +553,10 @@ export const enUS: TranslationCatalog = {
       claim: "Claim",
       name: "Name",
       limitDescription: "0 to {{max}}, 0 means unlimited",
+      limitSaveHint: "The limit only changes when you save it",
+      customLimit: "Custom…",
+      saveLimit: "Save",
+      limitSaved: "The user limit is now: {{limit}}",
       invalidLimit: "The user limit has to be a whole number from 0 to {{max}}",
       renameLimit:
         "Discord only allows {{max}} renames per 10 minutes, try again {{time}}",

@@ -1,17 +1,16 @@
 import {
-  LabelBuilder,
-  ModalBuilder,
-  type ModalSubmitInteraction,
-  TextInputStyle,
+  ButtonBuilder,
+  type ButtonInteraction,
+  ButtonStyle,
   userMention,
 } from "discord.js";
 import { inject, injectable } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
 import { GuildTranslator } from "@/modules/guilds/application/services/GuildTranslator.ts";
-import { VOICE_CHANNEL_RULES } from "@/modules/voiceChannels/domain/rules/VoiceChannelRules.ts";
 import type { VoiceDashboard } from "@/modules/voiceChannels/presenter/discord/interfaces/VoiceDashboard.ts";
 import { VoiceChannelLogger } from "@/modules/voiceChannels/presenter/discord/services/VoiceChannelLogger.ts";
 import { VoiceContextResolver } from "@/modules/voiceChannels/presenter/discord/services/VoiceContextResolver.ts";
+import type { VoiceLimitPanelData } from "@/modules/voiceChannels/presenter/discord/states/VoiceLimitPanelState.ts";
 import type {
   LocaleTranslator,
   Translator,
@@ -24,17 +23,23 @@ import {
   type AppBitFieldResolvable,
   AppPermissionBitField,
 } from "@/shared/kernel/values/AppPermissionBitField.ts";
-import { ModalHandler } from "@/shared/presenter/discord/interfaces/handlers/ComponentHandler.ts";
+import { ButtonHandler } from "@/shared/presenter/discord/interfaces/handlers/ComponentHandler.ts";
+import type { Panel } from "@/shared/presenter/discord/interfaces/Panel.ts";
 import { CustomId } from "@/shared/presenter/discord/lib/CustomId.ts";
-import { replyStatus } from "@/shared/presenter/discord/lib/replyStatus.ts";
 import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
-import { StatusMessageType } from "@/shared/presenter/discord/messages/shared/StatusMessage.ts";
+import {
+  StatusMessage,
+  StatusMessageType,
+} from "@/shared/presenter/discord/messages/shared/StatusMessage.ts";
+
 @injectable()
-export class LimitVoiceModal extends ModalHandler {
-  static readonly NAME = "limitVoiceModal";
-  readonly name = LimitVoiceModal.NAME;
+export class SaveVoiceLimitButton extends ButtonHandler {
+  static readonly NAME = "saveVoiceLimit";
+  readonly name = SaveVoiceLimitButton.NAME;
 
   constructor(
+    @inject(DiTypes.voiceChannels.VoiceLimitPanel)
+    private panel: Panel<VoiceLimitPanelData>,
     @inject(VoiceContextResolver) private contexts: VoiceContextResolver,
     @inject(DiTypes.voiceChannels.VoiceDashboard)
     private dashboard: VoiceDashboard,
@@ -45,35 +50,15 @@ export class LimitVoiceModal extends ModalHandler {
     super();
   }
 
-  static build(
-    t: LocaleTranslator,
-    channelId?: string,
-    userLimit = 0,
-  ): ModalBuilder {
-    return new ModalBuilder()
-      .setCustomId(CustomId.encode(LimitVoiceModal.NAME, channelId).encoded)
-      .setTitle(t.get("messages.voice.limit"))
-      .addLabelComponents(
-        new LabelBuilder()
-          .setLabel(t.get("messages.voice.limit"))
-          .setDescription(
-            t.get("messages.voice.limitDescription", {
-              max: VOICE_CHANNEL_RULES.MAX_USER_LIMIT,
-            }),
-          )
-          .setTextInputComponent((input) =>
-            input
-              .setCustomId("limit")
-              .setStyle(TextInputStyle.Short)
-              .setMaxLength(2)
-              .setRequired(true)
-              .setValue(String(userLimit)),
-          ),
-      );
+  static build(t: LocaleTranslator, stateId?: string): ButtonBuilder {
+    return new ButtonBuilder()
+      .setCustomId(CustomId.encode(SaveVoiceLimitButton.NAME, stateId).encoded)
+      .setLabel(t.get("messages.voice.saveLimit"))
+      .setStyle(ButtonStyle.Success);
   }
 
-  getBuilder(t: LocaleTranslator, channelId?: string): ModalBuilder {
-    return LimitVoiceModal.build(t, channelId);
+  getBuilder(t: LocaleTranslator, stateId?: string): ButtonBuilder {
+    return SaveVoiceLimitButton.build(t, stateId);
   }
 
   getUseState(): boolean {
@@ -86,37 +71,37 @@ export class LimitVoiceModal extends ModalHandler {
   }
 
   async handle(
-    i: ModalSubmitInteraction,
-    channelId?: string,
+    i: ButtonInteraction,
+    stateId?: string,
   ): Promise<ResultType<void, AppError>> {
+    const state = await this.panel.getState(i, stateId);
+    if (state.isErr()) return errRes(state.error);
+    const { channelId, userLimit } = state.value.data;
+    // They can lose access or leave after opening the panel
     const context = await this.contexts.getManaged(i, channelId);
     if (context.isErr()) return errRes(context.error);
-    const t = this.translator.forLocale(resolveLocale(i));
-    const { channel, actor } = context.value;
-    const input = i.fields.getTextInputValue("limit").trim();
-    if (!/^\d{1,2}$/.test(input)) {
-      await replyStatus(
-        i,
-        t,
-        StatusMessageType.Error,
-        "messages.voice.invalidLimit",
-        { max: VOICE_CHANNEL_RULES.MAX_USER_LIMIT },
-      );
-      return okRes(undefined);
-    }
 
-    const userLimit = Number(input);
+    const { channel, actor } = context.value;
     const applied = await this.dashboard.update(i, channel, {
+      view: "none",
       apply: () => channel.setUserLimit(userLimit),
     });
     if (applied.isErr()) return errRes(applied.error);
-    if (applied.value) {
-      const serverT = await this.guildTranslator.forGuild(channel.guild.id);
-      await this.channelLogger.log(channel, "limited", {
-        actor: userMention(actor.userId),
-        limit: userLimit || serverT.get("messages.voice.unlimited"),
-      });
-    }
+    if (!applied.value) return okRes(undefined);
+
+    const t = this.translator.forLocale(resolveLocale(i));
+    const { components } = new StatusMessage(
+      t,
+      StatusMessageType.Success,
+      "messages.voice.limitSaved",
+      { limit: userLimit || t.get("messages.voice.unlimited") },
+    ).build();
+    await i.editReply({ components });
+    const serverT = await this.guildTranslator.forGuild(channel.guild.id);
+    await this.channelLogger.log(channel, "limited", {
+      actor: userMention(actor.userId),
+      limit: userLimit || serverT.get("messages.voice.unlimited"),
+    });
     return okRes(undefined);
   }
 }
