@@ -14,12 +14,6 @@ services:
             POSTGRES_PASSWORD: password
             POSTGRES_DATABASE: discord-bot
 
-            POSTGRES_SHADOW_HOST: postgres-shadow
-            POSTGRES_SHADOW_PORT: 5432
-            POSTGRES_SHADOW_USER: prisma
-            POSTGRES_SHADOW_PASSWORD: password
-            POSTGRES_SHADOW_DATABASE: shadow
-
             REDIS_HOST: redis
             REDIS_PORT: 6379
             REDIS_PASSWORD: password
@@ -31,8 +25,6 @@ services:
             - "./tsconfig.json:/usr/src/app/tsconfig.json"
         depends_on:
             postgres:
-                condition: service_healthy
-            postgres-shadow:
                 condition: service_healthy
             redis:
                 condition: service_healthy
@@ -52,23 +44,6 @@ services:
             - "5432:5432"
         healthcheck:
             test: ["CMD-SHELL", "pg_isready -U prisma -d discord-bot"]
-            interval: 5s
-            timeout: 5s
-            retries: 10
-        networks:
-            - backend
-
-    postgres-shadow:
-        image: postgres:17
-        restart: unless-stopped
-        environment:
-            POSTGRES_USER: prisma
-            POSTGRES_PASSWORD: password
-            POSTGRES_DB: shadow
-        ports:
-            - "5433:5432"
-        healthcheck:
-            test: ["CMD-SHELL", "pg_isready -U prisma -d shadow"]
             interval: 5s
             timeout: 5s
             retries: 10
