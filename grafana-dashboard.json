@@ -193,8 +193,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "dtdurations",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -262,8 +274,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -331,8 +355,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -414,9 +450,20 @@
                   "index": 1
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 2
+                }
+              }
             }
           ],
-          "noValue": "0",
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -502,9 +549,20 @@
                   "index": 1
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 2
+                }
+              }
             }
           ],
-          "noValue": "0",
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -590,9 +648,20 @@
                   "index": 1
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 2
+                }
+              }
             }
           ],
-          "noValue": "0",
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -667,8 +736,20 @@
           "unit": "percent",
           "min": 0,
           "max": 100,
-          "noValue": "0",
-          "mappings": [],
+          "noValue": "Offline",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
           "color": {
             "mode": "thresholds"
           },
@@ -745,8 +826,20 @@
           "unit": "none",
           "min": 0,
           "max": 50,
-          "noValue": "0",
-          "mappings": [],
+          "noValue": "Offline",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
           "color": {
             "mode": "thresholds"
           },
@@ -814,8 +907,20 @@
           "unit": "none",
           "min": 0,
           "max": 50,
-          "noValue": "0",
-          "mappings": [],
+          "noValue": "Offline",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
           "color": {
             "mode": "thresholds"
           },
@@ -883,8 +988,20 @@
           "unit": "decbytes",
           "min": 0,
           "max": 256000000,
-          "noValue": "0",
-          "mappings": [],
+          "noValue": "Offline",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
           "color": {
             "mode": "thresholds"
           },
@@ -961,8 +1078,20 @@
           "unit": "ms",
           "min": 0,
           "max": 500,
-          "noValue": "0",
-          "mappings": [],
+          "noValue": "Offline",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
           "color": {
             "mode": "thresholds"
           },
@@ -1039,8 +1168,20 @@
           "unit": "none",
           "min": 0,
           "max": 10,
-          "noValue": "0",
-          "mappings": [],
+          "noValue": "Offline",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
           "color": {
             "mode": "thresholds"
           },
@@ -3516,9 +3657,20 @@
                   "index": 1
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 2
+                }
+              }
             }
           ],
-          "noValue": "0",
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -3587,8 +3739,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -3657,8 +3821,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -3727,8 +3903,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -3797,8 +3985,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -3867,8 +4067,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -4185,9 +4397,20 @@
                   "index": 1
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 2
+                }
+              }
             }
           ],
-          "noValue": "0",
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -4256,8 +4479,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -4326,8 +4561,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -4396,8 +4643,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -4698,9 +4957,20 @@
                   "index": 1
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 2
+                }
+              }
             }
           ],
-          "noValue": "0",
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -4769,8 +5039,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -4839,8 +5121,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -4909,8 +5203,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -5286,9 +5592,20 @@
                   "index": 1
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 2
+                }
+              }
             }
           ],
-          "noValue": "0",
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -5357,8 +5674,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -5546,9 +5875,20 @@
                   "index": 1
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 2
+                }
+              }
             }
           ],
-          "noValue": "0",
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -5617,8 +5957,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -5822,9 +6174,20 @@
                   "index": 1
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 2
+                }
+              }
             }
           ],
-          "noValue": "0",
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -5893,8 +6256,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -6098,9 +6473,20 @@
                   "index": 1
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 2
+                }
+              }
             }
           ],
-          "noValue": "0",
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -6169,8 +6555,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -6369,9 +6767,20 @@
                   "index": 1
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 2
+                }
+              }
             }
           ],
-          "noValue": "0",
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },
@@ -6440,8 +6849,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "mappings": [],
-          "noValue": "0",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Offline",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "noValue": "Offline",
           "color": {
             "mode": "thresholds"
           },

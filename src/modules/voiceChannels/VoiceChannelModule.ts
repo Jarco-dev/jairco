@@ -28,17 +28,22 @@ import { PrismaVoiceChannelSettingsRepository } from "@/modules/voiceChannels/in
 import { BanVoiceContextMenu } from "@/modules/voiceChannels/presenter/discord/commands/BanVoiceContextMenu.ts";
 import { KickVoiceContextMenu } from "@/modules/voiceChannels/presenter/discord/commands/KickVoiceContextMenu.ts";
 import { OpenVoiceDashboardCommand } from "@/modules/voiceChannels/presenter/discord/commands/OpenVoiceDashboardCommand.ts";
+import { OpenVoiceHelpCommand } from "@/modules/voiceChannels/presenter/discord/commands/OpenVoiceHelpCommand.ts";
 import { OpenVoiceLogsCommand } from "@/modules/voiceChannels/presenter/discord/commands/OpenVoiceLogsCommand.ts";
 import { RequestVoiceCommand } from "@/modules/voiceChannels/presenter/discord/commands/RequestVoiceCommand.ts";
 import { ClaimVoiceButton } from "@/modules/voiceChannels/presenter/discord/components/dashboard/ClaimVoiceButton.ts";
 import { LimitVoiceButton } from "@/modules/voiceChannels/presenter/discord/components/dashboard/LimitVoiceButton.ts";
-import { LimitVoiceModal } from "@/modules/voiceChannels/presenter/discord/components/dashboard/LimitVoiceModal.ts";
 import { OpenVoicePeopleButton } from "@/modules/voiceChannels/presenter/discord/components/dashboard/OpenVoicePeopleButton.ts";
 import { OpenVoiceTransferButton } from "@/modules/voiceChannels/presenter/discord/components/dashboard/OpenVoiceTransferButton.ts";
 import { RenameVoiceButton } from "@/modules/voiceChannels/presenter/discord/components/dashboard/RenameVoiceButton.ts";
 import { RenameVoiceModal } from "@/modules/voiceChannels/presenter/discord/components/dashboard/RenameVoiceModal.ts";
 import { ToggleVoiceHideButton } from "@/modules/voiceChannels/presenter/discord/components/dashboard/ToggleVoiceHideButton.ts";
 import { ToggleVoiceLockButton } from "@/modules/voiceChannels/presenter/discord/components/dashboard/ToggleVoiceLockButton.ts";
+import { CustomVoiceLimitButton } from "@/modules/voiceChannels/presenter/discord/components/limit/CustomVoiceLimitButton.ts";
+import { DecreaseVoiceLimitButton } from "@/modules/voiceChannels/presenter/discord/components/limit/DecreaseVoiceLimitButton.ts";
+import { IncreaseVoiceLimitButton } from "@/modules/voiceChannels/presenter/discord/components/limit/IncreaseVoiceLimitButton.ts";
+import { LimitVoiceModal } from "@/modules/voiceChannels/presenter/discord/components/limit/LimitVoiceModal.ts";
+import { SaveVoiceLimitButton } from "@/modules/voiceChannels/presenter/discord/components/limit/SaveVoiceLimitButton.ts";
 import { VoiceLogNextPageButton } from "@/modules/voiceChannels/presenter/discord/components/logs/VoiceLogNextPageButton.ts";
 import { VoiceLogPageSelectButton } from "@/modules/voiceChannels/presenter/discord/components/logs/VoiceLogPageSelectButton.ts";
 import { VoiceLogPageSelectModal } from "@/modules/voiceChannels/presenter/discord/components/logs/VoiceLogPageSelectModal.ts";
@@ -65,11 +70,13 @@ import { VoiceChannelSyncService } from "@/modules/voiceChannels/presenter/disco
 import { VoiceContextResolver } from "@/modules/voiceChannels/presenter/discord/services/VoiceContextResolver.ts";
 import { VoiceDashboardService } from "@/modules/voiceChannels/presenter/discord/services/VoiceDashboardService.ts";
 import { VoiceJoinRequesterService } from "@/modules/voiceChannels/presenter/discord/services/VoiceJoinRequesterService.ts";
+import { VoiceLimitPanelService } from "@/modules/voiceChannels/presenter/discord/services/VoiceLimitPanelService.ts";
 import { VoiceLogPanelService } from "@/modules/voiceChannels/presenter/discord/services/VoiceLogPanelService.ts";
 import { VoiceModerator } from "@/modules/voiceChannels/presenter/discord/services/VoiceModerator.ts";
 import { VoiceNotifier } from "@/modules/voiceChannels/presenter/discord/services/VoiceNotifier.ts";
 import { VoiceRenameLimiter } from "@/modules/voiceChannels/presenter/discord/services/VoiceRenameLimiter.ts";
 import { VoiceRequestFeedback } from "@/modules/voiceChannels/presenter/discord/services/VoiceRequestFeedback.ts";
+import type { VoiceLimitPanelData } from "@/modules/voiceChannels/presenter/discord/states/VoiceLimitPanelState.ts";
 import type { VoiceLogPanelData } from "@/modules/voiceChannels/presenter/discord/states/VoiceLogPanelState.ts";
 import { VoiceChannelDiTypes } from "@/modules/voiceChannels/VoiceChannelDiTypes.ts";
 import type { GaugeSource } from "@/shared/application/interfaces/GaugeSource.ts";
@@ -95,6 +102,9 @@ export const VoiceChannelModule = new ContainerModule(({ bind }) => {
   );
   bind<VoiceJoinRequester>(VoiceChannelDiTypes.VoiceJoinRequester).to(
     VoiceJoinRequesterService,
+  );
+  bind<Panel<VoiceLimitPanelData>>(VoiceChannelDiTypes.VoiceLimitPanel).to(
+    VoiceLimitPanelService,
   );
   bind<Panel<VoiceLogPanelData>>(VoiceChannelDiTypes.VoiceLogPanel).to(
     VoiceLogPanelService,
@@ -147,6 +157,7 @@ export const VoiceChannelModule = new ContainerModule(({ bind }) => {
   bind(DiscordDiTypes.Command).to(OpenVoiceDashboardCommand);
   bind(DiscordDiTypes.Command).to(RequestVoiceCommand);
   bind(DiscordDiTypes.Command).to(OpenVoiceLogsCommand);
+  bind(DiscordDiTypes.Command).to(OpenVoiceHelpCommand);
 
   // Context menus
   bind(DiscordDiTypes.ContextMenu).to(KickVoiceContextMenu);
@@ -164,6 +175,14 @@ export const VoiceChannelModule = new ContainerModule(({ bind }) => {
   bind(DiscordDiTypes.Component).toService(LimitVoiceButton);
   bind(LimitVoiceModal).toSelf();
   bind(DiscordDiTypes.Component).toService(LimitVoiceModal);
+  bind(CustomVoiceLimitButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(CustomVoiceLimitButton);
+  bind(DecreaseVoiceLimitButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(DecreaseVoiceLimitButton);
+  bind(IncreaseVoiceLimitButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(IncreaseVoiceLimitButton);
+  bind(SaveVoiceLimitButton).toSelf();
+  bind(DiscordDiTypes.Component).toService(SaveVoiceLimitButton);
   bind(OpenVoicePeopleButton).toSelf();
   bind(DiscordDiTypes.Component).toService(OpenVoicePeopleButton);
   bind(OpenVoiceTransferButton).toSelf();

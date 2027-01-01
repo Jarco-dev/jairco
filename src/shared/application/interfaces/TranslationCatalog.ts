@@ -149,6 +149,12 @@ export interface TranslationCatalog {
         description: string;
       };
     };
+    voiceHelp: {
+      builder: {
+        name: string;
+        description: string;
+      };
+    };
     voiceLogs: {
       builder: {
         name: string;
@@ -487,6 +493,10 @@ export interface TranslationCatalog {
       name: string;
       limitDescription: string;
       invalidLimit: string;
+      limitSaveHint: string;
+      customLimit: string;
+      saveLimit: string;
+      limitSaved: string;
       renameLimit: string;
       notInChannel: string;
       syncFailed: string;
@@ -540,6 +550,15 @@ export interface TranslationCatalog {
         acceptedBy: string;
         deniedBy: string;
       };
+    };
+    voiceHelp: {
+      title: string;
+      intro: string;
+      noTrigger: string;
+      request: { title: string; body: string };
+      manage: { title: string; body: string };
+      owner: { title: string; body: string };
+      logs: string;
     };
     voiceLog: {
       joined: string;

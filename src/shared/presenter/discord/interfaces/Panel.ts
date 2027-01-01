@@ -1,4 +1,7 @@
-import type { ChatInputCommandInteraction } from "discord.js";
+import type {
+  ButtonInteraction,
+  ChatInputCommandInteraction,
+} from "discord.js";
 import type { State } from "@/shared/application/interfaces/State.ts";
 import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
@@ -11,7 +14,7 @@ export interface PanelData {
 /** A message that is re-rendered from its state after every interaction. */
 export interface Panel<TData extends PanelData> {
   open(
-    i: ChatInputCommandInteraction,
+    i: ChatInputCommandInteraction | ButtonInteraction,
     data: TData,
   ): Promise<ResultType<void, AppError>>;
   /** Also replies and returns an error when someone else opened the panel. */

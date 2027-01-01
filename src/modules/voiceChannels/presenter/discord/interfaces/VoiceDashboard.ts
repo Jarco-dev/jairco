@@ -8,8 +8,8 @@ import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 import type { ComponentInteraction } from "@/shared/presenter/discord/interfaces/handlers/ComponentHandler.ts";
 export interface VoiceUpdateOptions extends VoiceSyncOptions {
-  /** What the message that was used shows. */
-  view?: "dashboard" | "people";
+  /** What the message that was used shows, "none" leaves it as it is. */
+  view?: "dashboard" | "people" | "none";
   /** Changes that only exist in Discord. */
   apply?: () => Promise<unknown>;
 }

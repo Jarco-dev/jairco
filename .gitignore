@@ -215,6 +215,9 @@ modules.xml
 
 # End of https://www.toptal.com/developers/gitignore/api/node,webstorm+all
 
-### Claude Code ###
+### AI agents ###
 # Installed by `prisma skills sync`
+.agents/skills/
 .claude/skills/
+.cursor/skills/
+.devin/skills/

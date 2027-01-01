@@ -180,6 +180,12 @@ export const enUS: TranslationCatalog = {
         description: "Manage the voice channel you're in",
       },
     },
+    voiceHelp: {
+      builder: {
+        name: "help",
+        description: "Learn how voice channels work",
+      },
+    },
     voiceLogs: {
       builder: {
         name: "logs",
@@ -553,6 +559,10 @@ export const enUS: TranslationCatalog = {
       claim: "Claim",
       name: "Name",
       limitDescription: "0 to {{max}}, 0 means unlimited",
+      limitSaveHint: "The limit only changes when you save it",
+      customLimit: "Custom…",
+      saveLimit: "Save",
+      limitSaved: "The user limit is now: {{limit}}",
       invalidLimit: "The user limit has to be a whole number from 0 to {{max}}",
       renameLimit:
         "Discord only allows {{max}} renames per 10 minutes, try again {{time}}",
@@ -597,10 +607,9 @@ export const enUS: TranslationCatalog = {
         bannedBy: "{{actor}} banned {{user}} from this channel",
         title: "Request to join",
         description:
-          "Choose a locked or full voice channel. You are moved when someone accepts your request.",
+          "Choose a voice channel. If it's locked or full, your request is sent and you are moved when someone accepts it.",
         select: "Select a voice channel…",
-        empty:
-          "There are no locked or full voice channels you can request to join",
+        empty: "There are no voice channels you can request to join",
         notFound: "There's no voice channel here you can request to join",
         ownChannel:
           "This is your own channel. Join {{channel}} and I'll move you to it",
@@ -619,6 +628,33 @@ export const enUS: TranslationCatalog = {
         acceptedBy: "{{actor}} let {{user}} in",
         deniedBy: "{{actor}} denied the request of {{user}}",
       },
+    },
+    voiceHelp: {
+      title: "Voice channels",
+      intro:
+        "Join {{trigger}} to get your own channel. It's deleted when everyone has left.",
+      noTrigger: "the join to create channel",
+      request: {
+        title: "🚪 Channel locked or full? Ask to join",
+        body: [
+          "1. Use {{requestCommand}} and choose the channel",
+          "2. The owner, an admin or a voice manager in the call accepts or denies it",
+          "3. Accepted? You're moved in. If you aren't in voice yet, join any voice channel within {{moveMinutes}} minutes",
+          "-# Requests expire after {{requestMinutes}} minutes. Once accepted, you can rejoin while the channel is locked.",
+        ].join("\n"),
+      },
+      manage: {
+        title: "🎛️ Manage your channel",
+        body: [
+          "Use the buttons in its chat, or {{dashboardCommand}}",
+          "-# Kick or ban faster: right click someone (hold on mobile) → Apps → {{kickMenu}} / {{banMenu}}",
+        ].join("\n"),
+      },
+      owner: {
+        title: "👑 Owner left? Claim the channel",
+        body: "Press **{{claim}}** on the dashboard. Admins can right away, others after {{claimDelay}} min or when no admin is in the call",
+      },
+      logs: "{{logsCommand}} shows what happened in the channel you're in",
     },
     voiceLog: {
       joined: "➡️ {{user}} joined",

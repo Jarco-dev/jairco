@@ -5,6 +5,7 @@ import { AddCringeCommand } from "@/modules/cringe/presenter/discord/commands/Ad
 import { OpenCringeCommand } from "@/modules/cringe/presenter/discord/commands/OpenCringeCommand.ts";
 import { SettingsGuiCommand } from "@/modules/settings/presenter/discord/commands/SettingsGuiCommand.ts";
 import { OpenVoiceDashboardCommand } from "@/modules/voiceChannels/presenter/discord/commands/OpenVoiceDashboardCommand.ts";
+import { OpenVoiceHelpCommand } from "@/modules/voiceChannels/presenter/discord/commands/OpenVoiceHelpCommand.ts";
 import { OpenVoiceLogsCommand } from "@/modules/voiceChannels/presenter/discord/commands/OpenVoiceLogsCommand.ts";
 import { RequestVoiceCommand } from "@/modules/voiceChannels/presenter/discord/commands/RequestVoiceCommand.ts";
 import { OpenWordSnakeCommand } from "@/modules/wordSnake/presenter/discord/commands/OpenWordSnakeCommand.ts";
@@ -45,6 +46,7 @@ export function getCommandsConfig(translator: Translator): CommandsConfig {
         OpenVoiceDashboardCommand,
         RequestVoiceCommand,
         OpenVoiceLogsCommand,
+        OpenVoiceHelpCommand,
       ],
     },
   ];

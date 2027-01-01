@@ -97,10 +97,14 @@ export class VoiceJoinRequesterService implements VoiceJoinRequester {
         isOwner: value.isOwner(member.id),
       }))
       .flatMap(({ channel, isOwner }) =>
-        channel && this.canAsk(member, channel, isOwner) ? [channel] : [],
+        channel && (isOwner || !getBannedIds(channel).includes(member.id))
+          ? [{ channel, mustAsk: this.mustAsk(member, channel, isOwner) }]
+          : [],
       )
+      // The menu has a limit, so the ones they can't join yet go first
+      .sort((a, b) => Number(b.mustAsk) - Number(a.mustAsk))
       .slice(0, CHANNEL_LIMIT)
-      .map(({ id, name }) => ({ id, name }));
+      .map(({ channel: { id, name } }) => ({ id, name }));
     if (channels.length === 0) {
       await replyStatus(
         i,
@@ -168,7 +172,12 @@ export class VoiceJoinRequesterService implements VoiceJoinRequester {
     if (state.isErr()) return errRes(state.error);
 
     const { value } = stored;
-    const managerIds = [value.owner.discordId, ...value.getUserIds("admin")];
+    const presentIds = getPresentIds(channel);
+    // Only people in the call can answer
+    const managerIds = [
+      value.owner.discordId,
+      ...value.getUserIds("admin"),
+    ].filter((id) => presentIds.includes(id));
     try {
       await channel.send(
         new VoiceJoinRequestMessage(
@@ -370,17 +379,16 @@ export class VoiceJoinRequesterService implements VoiceJoinRequester {
       : null;
   }
 
-  /** Owners don't have to ask, they are told how to get back into their channel. */
-  private canAsk(
+  /** Others can be selected too, they are told why they don't have to ask. */
+  private mustAsk(
     member: GuildMember,
     channel: VoiceChannel,
     isOwner: boolean,
   ): boolean {
-    if (getPresentIds(channel).includes(member.id)) return false;
     return (
-      isOwner ||
-      (!this.canJoin(member, channel) &&
-        !getBannedIds(channel).includes(member.id))
+      !isOwner &&
+      !getPresentIds(channel).includes(member.id) &&
+      !this.canJoin(member, channel)
     );
   }
 
