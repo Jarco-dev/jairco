@@ -487,6 +487,10 @@ export interface TranslationCatalog {
       name: string;
       limitDescription: string;
       invalidLimit: string;
+      limitSaveHint: string;
+      customLimit: string;
+      saveLimit: string;
+      limitSaved: string;
       renameLimit: string;
       notInChannel: string;
       syncFailed: string;

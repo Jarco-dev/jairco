@@ -563,6 +563,10 @@ export const nl: TranslationCatalog = {
       claim: "Overnemen",
       name: "Naam",
       limitDescription: "0 tot {{max}}, 0 betekent onbeperkt",
+      limitSaveHint: "De limiet verandert pas als je opslaat",
+      customLimit: "Aangepast…",
+      saveLimit: "Opslaan",
+      limitSaved: "De gebruikerslimiet is nu: {{limit}}",
       invalidLimit:
         "De gebruikerslimiet moet een heel getal van 0 tot {{max}} zijn",
       renameLimit:

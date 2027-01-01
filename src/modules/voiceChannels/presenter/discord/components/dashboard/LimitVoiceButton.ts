@@ -1,23 +1,19 @@
 import { ButtonBuilder, type ButtonInteraction, ButtonStyle } from "discord.js";
 import { inject, injectable } from "inversify";
 import { DiTypes } from "@/di/DiTypes.ts";
-import { LimitVoiceModal } from "@/modules/voiceChannels/presenter/discord/components/dashboard/LimitVoiceModal.ts";
 import { VoiceContextResolver } from "@/modules/voiceChannels/presenter/discord/services/VoiceContextResolver.ts";
-import type {
-  LocaleTranslator,
-  Translator,
-} from "@/shared/application/interfaces/Translator.ts";
+import type { VoiceLimitPanelData } from "@/modules/voiceChannels/presenter/discord/states/VoiceLimitPanelState.ts";
+import type { LocaleTranslator } from "@/shared/application/interfaces/Translator.ts";
 import type { AppError } from "@/shared/kernel/errors/AppError.ts";
 import { errRes } from "@/shared/kernel/lib/ErrResult.ts";
-import { okRes } from "@/shared/kernel/lib/OkResult.ts";
 import type { ResultType } from "@/shared/kernel/types/ResultType.ts";
 import {
   type AppBitFieldResolvable,
   AppPermissionBitField,
 } from "@/shared/kernel/values/AppPermissionBitField.ts";
 import { ButtonHandler } from "@/shared/presenter/discord/interfaces/handlers/ComponentHandler.ts";
+import type { Panel } from "@/shared/presenter/discord/interfaces/Panel.ts";
 import { CustomId } from "@/shared/presenter/discord/lib/CustomId.ts";
-import { resolveLocale } from "@/shared/presenter/discord/lib/resolveLocale.ts";
 @injectable()
 export class LimitVoiceButton extends ButtonHandler {
   static readonly NAME = "limitVoice";
@@ -25,7 +21,8 @@ export class LimitVoiceButton extends ButtonHandler {
 
   constructor(
     @inject(VoiceContextResolver) private contexts: VoiceContextResolver,
-    @inject(DiTypes.shared.Translator) private translator: Translator,
+    @inject(DiTypes.voiceChannels.VoiceLimitPanel)
+    private panel: Panel<VoiceLimitPanelData>,
   ) {
     super();
   }
@@ -56,10 +53,11 @@ export class LimitVoiceButton extends ButtonHandler {
   ): Promise<ResultType<void, AppError>> {
     const context = await this.contexts.getManaged(i, channelId);
     if (context.isErr()) return errRes(context.error);
-    const t = this.translator.forLocale(resolveLocale(i));
-    await i.showModal(
-      LimitVoiceModal.build(t, channelId, context.value.channel.userLimit),
-    );
-    return okRes(undefined);
+    const { channel } = context.value;
+    return this.panel.open(i, {
+      ownerId: i.user.id,
+      channelId: channel.id,
+      userLimit: channel.userLimit,
+    });
   }
 }

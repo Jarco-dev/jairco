@@ -1,4 +1,5 @@
 import {
+  type ButtonInteraction,
   type ChatInputCommandInteraction,
   type Interaction,
   MessageFlags,
@@ -47,7 +48,7 @@ export abstract class BasePanel<TData extends PanelData>
   ): Promise<ResultType<MessageResponse, AppError>>;
 
   async open(
-    i: ChatInputCommandInteraction,
+    i: ChatInputCommandInteraction | ButtonInteraction,
     data: TData,
   ): Promise<ResultType<void, AppError>> {
     const state = await this.states.set(this.definition, data);

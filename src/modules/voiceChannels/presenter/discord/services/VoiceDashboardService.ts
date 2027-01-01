@@ -91,6 +91,7 @@ export class VoiceDashboardService implements VoiceDashboard {
       return okRes(false);
     }
 
+    if (view === "none") return okRes(true);
     const stored = await this.getChannel.execute({ channelId: channel.id });
     if (stored.isErr()) return errRes(stored.error);
     // The sync already updated the dashboard in the side chat, for everyone in the language of the server
