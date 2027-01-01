@@ -16,7 +16,7 @@ export class VoiceJoinRequestMessage implements BaseMessage {
     private readonly t: LocaleTranslator,
     private readonly stateId: string,
     private readonly userId: string,
-    /** The owner and the admins, also when they aren't in the call. */
+    /** The owner and the admins who are in the call, can be empty. */
     private readonly managerIds: string[],
   ) {}
 
@@ -25,7 +25,15 @@ export class VoiceJoinRequestMessage implements BaseMessage {
     const request = t.get("messages.voice.request.incoming", {
       user: userMention(this.userId),
     });
-    const managers = managerIds.map((id) => userMention(id)).join(" ");
+    // Discord doesn't accept an empty text
+    const ping =
+      managerIds.length > 0
+        ? [
+            new TextDisplayBuilder().setContent(
+              managerIds.map((id) => userMention(id)).join(" "),
+            ),
+          ]
+        : [];
     const container = new ContainerBuilder()
       .setAccentColor(COLORS.default)
       .addTextDisplayComponents((c) => c.setContent(request))
@@ -37,7 +45,7 @@ export class VoiceJoinRequestMessage implements BaseMessage {
         ),
       );
     return {
-      components: [new TextDisplayBuilder().setContent(managers), container],
+      components: [...ping, container],
       flags: [MessageFlags.IsComponentsV2],
       allowedMentions: { users: managerIds },
     };
