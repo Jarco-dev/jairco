@@ -597,10 +597,9 @@ export const enUS: TranslationCatalog = {
         bannedBy: "{{actor}} banned {{user}} from this channel",
         title: "Request to join",
         description:
-          "Choose a locked or full voice channel. You are moved when someone accepts your request.",
+          "Choose a voice channel. If it's locked or full, your request is sent and you are moved when someone accepts it.",
         select: "Select a voice channel…",
-        empty:
-          "There are no locked or full voice channels you can request to join",
+        empty: "There are no voice channels you can request to join",
         notFound: "There's no voice channel here you can request to join",
         ownChannel:
           "This is your own channel. Join {{channel}} and I'll move you to it",
