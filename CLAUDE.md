@@ -197,7 +197,7 @@ The client never pings anyone by default. Set `allowedMentions` on messages that
 - Never use IDs or user input in labels, every value is stored separately. List all values of a label, and only use `"any"` when they come from code, such as names of handlers.
 - Interactions, events and tasks are measured for every handler already (`trackRun`), so only add metrics for what those can't show, such as the outcome of a game.
 - A feature with an `enabled` setting binds an `EnabledGuildsGauge` with its settings repository.
-- Add a panel to `grafana-dashboard.json` for every new metric.
+- Add a panel to `grafana-dashboard.json` for every new metric. Stat and gauge panels show "Offline" without data: copy the `noValue` and `null` mapping of an existing one.
 
 ## Code conventions
 
