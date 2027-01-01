@@ -183,6 +183,12 @@ export const nl: TranslationCatalog = {
         description: "Beheer het spraakkanaal waar je in zit",
       },
     },
+    voiceHelp: {
+      builder: {
+        name: "hulp",
+        description: "Leer hoe spraakkanalen werken",
+      },
+    },
     voiceLogs: {
       builder: {
         name: "logboek",
@@ -636,6 +642,33 @@ export const nl: TranslationCatalog = {
         acceptedBy: "{{actor}} heeft {{user}} binnengelaten",
         deniedBy: "{{actor}} heeft het verzoek van {{user}} afgewezen",
       },
+    },
+    voiceHelp: {
+      title: "Spraakkanalen",
+      intro:
+        "Join {{trigger}} voor je eigen kanaal. Het wordt verwijderd als iedereen weg is.",
+      noTrigger: "het kanaal om er een aan te maken",
+      request: {
+        title: "🚪 Kanaal vergrendeld of vol? Vraag toegang",
+        body: [
+          "1. Gebruik {{requestCommand}} en kies het kanaal",
+          "2. De eigenaar, een beheerder of een spraakbeheerder in het gesprek accepteert het of wijst het af",
+          "3. Geaccepteerd? Je wordt verplaatst. Zit je nog niet in spraak, join dan binnen {{moveMinutes}} minuten een willekeurig spraakkanaal",
+          "-# Verzoeken verlopen na {{requestMinutes}} minuten. Eenmaal geaccepteerd kun je opnieuw joinen als het kanaal vergrendeld is.",
+        ].join("\n"),
+      },
+      manage: {
+        title: "🎛️ Beheer je kanaal",
+        body: [
+          "Gebruik de knoppen in de chat ervan, of {{dashboardCommand}}",
+          "-# Sneller kicken of verbannen: rechtsklik op iemand (ingedrukt houden op mobiel) → Apps → {{kickMenu}} / {{banMenu}}",
+        ].join("\n"),
+      },
+      owner: {
+        title: "👑 Eigenaar weg? Neem het kanaal over",
+        body: "Druk op **{{claim}}** op het dashboard. Beheerders kunnen dat meteen, anderen na {{claimDelay}} min of als er geen beheerder in het gesprek zit",
+      },
+      logs: "{{logsCommand}} toont wat er is gebeurd in het kanaal waar je in zit",
     },
     voiceLog: {
       joined: "➡️ {{user}} is gejoind",

@@ -28,6 +28,7 @@ import { PrismaVoiceChannelSettingsRepository } from "@/modules/voiceChannels/in
 import { BanVoiceContextMenu } from "@/modules/voiceChannels/presenter/discord/commands/BanVoiceContextMenu.ts";
 import { KickVoiceContextMenu } from "@/modules/voiceChannels/presenter/discord/commands/KickVoiceContextMenu.ts";
 import { OpenVoiceDashboardCommand } from "@/modules/voiceChannels/presenter/discord/commands/OpenVoiceDashboardCommand.ts";
+import { OpenVoiceHelpCommand } from "@/modules/voiceChannels/presenter/discord/commands/OpenVoiceHelpCommand.ts";
 import { OpenVoiceLogsCommand } from "@/modules/voiceChannels/presenter/discord/commands/OpenVoiceLogsCommand.ts";
 import { RequestVoiceCommand } from "@/modules/voiceChannels/presenter/discord/commands/RequestVoiceCommand.ts";
 import { ClaimVoiceButton } from "@/modules/voiceChannels/presenter/discord/components/dashboard/ClaimVoiceButton.ts";
@@ -156,6 +157,7 @@ export const VoiceChannelModule = new ContainerModule(({ bind }) => {
   bind(DiscordDiTypes.Command).to(OpenVoiceDashboardCommand);
   bind(DiscordDiTypes.Command).to(RequestVoiceCommand);
   bind(DiscordDiTypes.Command).to(OpenVoiceLogsCommand);
+  bind(DiscordDiTypes.Command).to(OpenVoiceHelpCommand);
 
   // Context menus
   bind(DiscordDiTypes.ContextMenu).to(KickVoiceContextMenu);
