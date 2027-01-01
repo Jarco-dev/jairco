@@ -180,6 +180,12 @@ export const enUS: TranslationCatalog = {
         description: "Manage the voice channel you're in",
       },
     },
+    voiceHelp: {
+      builder: {
+        name: "help",
+        description: "Learn how voice channels work",
+      },
+    },
     voiceLogs: {
       builder: {
         name: "logs",
@@ -619,6 +625,33 @@ export const enUS: TranslationCatalog = {
         acceptedBy: "{{actor}} let {{user}} in",
         deniedBy: "{{actor}} denied the request of {{user}}",
       },
+    },
+    voiceHelp: {
+      title: "Voice channels",
+      intro:
+        "Join {{trigger}} to get your own channel. It's deleted when everyone has left.",
+      noTrigger: "the join to create channel",
+      request: {
+        title: "🚪 Channel locked or full? Ask to join",
+        body: [
+          "1. Use {{requestCommand}} and choose the channel",
+          "2. The owner, an admin or a voice manager in the call accepts or denies it",
+          "3. Accepted? You're moved in. If you aren't in voice yet, join any voice channel within {{moveMinutes}} minutes",
+          "-# Requests expire after {{requestMinutes}} minutes. Once accepted, you can rejoin while the channel is locked.",
+        ].join("\n"),
+      },
+      manage: {
+        title: "🎛️ Manage your channel",
+        body: [
+          "Use the buttons in its chat, or {{dashboardCommand}}",
+          "-# Kick or ban faster: right click someone (hold on mobile) → Apps → {{kickMenu}} / {{banMenu}}",
+        ].join("\n"),
+      },
+      owner: {
+        title: "👑 Owner left? Claim the channel",
+        body: "Press **{{claim}}** on the dashboard. Admins can right away, others after {{claimDelay}} min or when no admin is in the call",
+      },
+      logs: "{{logsCommand}} shows what happened in the channel you're in",
     },
     voiceLog: {
       joined: "➡️ {{user}} joined",
