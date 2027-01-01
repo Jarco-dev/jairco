@@ -168,7 +168,12 @@ export class VoiceJoinRequesterService implements VoiceJoinRequester {
     if (state.isErr()) return errRes(state.error);
 
     const { value } = stored;
-    const managerIds = [value.owner.discordId, ...value.getUserIds("admin")];
+    const presentIds = getPresentIds(channel);
+    // Only people in the call can answer
+    const managerIds = [
+      value.owner.discordId,
+      ...value.getUserIds("admin"),
+    ].filter((id) => presentIds.includes(id));
     try {
       await channel.send(
         new VoiceJoinRequestMessage(
