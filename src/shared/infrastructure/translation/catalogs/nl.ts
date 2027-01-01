@@ -608,10 +608,9 @@ export const nl: TranslationCatalog = {
         bannedBy: "{{actor}} heeft {{user}} uit dit kanaal verbannen",
         title: "Vraag om toegang",
         description:
-          "Kies een vergrendeld of vol spraakkanaal. Je wordt verplaatst als iemand je verzoek accepteert.",
+          "Kies een spraakkanaal. Is het vergrendeld of vol, dan wordt je verzoek verstuurd en word je verplaatst als iemand het accepteert.",
         select: "Kies een spraakkanaal…",
-        empty:
-          "Er zijn geen vergrendelde of volle spraakkanalen waar je toegang tot kunt vragen",
+        empty: "Er zijn geen spraakkanalen waar je toegang tot kunt vragen",
         notFound:
           "Er is hier geen spraakkanaal waar je toegang tot kunt vragen",
         ownChannel:
